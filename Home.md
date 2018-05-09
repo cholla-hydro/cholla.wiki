@@ -1,11 +1,14 @@
 ## Welcome to the Cholla wiki!
 
-Cholla is a GPU-native hydrodynamics simulation code designed to run on massively-parallel architectures. The code is written in a combination of C++ and Cuda C and requires at least one NVIDIA GPU to run. Cholla solves the 3-dimensional equations of hydrodynamics and includes a variety of other useful features for astrophysics simulations, including:
-* optically-thin radiative cooling
-* photoionization heating based on Cloudy tables
+Cholla is a static-mesh, GPU-native hydrodynamics simulation code that efficiently runs high-resolution simulations on massively-parallel architectures. The code is written in a combination of C++ and Cuda C and requires at least one NVIDIA GPU to run. Cholla was designed for astrophysics simulations, and the current release includes the following physics:
+* compressible hydrodynamics in 1, 2, or 3 dimensions
+* optically-thin radiative cooling/heating
 * static gravity
 * passive scalar tracking
 
-Cholla can be run with a variety of different Riemann solvers, spatial reconstruction techniques, and integrators, allowing users to test the sensitivity of their results to the exact code configuration.
+In addition, Cholla can be run using a variety of different numerical algorithms, allowing users to test the sensitivity of their results to the exact code configuration. Configurations include:
+* Exact, Roe, and HLLC Riemann solvers
+* 2nd and 3rd order spatial reconstruction with limiting in either primitive or conserved variables
+* CTU or Van Leer integrators
 
 Please cite the original code paper (Schneider & Robertson, 2015, ApJS) if you use this code for your research.
