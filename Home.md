@@ -1,4 +1,4 @@
-## # Welcome to the Cholla wiki!
+## Welcome to the Cholla wiki!
 
 Cholla is a GPU-native hydrodynamics simulation code designed to run on massively-parallel architectures. The code is written in a combination of C++ and Cuda C and requires at least one NVIDIA GPU to run. Cholla solves the 3-dimensional equations of hydrodynamics and includes a variety of other useful features for astrophysics simulations, including:
 * optically-thin radiative cooling
