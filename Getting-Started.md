@@ -25,7 +25,7 @@ To run cholla on a single GPU, you must execute the binary and provide it with a
 
 ```./cholla tests/1D/Sod.txt```
 
-The code will write some information about the problem to the terminal:
+The code will write some information about the input parameters to the terminal:
 
 ```
 Parameter values:  nx = 256, ny = 1, nz = 1, tout = 0.200000, init = Riemann, boundaries = 3 3 0 0 0 0
