@@ -1,7 +1,7 @@
 ## Requirements
-* C/C++ compiler
-* NVIDIA cuda compiler
 * NVIDIA graphics card
+* C/C++ compiler, ex. g++
+* NVIDIA cuda compiler (the CUDA toolkit is available [here](https://developer.nvidia.com/accelerated-computing-toolkit)
 * hdf5 library (recommended)
 
 ## Downloading the code
