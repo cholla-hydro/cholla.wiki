@@ -27,9 +27,9 @@ To run cholla on a single GPU, you must execute the binary and provide it with a
 
 The code will write some information about the problem to the terminal:
 
-```Parameter values:  nx = 256, ny = 1, nz = 1, tout = 0.200000, init = Riemann, boundaries = 3 3 0 0 0 0
-Output directory:  ./
-Local number of grid cells: 256 1 1 262```
+```Parameter values:  nx = 256, ny = 1, nz = 1, tout = 0.200000, init = Riemann, boundaries = 3 3 0 0 0 0```
+```Output directory:  ./```
+```Local number of grid cells: 256 1 1 262```
 
 followed by some text indicating the code is initializing:
 
