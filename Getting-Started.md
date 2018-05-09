@@ -17,6 +17,6 @@ The main repository contains two makefiles, one for linux and one for macs. Once
 
 ```make -f makefile.linux```
 
-You may have to edit the makefile to tell it where some of the libraries are. If you are running cholla on a cluster, you may also need to load the relevant modules prior to compiling the code.
+If successful, this should create an executable called "cholla" in the main directory. You may have to edit the makefile to tell it where the libraries are. If you are running cholla on a cluster, you may also need to load the relevant modules prior to compiling the code.
 
 ## Running the code (serial mode)
