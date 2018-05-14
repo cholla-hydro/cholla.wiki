@@ -5,7 +5,7 @@
 * hdf5 library (recommended)
 
 ## Downloading the code
-The public version of the code can be found at https://github.com/cholla-hydro/cholla. To download it, you can either clone the main repository directly
+The public version of Cholla can be found at https://github.com/cholla-hydro/cholla. To download it, you can either clone the main repository directly
 
 ```git clone https://github.com/cholla-hydro/cholla```
 
