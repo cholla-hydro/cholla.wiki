@@ -6,7 +6,7 @@ Cholla is a static-mesh, GPU-native hydrodynamics simulation code that efficient
 * static gravity
 * passive scalar tracking
 
-In addition, Cholla can be run using a variety of different numerical algorithms, allowing users to test the sensitivity of their results to the exact code configuration. Configurations include:
+Cholla can be run using a variety of different numerical algorithms, allowing users to test the sensitivity of their results to the exact code configuration. Options include:
 * Exact, Roe, and HLLC Riemann solvers
 * 2nd and 3rd order spatial reconstruction with limiting in either primitive or conserved variables
 * CTU or Van Leer integrators
