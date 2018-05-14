@@ -11,4 +11,4 @@ Cholla can be run using a variety of different numerical algorithms, allowing us
 * 2nd and 3rd order spatial reconstruction with limiting in either primitive or conserved variables
 * CTU or Van Leer integrators
 
-Please cite the original code paper (Schneider & Robertson, 2015, ApJS) if you use this code for your research. Additional pages in this wiki describe how to set up and run the code. Happy simulating!
+Please cite the original code paper (Schneider & Robertson, 2015, ApJS) if you use Cholla for your research. Additional pages in this wiki describe how to set up and run the code. Happy simulating!
