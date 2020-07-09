@@ -37,6 +37,31 @@ Most of the configuration options in Cholla currently require turning on or off 
 * **VL**: Use the Van Leer predictor-corrector method, as described in Stone (2009)
 * **SIMPLE**: Use a simple 1D PLM / PPM scheme, as described in Schneider (2017)
 
+# Cooling functions
+* **COOLING_GPU**: Use one of the cooling functions defined in cooling_cuda.cu. By default, a piecewise parabolic analytic fit to a CIE cooling curve that cuts off at 10^4 K. If turned on, the default behavior is to limit the hydro timestep by the cooling time.
+* **CLOUDY_COOL**: Use a cooling / heating table created with Cloudy assuming solar metallicity and a HM2012 UV background to apply cooling / heating (see Schneider 2017).
+* **COOLING_GRACKLE**:
+
+# FFT Gravity
+* **GRAVITY**: Turns on the FFT gravity solver for gas self-gravity
+* **PFFT**:
+* **CFFT**:
+* **GRAVITY_LONG_INTS**:
+* **COUPLE_GRAVITATIONAL_WORK**:
+* **COUPLE_DELTA_E_KINETIC**:
+* **OUTPUT_POTENTIAL**:
+* **GRAVITY_5_POINTS_GRADIENT**:
+
+# Particle Gravity
+* **PARTICLES**: Turn on particle gravity solver
+* **PARTICLES_CPU**: Use the CPU
+* **PARTICLES_GPU**: Use the GPU
+* **ONLY_PARTICLES**: Run an n-body simulation only (no hydro)
+* **SINGLE_PARTICLE_MASS**: Set a single mass for all the particles
+* **PARTICLES_LONG_INTS**:
+* **PARTICLES_KDK**:
+* **PARTILCES_IDS**:
+
 # Additional options
 * **DE**: Use the dual energy formalism to advect / correct estimates for internal energy, as described in Bryan (2014)
 
@@ -51,9 +76,10 @@ Most of the configuration options in Cholla currently require turning on or off 
 
 * **DYNAMIC_GPU_ALLOC**: If turned on, GPU memory is allocated every timestep. This is only necessary if the amount of free memory can change over time, for example if you are using a single GPU to run a monitor and Cholla.
 
-# Cooling functions
-* **COOLING_GPU**: Use one of the cooling functions defined in cooling_cuda.cu. By default, a piecewise parabolic analytic fit to a CIE cooling curve that cuts off at 10^4 K. If turned on, the default behavior is to limit the hydro timestep by the cooling time.
-* **CLOUDY_COOL**: Use a cooling / heating table created with Cloudy assuming solar metallicity and a HM2012 UV background to apply cooling / heating (see Schneider 2017).
+* **CPU_TIME**: Measure / print out some timing statistics for a simulation as it runs.
+
+
+
 
 
 
