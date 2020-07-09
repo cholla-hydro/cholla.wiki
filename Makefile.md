@@ -42,6 +42,8 @@ Most of the configuration options in Cholla currently require turning on or off 
 
 * **SCALAR**: Evolve additional scalar quantities - by default 1, but the number can be changed by changing NSCALARS in global.h
 
+* **STATIC_GRAV**: Turn on static gravity. Currently gravitational forces are added by hand by modifying the relevant functions in "gravity_cuda.cu".
+
 * **DENSITY_FLOOR**: Apply a density floor to all cells. The specific numerical value can be changed by changing DENS_FLOOR in global.h. Note the the associated physical value will depend on the code units (also defined in global.h).
 * **TEMPERATURE_FLOOR**: Apply a temperature floor to all cells. The specific numerical value can be changed by changing TEMP_FLOOR in global.h
 
