@@ -47,9 +47,11 @@ If neither CTU nor VL is selected, Cholla will use a simple 1D PLM / PPM scheme,
 
 # FFT Gravity
 * **GRAVITY**: Turns on the FFT gravity solver for gas self-gravity
+
 One of the following two solvers must be selected:
 * **PFFT**: Use the PFFT library to solve the Poisson equation on the CPU
 * **CFFT**: Use the Cuda FFT library to solve the Poisson equation on the GPU
+
 One of the following two couplings must be selected:
 * **COUPLE_GRAVITATIONAL_WORK**: Gravitational work is calculated directly and added to the total energy
 * **COUPLE_DELTA_E_KINETIC**: Change in kinetic energy due to gravity term added to momentum is calculated, this is added to the total energy
