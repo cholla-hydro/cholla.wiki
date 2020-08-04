@@ -37,7 +37,7 @@ Most of the configuration options in Cholla currently require turning on or off 
 # Hydro Integrators
 * **CTU**: Use the corner-transport-upwind method, as described in Stone (2008)
 * **VL**: Use the Van Leer predictor-corrector method, as described in Stone (2009)
-* **SIMPLE**: Use a simple 1D PLM / PPM scheme, as described in Schneider (2017)
+If neither CTU nor VL is selected, Cholla will use a simple 1D PLM / PPM scheme, (essentially CTU without updating interface states with corner upwind fluxes) as described in Schneider (2017)
 
 # Cooling functions
 * **COOLING_GPU**: Use one of the cooling functions defined in cooling_cuda.cu. By default, a piecewise parabolic analytic fit to a CIE cooling curve that cuts off at 10^4 K. If turned on, the default behavior is to limit the hydro timestep by the cooling time.
@@ -46,23 +46,23 @@ Most of the configuration options in Cholla currently require turning on or off 
 
 # FFT Gravity
 * **GRAVITY**: Turns on the FFT gravity solver for gas self-gravity
-* **PFFT**:
-* **CFFT**:
-* **GRAVITY_LONG_INTS**:
-* **COUPLE_GRAVITATIONAL_WORK**:
-* **COUPLE_DELTA_E_KINETIC**:
-* **OUTPUT_POTENTIAL**:
-* **GRAVITY_5_POINTS_GRADIENT**:
+One of the following two solvers must be selected:
+* **PFFT**: Use the PFFT library to solve the Poisson equation on the CPU
+* **CFFT**: Use the Cuda FFT library to solve the Poisson equation on the GPU
+One of the following two couplings must be selected:
+* **COUPLE_GRAVITATIONAL_WORK**: Gravitational work is calculated directly and added to the total energy
+* **COUPLE_DELTA_E_KINETIC**: Change in kinetic energy due to gravity term added to momentum is calculated, this is added to the total energy
+* **OUTPUT_POTENTIAL**: Write out the potential to file
+* **GRAVITY_5_POINTS_GRADIENT**: Use a 5 point approximation when estimating the potential at the cell center (by default 3 point is used)
 
 # Particle Gravity
-* **PARTICLES**: Turn on particle gravity solver
-* **PARTICLES_CPU**: Use the CPU
-* **PARTICLES_GPU**: Use the GPU
+Note: Particles can be used alone, but in order to use particles + hydro, FFT Gravity must also be turned on
+* **PARTICLES**: Turn on particle solver
+* **PARTICLES_CPU**: Use the CPU to evolve the particles
+* **PARTICLES_GPU**: Use the GPU to evolve the particles (single GPU only)
 * **ONLY_PARTICLES**: Run an n-body simulation only (no hydro)
-* **SINGLE_PARTICLE_MASS**: Set a single mass for all the particles
-* **PARTICLES_LONG_INTS**:
-* **PARTICLES_KDK**:
-* **PARTILCES_IDS**:
+* **SINGLE_PARTICLE_MASS**: Set a single mass for all the particles (if not selected, particle masses must be set in initial conditions)
+* **PARTILCES_IDS**: Assign IDs to particles
 
 # Additional options
 * **DE**: Use the dual energy formalism to advect / correct estimates for internal energy, as described in Bryan (2014)
