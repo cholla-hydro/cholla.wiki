@@ -49,7 +49,7 @@ If neither CTU nor VL is selected, Cholla will use a simple 1D PLM / PPM scheme,
 * **GRAVITY**: Turns on the FFT gravity solver for gas self-gravity
 
 One of the following two solvers must be selected:
-* **PFFT**: Use the PFFT library to compute 3D FFTs on host processors, distributed with MPI. This option requires at least two MPI tasks.
+* **PFFT**: Use the PFFT library to compute 3D FFTs on host processors, distributed with MPI. This option requires at least two MPI tasks. Requires the PFFT library to be installed.
 * **CFFT**: Use the Cuda FFT library to compute 3D FFTs on a single GPU. This option can use only one MPI task.
 
 One of the following two couplings must be selected:
