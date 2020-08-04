@@ -65,7 +65,7 @@ Note: Particles can be used alone, but in order to use particles + hydro, FFT Gr
 * **PARTICLES_GPU**: Use the GPU to evolve the particles (single GPU only)
 * **ONLY_PARTICLES**: Run an n-body simulation only (no hydro)
 * **SINGLE_PARTICLE_MASS**: Set a single mass for all the particles (if not selected, particle masses must be set in initial conditions)
-* **PARTILCES_IDS**: Assign IDs to particles
+* **PARTICLE_IDS**: Assign IDs to particles
 
 # Additional options
 * **DE**: Use the dual energy formalism to advect / correct estimates for internal energy, as described in Bryan (2014)
