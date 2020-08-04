@@ -37,6 +37,7 @@ Most of the configuration options in Cholla currently require turning on or off 
 # Hydro Integrators
 * **CTU**: Use the corner-transport-upwind method, as described in Stone (2008)
 * **VL**: Use the Van Leer predictor-corrector method, as described in Stone (2009)
+
 If neither CTU nor VL is selected, Cholla will use a simple 1D PLM / PPM scheme, (essentially CTU without updating interface states with corner upwind fluxes) as described in Schneider (2017)
 
 # Cooling functions
