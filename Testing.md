@@ -208,7 +208,7 @@ FP64 numbers are within an absolute margin or a ULP margin. Details can be found
 in the doxygen documentation in
 [`testing_utilities.h`](../blob/CAAR/src/utils/testing_utilities.h) and a usage
 example can be found at
-[`cholla/src/riemann_solvers/hllc_cuda_test.cpp`](../blob/CAAR/src/riemann_solvers/hllc_cuda_test.cpp).
+[`cholla/src/riemann_solvers/hllc_cuda_test.cpp`](../blob/CAAR/src/riemann_solvers/hllc_cuda_tests.cu).
 If required in the future FP32, or any other precision, versions of
 `nearlyEqualDbl` and `ulpsDistanceDbl` can be added easily.
 
