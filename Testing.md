@@ -1,7 +1,7 @@
 # Testing
 
-> *Note: Testing is still in beta and is missing some features, namely MPI system
-> tests and testing automation. If you spot any errors or bugs please create an
+> *Note: Testing is still in beta and is missing some features, namely testing
+> automation. If you spot any errors or bugs please create an
 > [issue](https://github.com/cholla-hydro/cholla/issues) and we'll work on
 > resolving it.*
 
