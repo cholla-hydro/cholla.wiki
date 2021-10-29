@@ -224,7 +224,7 @@ how to write quality tests. Some of those resources can be found in the
 [Useful Links & Guides](#useful-links--guides) section and I encourage you to
 use other guides as well that make sense for you. Here are some basics to get
 you started along with an example in
-[`cholla/src/riemann_solvers/hllc_cuda_test.cpp`](../blob/CAAR/src/riemann_solvers/hllc_cuda_test.cpp):
+[`cholla/src/riemann_solvers/hllc_cuda_test.cpp`](../blob/CAAR/src/riemann_solvers/hllc_cuda_test.cu):
 
 
 ### Testing Strategies
