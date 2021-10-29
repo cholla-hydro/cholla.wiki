@@ -239,7 +239,7 @@ you started along with an example in
 - Death Tests - test that the code crashes, segfaults, etc when it should.
   - Special naming convention should be used. Specifically the name of all test
     suites/fixtures with a death test in them should end in `DeathTest`
-    [Reason](http://google.github.io/googletest/advanced.html#death-tests-and-threads)
+    ([Reason](http://google.github.io/googletest/advanced.html#death-tests-and-threads))
 - Performance Tests
   1. Benchmark the code. There's a library for this or you can do it yourself
   2. Compare the execution time to the fiducial time with EXPECT_NEAR using an
