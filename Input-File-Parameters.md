@@ -1,4 +1,4 @@
-This page briefly describes parameters that may be defined in the input file. All parameters are case sensitive. Required parameters for all setups are listed first, followed by optional parameters required for specific Makefile flags or initial conditions. A [sample](https://github.com/cholla-hydro/cholla/blob/master/tests/sample.txt) parameter file can be found in the [tests](https://github.com/cholla-hydro/cholla/tree/master/tests) directory.
+This page briefly describes parameters that may be defined in the input file. All parameters are case sensitive. Required parameters for all setups are listed first, followed by optional parameters required for specific Makefile flags or initial conditions. A [sample](https://github.com/cholla-hydro/cholla/blob/master/examples/sample.txt) parameter file can be found in the [examples](https://github.com/cholla-hydro/cholla/tree/master/examples) directory.
 
 # Required Parameters
 
@@ -28,7 +28,7 @@ For 1D problems, ny and nz should be set to 1. For 2D problems, nz should be set
 
 **gamma**: ratio of specific heats, Cholla currently supports only a single gamma for all cells
 
-**init**: name of initial conditions. Case sensitive. Current options include Constant, Sound_Wave, Square_Wave, Riemann, Shu_Osher, Blast_1D, KH, KH_res_ind, Rayleigh_Taylor, Implosion_2D, Gresho, Noh_2D, Noh_3D, Disk_2D, Disk_3D, Spherical_Overpressure_3D, Spherical_Overdensity_3D, Uniform, Zeldovich_Pancake, and Read_Grid. See [initial_conditions.cpp](https://github.com/cholla-hydro/cholla/blob/master/src/initial_conditions.cpp) for more information about each option. Sample input parameter files for many of these problems can be found in the [tests](https://github.com/cholla-hydro/cholla/tree/master/tests) directory.
+**init**: name of initial conditions. Case sensitive. Current options include Constant, Sound_Wave, Square_Wave, Riemann, Shu_Osher, Blast_1D, KH, KH_res_ind, Rayleigh_Taylor, Implosion_2D, Gresho, Noh_2D, Noh_3D, Disk_2D, Disk_3D, Spherical_Overpressure_3D, Spherical_Overdensity_3D, Uniform, Zeldovich_Pancake, and Read_Grid. See [initial_conditions.cpp](https://github.com/cholla-hydro/cholla/blob/master/src/initial_conditions.cpp) for more information about each option. Sample input parameter files for many of these problems can be found in the [examples](https://github.com/cholla-hydro/cholla/tree/master/examples) directory.
 
 **outdir**: path to output directory
 
@@ -56,7 +56,7 @@ Given as a number, options include 1 (periodic), 2 (reflective), 3 (transmissive
 
 **nfull**: If slice or projection outputs are being used, set to define the multiple of `outstep` for full grid outputs to be made
 
-**custom_bcnd**: If using a custom boundary condition, name of the boundary condition corresponding to the user-defined function, set in the `Custom_Boundary` function in [boundary_conditions.cpp](https://github.com/cholla-hydro/cholla/blob/master/src/boundary_conditions.cpp) 
+**custom_bcnd**: If using a custom boundary condition, name of the boundary condition corresponding to the user-defined function, set in the `Custom_Boundary` function in [boundary_conditions.cpp](https://github.com/cholla-hydro/cholla/blob/master/src/boundary_conditions.cpp)
 
 ### Needed for Rotated Projection Outputs
 
