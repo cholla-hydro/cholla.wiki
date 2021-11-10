@@ -312,6 +312,30 @@ and here's detailed instructions:
    - Example: for the test above the fiducial data file should be named
      `tHYDROSYSTEMSodShockTube_CorrectInputExpectCorrectOutput.h5`
 
+#### System Tests with Particles
+
+Since the particle data is stored in a different file and different format than
+the hydro fields data slightly more work is required to get it working. The
+`SystemTestRunner` class requires that all the fiducial data be stored in a
+single HDF5 file. To combine the fields file (e.g. `1.h5.0`) and the particle
+file (e.g. `1_particles.h5.0`) use the `combine_hydro_particles.py` script in
+`python_sripts`. Simple edit the path variables to point at your file and then
+run the script then put the combined file in `src/system_tests/fiducial_data`
+with the usual naming convention. If your test case is particles only and does
+not output a hydro field file then all you need to do is change the name of the
+`density` dataset in the `_particles.h5` to `particle_density` then name and
+locate the file according to convention.
+
+As well as setting up the fiducial files correctly you must set member variables
+to tell the object to look for particle data files (or not to look for hydro
+data files).
+- `particleDataExists` - Defaults to `false`. If true then particle data files
+  are searched for and will be compared to fiducial values. If false then it is
+  assumed that the test produces no particle data.
+- `hydroDataExists` - Defaults to `true`. If true then hydro data files are
+  searched for and will be compared to fiducial values. If false then it is
+  assumed that the test produces no hydro field data
+
 #### Advanced System Tests
 
 If you want to generate the fiducial data on the fly or have finer control over
