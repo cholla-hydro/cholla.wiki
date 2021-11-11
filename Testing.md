@@ -326,15 +326,17 @@ not output a hydro field file then all you need to do is change the name of the
 `density` dataset in the `_particles.h5` to `particle_density` then name and
 locate the file according to convention.
 
-As well as setting up the fiducial files correctly you must set member variables
+As well as setting up the fiducial files correctly you must set the constructor
 to tell the object to look for particle data files (or not to look for hydro
-data files).
-- `particleDataExists` - Defaults to `false`. If true then particle data files
-  are searched for and will be compared to fiducial values. If false then it is
-  assumed that the test produces no particle data.
-- `hydroDataExists` - Defaults to `true`. If true then hydro data files are
-  searched for and will be compared to fiducial values. If false then it is
-  assumed that the test produces no hydro field data
+data files). If you just want to turn on particle data then you can initialize
+the object like
+```cpp
+// Turn on particle data
+systemTest::SystemTestRunner particleAndHydro(true);
+
+// Turn on particle data and turn off hydro data
+systemTest::SystemTestRunner particleOnly(true, false);
+```
 
 #### Advanced System Tests
 
@@ -346,8 +348,9 @@ doxygen comments in the
 header.
 
 - `Constructor`: When initializing the object make sure to pass the appropriate
-  booleans to indicate if you're using a fiducial data file and/or settings
-  file. The default is to use both.
+  booleans to indicate if you're using particle data, hydro data, a fiducial
+  data file and/or settings file. The default is to use hydro data, not use
+  particle data, and use both a fiducial data file and a input file
 - `runTest`: Runs the system test as set up
 - `setChollaLaunchParams`: Takes a `std::string` of Cholla settings overrides to
   use when launching Cholla. Details in
@@ -364,16 +367,17 @@ header.
 - `getTestFile`: Returns the `H5::H5File` object for the test HDF5 file
 - `setCompareNumTimeSteps`: Choose whether or not to compare the number of time
   steps
-- `generateConstantArray`: Takes a double value and shape of an array then
-  returns an array populated by that value. Note that it's always a 1D array
+- `generateConstantData`: Takes a double value and shape of an field then
+  returns a vector populated by that value. Note that it's always a 1D vector
   whose size is the product of the shape requested. So if you ask for a 10x10x10
-  array it returns a 1D array with 1,000 elements. Can be indexed with this
+  vector it returns a 1D vector with 1,000 elements. Can be indexed with this
   equation `index = (xIndex * lengthInY + yIndex) * lengthInZ + zIndex;`
-- `generateSineArray`: Takes a series of values and a shape then returns an
-  array containing a sine wave with those settings. Also returns a 1D array.
+- `generateSineData`: Takes a series of values and a shape then returns an
+  vector containing a sine wave with those settings. Also returns a 1D vector.
 - `setFiducialData`: Used to add a new fiducial dataset to be compared against.
-  Takes the field name, array, array length, and (optionally) the number of time
-  steps.
+  Takes the field name and vector
+- `setFiducialNumTimeSteps`: Set the number of fiducial time steps. Only works
+  if no fiducial file is used.
 - The `globalRunCholla` and `globalCompareSystemTestResults` global variables
   can be used within your system test to control which parts are run in the case
   of a run where either Cholla is not run or the comparison is not performed.
@@ -406,15 +410,11 @@ header.
       // Don't compare the time steps
       testObject.setCompareNumTimeSteps(false);
 
-      // Generate a constant array and add them as fiducial data to compare against
+      // Generate a constant vector and add them as fiducial data to compare against
       testObject.setFiducialData(fieldName[0], // The name of this dataset
-                                 testObject.generateConstantArray(1.2, 10, 10, 10),
-                                 1000,  // The size of the array
-                                 14);   // The number of time steps
+                                 testObject.generateConstantData(1.2, 10, 10, 10))
       testObject.setFiducialData(fieldName[0], // The name of this dataset
-                                 testObject.generateConstantArray(3.1, 10, 10, 10),
-                                 1000,  // The size of the array
-                                 14);   // The number of time steps
+                                 testObject.generateConstantData(3.1, 10, 10, 10))
 
       // Run the test
       testObject.runTest();
