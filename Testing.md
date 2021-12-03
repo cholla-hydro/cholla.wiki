@@ -117,8 +117,8 @@ To run a different make type just replace `hydro` with the name of the make type
      unverified.
    - `--build-type` - The make type used, e.g. `hydro`, `gravity`, etc.
    - `--machine` - The machine used. Must match the name returned by [`cholla/builds/machine.sh`](../blob/CAAR/builds/machine.sh)
-   - A full launch command looks like:
-     - {chollaRoot}/bin/cholla.type.machine.tests --cholla-root {chollaRoot} --build-type hydro --machine spock
+   - A full launch command that runs all the hydro tests looks like:
+     - `{chollaRoot}/bin/cholla.type.machine.tests --cholla-root {chollaRoot} --build-type hydro --machine spock --gtest_filter=*tALL*:*tHYDRO*`
    - **Optional Flags**
      - `--mpi-launcher` - The mpi launcher to use. It *must* end in the
        parameter that indicates the number of ranks to launch and that parameter
@@ -145,7 +145,7 @@ To run a different make type just replace `hydro` with the name of the make type
 A full list of GoogleTest's command line arguments and their usage can be found in their [Running Tests: Advanced Options](https://google.github.io/googletest/advanced.html#running-test-programs-advanced-options) documentation or by running a GoogleTest executable with the `--help` argument. Here are a few options of particular note, please refer to the GoogleTest documentation for full details
 
 - `--gtest_list_tests` - Lists names of all tests, does not run them
-- `--gtest_filter=POSITIVE_PATTERNS[-NEGATIVE_PATTERNS]` - Filters tests so that only those that match the positive patterns and don't match the negative patterns are run. Note that multiple positive patterns use an inclusive or, all tests that match any positive pattern will be run.
+- `--gtest_filter=POSITIVE_PATTERNS[-NEGATIVE_PATTERNS]` - Filters tests so that only those that match the positive patterns and don't match the negative patterns are run. Note that the patterns are case sensitive and multiple positive patterns use an inclusive or, all tests that match any positive pattern will be run.
 - `--gtest_output=(json|xml)[:DIRECTORY_PATH/|:FILE_PATH]` - generate a report on the results of the tests
 - `--gtest_death_test_style=(fast|threadsafe)` - Choose death test style. Set to `threadsafe` within our testing `main` function. Don't change this unless you know what you're doing.
 - There are a series of flags that effect how GTest handles failures. Includes setting debugger break points, C++ exceptionss, etc.
