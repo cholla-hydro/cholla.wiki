@@ -81,6 +81,15 @@ function `buildAndRunTests` that runs all the other functions in the proper
 order, make sure to indicate which compiler is being used with the `-c` flag.
 Details can be found in the block comments above each function.
 
+Example, using the script to build with GCC and running all hydro tests:
+```bash
+> cd cholla
+> source builds/scripts/run_tests.sh
+> buildAndRunTests -c gcc -t hydro
+```
+To run a different make type just replace `hydro` with the name of the make type. To use a different compiler then replace `gcc` with the name of that compiler. Note that it must exactly match the name used in the setup file, i.e. on Summit you can use `xl` or `gcc`.
+
+
 ### Building & Launching Manually
 
 1. Check that GoogleTest is installed in your machine and load the module if
@@ -132,13 +141,14 @@ Details can be found in the block comments above each function.
        can be used to only run certain tests and `--gtest_output` can be use to
        generate XML or JSON reports
 
-Example,building with GCC and running all hydro tests:
-```bash
-> cd cholla
-> source builds/scripts/run_tests.sh
-> buildAndRunTests -c gcc -t hydro
-```
-To run a different make type just replace `hydro` with the name of the make type. To use a different compiler then replace `gcc` with the name of that compiler. Note that it must exactly match the name used in the setup file, i.e. on Summit you can use `xl` or `gcc`.
+### GoogleTest Command Line Arguments
+A full list of GoogleTest's command line arguments and their usage can be found in their [Running Tests: Advanced Options](https://google.github.io/googletest/advanced.html#running-test-programs-advanced-options) documentation or by running a GoogleTest executable with the `--help` argument. Here are a few options of particular note, please refer to the GoogleTest documentation for full details
+
+- `--gtest_list_tests` - Lists names of all tests, does not run them
+- `--gtest_filter=POSITIVE_PATTERNS[-NEGATIVE_PATTERNS]` - Filters tests so that only those that match the positive patterns and don't match the negative patterns are run. Note that multiple positive patterns use an inclusive or, all tests that match any positive pattern will be run.
+- `--gtest_output=(json|xml)[:DIRECTORY_PATH/|:FILE_PATH]` - generate a report on the results of the tests
+- `--gtest_death_test_style=(fast|threadsafe)` - Choose death test style. Set to `threadsafe` within our testing `main` function. Don't change this unless you know what you're doing.
+- There are a series of flags that effect how GTest handles failures. Includes setting debugger break points, C++ exceptionss, etc.
 
 
 ## Writing New Tests
