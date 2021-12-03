@@ -132,6 +132,15 @@ Details can be found in the block comments above each function.
        can be used to only run certain tests and `--gtest_output` can be use to
        generate XML or JSON reports
 
+Example,building with GCC and running all hydro tests:
+```bash
+> cd cholla
+> source builds/scripts/run_tests.sh
+> buildAndRunTests -c gcc -t hydro
+```
+To run a different make type just replace `hydro` with the name of the make type. To use a different compiler then replace `gcc` with the name of that compiler. Note that it must exactly match the name used in the setup file, i.e. on Summit you can use `xl` or `gcc`.
+
+
 ## Writing New Tests
 
 In general any test consists of a couple of components
