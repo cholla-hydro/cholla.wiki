@@ -20,7 +20,7 @@ and a series of "unit" attributes, that provide the conversion between whatever 
 - 'velocity_unit'
 - 'energy_unit'
 
-So, for example, if you have read the density into an array, 'd', multiplying that array by the density unit would convert it to $g/cm^3$.
+So, for example, if you have read the density into an array, 'd', multiplying that array by the density unit would convert it to $$g/cm^3$$.
 
 ### Datasets
 Datasets contain the different fields that are evolved by the simulation. They are 1, 2, or 3 dimensional arrays, corresponding to the dimensionality of the simulation. The following are fields that are always present in a hydrodynamic simulation (all are output in code units):
