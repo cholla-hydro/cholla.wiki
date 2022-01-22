@@ -10,15 +10,17 @@ The following attributes are attached to all Cholla outputs:
 - 'n_step', the simulation step when the data was output
 
 Additional attributes that are attached to newer Cholla outputs include:
-- 'dx', a three dimensional attribute that gives the x, y, and z dimensions of a cell, in code units
+- 'dx', a three dimensional attribute that gives the x, y, and z dimensions of a cell, in code units,
 
-and a series of "unit" attributes, that provide the conversion between whatever units the code was run in and cgs
+and a series of "unit" attributes, that provide the conversion between whatever units the code was run in and cgs:
 - 'length_unit'
 - 'time_unit'
 - 'mass_unit'
 - 'density_unit'
 - 'velocity_unit'
 - 'energy_unit'
+
+So, for example, if you have read the density into an array, 'd', multiplying that array by the density unit would convert it to g/cm^3.
 
 ### Datasets
 Datasets contain the different fields that are evolved by the simulation. They are 1, 2, or 3 dimensional arrays, corresponding to the dimensionality of the simulation. The following are fields that are always present in a hydrodynamic simulation (all are output in code units):
