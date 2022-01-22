@@ -11,6 +11,7 @@ The following attributes are attached to all Cholla outputs:
 
 Additional attributes that are attached to newer Cholla outputs include:
 - 'dx', a three dimensional attribute that gives the x, y, and z dimensions of a cell, in code units
+
 and a series of "unit" attributes, that provide the conversion between whatever units the code was run in and cgs
 - 'length_unit'
 - 'time_unit'
