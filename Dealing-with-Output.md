@@ -26,9 +26,11 @@ Datasets contain the different fields that are evolved by the simulation. They a
 - 'momentum_y', the y-momentum density
 - 'momentum_z', the z-momentum density
 - 'Energy', the total energy density
+
 If Cholla is run with the dual energy flag on ('DE'), the thermal energy field will also be present:
 - 'GasEnergy', the thermal energy density
+
 And if Cholla is run with passive scalars, a number of scalar fields may also be present, e.g.:
 - 'scalar0', the density of the passive scalar
 
-## Particle data
+### Particle data
