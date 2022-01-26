@@ -5,7 +5,6 @@
 > [issue](https://github.com/cholla-hydro/cholla/issues) and we'll work on
 > resolving it.*
 
-
 ## Terminology
 
 Let's cover some of the relevant terminology first:
@@ -40,7 +39,6 @@ Let's cover some of the relevant terminology first:
   that will be tested. This can be done as part of the design phase to make sure
   the end product matches all the requirements.
 
-
 ## Useful Links & Guides
 
 - *Note that a lot of these links lead to specific companies who are selling
@@ -66,7 +64,6 @@ Let's cover some of the relevant terminology first:
 - (3)[HPC testing best practices, one of the talks here](https://ideas-productivity.org/events/hpc-best-practices-webinars/)
 - (3)[gtest MPI listener](https://github.com/LLNL/gtest-mpi-listener)
 
-
 ## Building & Running Existing Tests
 
 ### Building & Launching with the Included Script
@@ -82,13 +79,14 @@ order, make sure to indicate which compiler is being used with the `-c` flag.
 Details can be found in the block comments above each function.
 
 Example, using the script to build with GCC and running all hydro tests:
+
 ```bash
 > cd cholla
 > source builds/scripts/run_tests.sh
 > buildAndRunTests -c gcc -t hydro
 ```
-To run a different make type just replace `hydro` with the name of the make type. To use a different compiler then replace `gcc` with the name of that compiler. Note that it must exactly match the name used in the setup file, i.e. on Summit you can use `xl` or `gcc`.
 
+To run a different make type just replace `hydro` with the name of the make type. To use a different compiler then replace `gcc` with the name of that compiler. Note that it must exactly match the name used in the setup file, i.e. on Summit you can use `xl` or `gcc`.
 
 ### Building & Launching Manually
 
@@ -142,18 +140,19 @@ To run a different make type just replace `hydro` with the name of the make type
        generate XML or JSON reports
 
 ### GoogleTest Command Line Arguments
+
 A full list of GoogleTest's command line arguments and their usage can be found in their [Running Tests: Advanced Options](https://google.github.io/googletest/advanced.html#running-test-programs-advanced-options) documentation or by running a GoogleTest executable with the `--help` argument. Here are a few options of particular note, please refer to the GoogleTest documentation for full details
 
 - `--gtest_list_tests` - Lists names of all tests, does not run them
 - `--gtest_filter=POSITIVE_PATTERNS[-NEGATIVE_PATTERNS]` - Filters tests so that only those that match the positive patterns and don't match the negative patterns are run. Note that the patterns are case sensitive and multiple positive patterns use an inclusive or, all tests that match any positive pattern will be run.
 - `--gtest_output=(json|xml)[:DIRECTORY_PATH/|:FILE_PATH]` - generate a report on the results of the tests
 - `--gtest_death_test_style=(fast|threadsafe)` - Choose death test style. Set to `threadsafe` within our testing `main` function. Don't change this unless you know what you're doing.
-- There are a series of flags that effect how GTest handles failures. Includes setting debugger break points, C++ exceptionss, etc.
-
+- There are a series of flags that effect how GTest handles failures. Includes setting debugger break points, C++ exceptions, etc.
 
 ## Writing New Tests
 
 In general any test consists of a couple of components
+
 - A call to one of GoogleTest's `TEST` macros. Usually this will just be the
   [`TEST`](https://google.github.io/googletest/reference/testing.html#TEST)
   macro but there are other options for
@@ -197,6 +196,7 @@ In general any test consists of a couple of components
     you compare their contents you would use an '`ASSERT` since there's no point
     in comparing energy to density for example.
 - Example:
+
       ```cpp
       // External Libraries and Headers
       #include <gtest/gtest.h>
@@ -211,7 +211,6 @@ In general any test consists of a couple of components
           EXPECT_EQ(fiducialResult, testResult);
       }
       ```
-
 
 ### Comparing Floating Point Numbers
 
@@ -231,7 +230,6 @@ example can be found at
 If required in the future FP32, or any other precision, versions of
 `nearlyEqualDbl` and `ulpsDistanceDbl` can be added easily.
 
-
 ### Writing New Unit or Integration Tests
 
 New unit or integration tests, or any non-system test, is done using standard
@@ -244,7 +242,6 @@ how to write quality tests. Some of those resources can be found in the
 use other guides as well that make sense for you. Here are some basics to get
 you started along with an example in
 [`cholla/src/riemann_solvers/hllc_cuda_test.cu`](../blob/CAAR/src/riemann_solvers/hllc_cuda_tests.cu):
-
 
 ### Testing Strategies
 
@@ -263,7 +260,6 @@ you started along with an example in
   1. Benchmark the code. There's a library for this or you can do it yourself
   2. Compare the execution time to the fiducial time with EXPECT_NEAR using an
      appropriate margin of error
-
 
 ### Writing New System Tests
 
@@ -349,6 +345,7 @@ As well as setting up the fiducial files correctly you must set the constructor
 to tell the object to look for particle data files (or not to look for hydro
 data files). If you just want to turn on particle data then you can initialize
 the object like
+
 ```cpp
 // Turn on particle data
 systemTest::SystemTestRunner particleAndHydro(true);
@@ -408,6 +405,7 @@ header.
   ranks is large the overall domain should be small, on the order of 10^3 cells
   per GPU.
 - Example:
+
     ```cpp
     // External Libraries and Headers
     #include <gtest/gtest.h>
@@ -440,7 +438,6 @@ header.
     }
     ```
 
-
 ## Naming Scheme
 
 GoogleTest allows you to choose which tests to run at runtime via standard
@@ -460,10 +457,10 @@ it avoides myriad special cases. Details can be found
 [here](https://github.com/google/googletest/blob/master/docs/faq.md#why-should-test-suite-names-and-test-names-not-contain-underscore).
 
 Here are some examples of full test names to refer to:
+
 - Unit test for the HLLC Riemann solver
   `tHYDROtDiskCalculateHLLCFluxesCUDA.LeftSideExpectCorrectOutput`
 - System test `tHYDROSYSTEMSodShockTube.CorrectInputExpectCorrectOutput`
-
 
 ### File Naming Conventions
 
@@ -475,13 +472,12 @@ Here are some examples of full test names to refer to:
   - Example: the tests file for `hllc_cuda.cu` is `hllc_cuda_tests.cu`
 - System tests for a given make type should all be in the
   `TypeName_system_tests.cpp` file within `cholla/src/system_tests`.
-   - Example: All the system tests for the `hydro` make type should be in the
-     [`cholla/src/system_tests/hydro_system_tests.cpp`](../blob/CAAR/src/system_tests/hydro_system_tests.cpp)
-     file.
+  - Example: All the system tests for the `hydro` make type should be in the
+    [`cholla/src/system_tests/hydro_system_tests.cpp`](../blob/CAAR/src/system_tests/hydro_system_tests.cpp)
+    file.
 - System test settings and fiducial data files should be named according to the
   requirements in the [Writing New System Tests](#writing-new-system-tests)
   section.
-
 
 ### Test Suite/Fixture Naming Conventions
 
@@ -491,15 +487,15 @@ Here are some examples of full test names to refer to:
   runtime each make type should start with a lowercase `t` so that we can match patterns
   like `tHYDRO` rather than just `HYDRO` which could show up in another part of the
   full test name
-   - Example: `tHYDROtPARTICLEStGRAVITY` would be the first part of a
-     suite/fixture name that only runs for the hydro, particles, and gravity
-     make types. `tALL` would run the test during all make types.
+  - Example: `tHYDROtPARTICLEStGRAVITY` would be the first part of a
+    suite/fixture name that only runs for the hydro, particles, and gravity
+    make types. `tALL` would run the test during all make types.
 - Test suite/fixture names should be in PascalCase and clearly indicate what code unit (class, method,
   function, etc) is being tested and if there are multiple suites/fixtures for a code
   unit then the test name should clearly indicate what makes a specific suite
   unique. If the code unit name contains underscores then omit them and write the name in
   PascalCase unless that clearly doesn't make sense, i.e. acronyms and similar.
-   - Example: `tHYDROCalculateHLLCFluxesCUDA`
+  - Example: `tHYDROCalculateHLLCFluxesCUDA`
 - The name of any test suite/fixture which contains a death test must end in
   `DeathTest`. This is a special flag that GoogleTest uses to help aid in
   thread safety.
@@ -508,15 +504,14 @@ Here are some examples of full test names to refer to:
   `SYSTEM` keyword then the problem under test.
   - Example: `tHYDROSYSTEMSodShockTube`
 
-
 ### Test Naming Conventions
 
 - Test names should be in PascalCase and clearly indicate what specific state is
   being tested, the word `Expect`, then what the desired result is. The general
   format should be `StateUnderTestExpectBehavior`.
-   - Examples
-     - `SodShockLeftSideExpectCorrectOutput`
-     - `SodShockLeftSideExpectSegFault`
+  - Examples
+    - `SodShockLeftSideExpectCorrectOutput`
+    - `SodShockLeftSideExpectSegFault`
 - System test names should follow the rules for test names. If it's an MPI test
   then the number of ranks should be noted after the state being tested followed
   by `MpiRanks`; if the number of ranks is 1,000 or over then a `k` can be used.
@@ -526,7 +521,6 @@ Here are some examples of full test names to refer to:
     - `CorrectInput8MpiRanksExpectCorrectOutput`
     - `CorrectInput50kMpiRanksExpectCorrectOutput`
     - `NegativePressureExpectSegfault`
-
 
 ## Automated Testing
 
