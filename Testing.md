@@ -368,11 +368,18 @@ header.
   data file and/or settings file. The default is to use hydro data, not use
   particle data, and use both a fiducial data file and a input file
 - `runTest`: Runs the system test as set up
-- `setChollaLaunchParams`: Takes a `std::string` of Cholla settings overrides to
+- `chollaLaunchParams`: A `std::string` of Cholla settings overrides to
   use when launching Cholla. Details in
   [this PR](https://github.com/cholla-hydro/cholla/pull/87)
 - `numMpiRanks`: A member variable that indicates how many MPI ranks of Cholla
   to run, defaults to 1.
+- Various getters for path variables, all return std::string objects:
+  - `getChollaPath` - The path to the Cholla executable
+  - `getChollaSettingsFilePath` - The full filename/path of the settings file
+    used to launch Cholla
+  - `getOutputDirectory` - The path to the directory where output is stored
+  - `getConsoleOutputPath` - The full filename/path to the file where all the
+    console output is stored.
 - `getDataSetsToTest`: Return a `std::vector<std::string>` of all the dataset
   names that will be compared. If an fiducial HDF5 file is used it defaults to a
   vector of all the datasets. If no fiducial HDF5 is used then it defaults to
@@ -404,9 +411,12 @@ header.
   the comparison is always done single threaded and so even if the number of
   ranks is large the overall domain should be small, on the order of 10^3 cells
   per GPU.
-- Example:
+- Examples:
 
     ```cpp
+    // Example for generating fiducial data on the fly rather than getting it
+    // from a fiducial data file
+
     // External Libraries and Headers
     #include <gtest/gtest.h>
     #include <vector>
@@ -435,6 +445,40 @@ header.
 
       // Run the test
       testObject.runTest();
+    }
+    ```
+
+    ```cpp
+    // Example for using the class to just launch Cholla then checking for
+    // correctness yourself
+
+    // External Libraries and Headers
+    #include <gtest/gtest.h>
+    #include <vector>
+    #include <string>
+
+    // Local includes
+    #include "../system_tests/system_tester.h"
+    TEST(testSuiteName,
+         individualTestName)
+    {
+      // Instantiate the object
+      systemTest::SystemTestRunner testObject(false, false, false);
+
+      // Launch Cholla
+      testObject.launchCholla();
+
+      // Get the various paths you might need
+      std::string chollaPath        = testObject.getChollaPath();
+      std::string settingFilePath   = testObject.getChollaSettingsFilePath();
+      std::string outputDirectory   = testObject.getOutputDirectory();
+      std::string consoleOutputFile = testObject.getConsoleOutputPath();
+
+      // Check for correctness and capture results
+      /* your code here */
+
+      // Run GoogleTest assertion
+      EXPECT_TRUE(result);
     }
     ```
 
