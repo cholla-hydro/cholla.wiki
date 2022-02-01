@@ -502,8 +502,8 @@ it avoides myriad special cases. Details can be found
 
 Here are some examples of full test names to refer to:
 
-- Unit test for the HLLC Riemann solver
-  `tHYDROtDiskCalculateHLLCFluxesCUDA.LeftSideExpectCorrectOutput`
+- Example unit test name for the HLLC Riemann solver
+  `tHYDROtGRAVITYCalculateHLLCFluxesCUDA.LeftSideExpectCorrectOutput`
 - System test `tHYDROSYSTEMSodShockTube.CorrectInputExpectCorrectOutput`
 
 ### File Naming Conventions
