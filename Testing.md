@@ -78,6 +78,13 @@ function `buildAndRunTests` that runs all the other functions in the proper
 order, make sure to indicate which compiler is being used with the `-c` flag.
 Details can be found in the block comments above each function.
 
+To use `buildAndRunTests` you need to have GoogleTest available. You can either
+load a GoogleTest module or install and compile it from source yourself. If
+you load it with a module make sure the `GOOGLETEST_ROOT` environment variable
+is pointing at the install path. If you compile it yourself then you can use the
+`buildGoogleTest` function in `run_tests.sh` or pass `buildAndRunTests` the `-g`
+flag.
+
 Example, using the script to build with GCC and running all hydro tests:
 
 ```bash
