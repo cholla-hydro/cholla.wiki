@@ -93,7 +93,7 @@ Example, using the script to build with GCC and running all hydro tests:
 > buildAndRunTests -c gcc -t hydro
 ```
 
-To run a different make type just replace `hydro` with the name of the make type. To use a different compiler then replace `gcc` with the name of that compiler. Note that it must exactly match the name used in the setup file, i.e. on Summit you can use `xl` or `gcc`.
+To run a different make type just replace `hydro` with the name of the make type. To use a different compiler then replace `gcc` with the name of that compiler. Note that it must exactly match the name used in the setup file, i.e. on Summit you can use `xl`.
 
 ### Building & Launching Manually
 
@@ -586,3 +586,11 @@ don't want a separate HIP build for each version of CUDA we decide to test;
 there's a comment in `build_tests.yml` that details how to do this. Note that
 this GitHub Actions workflow *does not* actually run the tests, it just builds
 Cholla and the tests to make sure that everything compiles.
+
+## Known issues
+
+### Summit
+- Since the system tests launch MPI jobs the tests must be run from within a job, 
+  running on the header nodes is blocked by Summit
+- Currently running the tests when compiled with GCC doesn't work on Summit, you 
+  have to use XL. The cause is unclear since GCC works fine on other systems
