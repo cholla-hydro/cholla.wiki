@@ -5,64 +5,7 @@
 > [issue](https://github.com/cholla-hydro/cholla/issues) and we'll work on
 > resolving it.*
 
-## Terminology
-
-Let's cover some of the relevant terminology first:
-
-- "Unit test" - Test a single "unit" of code such as a function, class method,
-  constructor, etc.
-  - Example: Testing that a function that just computes pressure
-- "Integration Test" - Test how multiple units of code work together.
-  - Example: testing an entire Riemann solver instead of just the individual
-    functions within it
-- "System Test" or "End-to-End (E2E) Test" - Testing the entire code to make
-  sure it produces the correct result or action. In our case this can be done
-  with the `systemTest::systemTestRunner` function
-- "Regression test" - Test that new changes have not broken the code or
-  introduced new bugs. Unit, integration, and system tests can all be regression
-  tests
-- "Performance Test" - Make sure the thing you're testing doesn't take more time,
-  memory, or other resources than expected
-- "Mocking" - Some tests might have a dependency that doesn't behave in a
-  predictable way for testing or is otherwise undesirable to run for testing and
-  so we need to make fake or "mocked" version that does.
-  - Example: A random number generator. In production we want it to be random
-    but in testing we might always want it to return the same value so that a
-    code unit that depends on it produces deterministic results
-- "Automated Testing" - Running tests automatically based on some event.
-  Typically this event is something like pushing to GitHub or opening a pull
-  request.
-- "Continuous Integration (CI)" - Quickly integrating changes from different
-  developers using some sort of automated build, test, deployment system. See
-  the links in the Useful Links & Guides section for more info.
-- "Test Driven Development (TDD)" - Writing the tests *before* you write the code
-  that will be tested. This can be done as part of the design phase to make sure
-  the end product matches all the requirements.
-
-## Useful Links & Guides
-
-- *Note that a lot of these links lead to specific companies who are selling
-  testing software or something similar. The guides are still good, they're just
-  trying to promote their own product. I'm not endorsing their product or
-  suggesting we use it, I just liked the guide.*
-- *links marked with a '1' are must reads, '2' means helpful but not required,
-  '3' is for additional reading*
-- (1)[Software Testing Methodologies](https://smartbear.com/learn/automated-testing/software-testing-methodologies/)
-- (1)[GoogleTest Primer](http://google.github.io/googletest/primer.html)
-- (2)[Comparing Floating Point Numbers, 2012 Edition](https://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/)
-  - This appears to be the bible on comparing floating point numbers. Most other
-    articles I found linked back to this as their primary source and GoogleTest
-    cites it as their rational for their FP comparison assertions. This is also
-    part of an excellent series of blogs on floating point numbers
-- (2)[What is Continuous Integration?](https://www.atlassian.com/continuous-delivery/continuous-integration)
-- (2)[What Is End To End Testing? A Helpful Introductory Guide](https://www.testim.io/blog/end-to-end-testing-guide/)
-- (2)[Test Driven Development](https://en.wikipedia.org/wiki/Test-driven_development)
-- (2)[How to test software, part I: mocking, stubbing, and contract testing](https://circleci.com/blog/how-to-test-software-part-i-mocking-stubbing-and-contract-testing/)
-- (3)Best Practices for HPC Software Developers: #4 "Testing & Documenting Your Code" ([video](https://www.youtube.com/watch?v=kAC0N84JaHA))([slides](https://www.olcf.ornl.gov/wp-content/uploads/2016/04/testing_webinar.pdf))
-- (3)[Automated Regression Testing: Everything You Need To Know](https://www.testim.io/blog/automated-regression-testing/)
-- (3)[Software Testing](https://en.wikipedia.org/wiki/Software_testing#Testing_approach)
-- (3)[HPC testing best practices, one of the talks here](https://ideas-productivity.org/events/hpc-best-practices-webinars/)
-- (3)[gtest MPI listener](https://github.com/LLNL/gtest-mpi-listener)
+If you are new to the testing world, check the bottom of this page for a glossary and links to various sites with more information.
 
 ## Building & Running Existing Tests
 
@@ -594,3 +537,63 @@ Cholla and the tests to make sure that everything compiles.
   running on the header nodes is blocked by Summit
 - Currently running the tests when compiled with GCC doesn't work on Summit, you 
   have to use XL. The cause is unclear since GCC works fine on other systems
+
+
+## Glossary
+
+The glossary below provides the meaning of various terms used on this page:
+
+- "Unit test" - Test a single "unit" of code such as a function, class method,
+  constructor, etc.
+  - Example: Testing that a function that just computes pressure
+- "Integration Test" - Test how multiple units of code work together.
+  - Example: testing an entire Riemann solver instead of just the individual
+    functions within it
+- "System Test" or "End-to-End (E2E) Test" - Testing the entire code to make
+  sure it produces the correct result or action. In our case this can be done
+  with the `systemTest::systemTestRunner` function
+- "Regression test" - Test that new changes have not broken the code or
+  introduced new bugs. Unit, integration, and system tests can all be regression
+  tests
+- "Performance Test" - Make sure the thing you're testing doesn't take more time,
+  memory, or other resources than expected
+- "Mocking" - Some tests might have a dependency that doesn't behave in a
+  predictable way for testing or is otherwise undesirable to run for testing and
+  so we need to make fake or "mocked" version that does.
+  - Example: A random number generator. In production we want it to be random
+    but in testing we might always want it to return the same value so that a
+    code unit that depends on it produces deterministic results
+- "Automated Testing" - Running tests automatically based on some event.
+  Typically this event is something like pushing to GitHub or opening a pull
+  request.
+- "Continuous Integration (CI)" - Quickly integrating changes from different
+  developers using some sort of automated build, test, deployment system. See
+  the links in the Useful Links & Guides section for more info.
+- "Test Driven Development (TDD)" - Writing the tests *before* you write the code
+  that will be tested. This can be done as part of the design phase to make sure
+  the end product matches all the requirements.
+
+## Useful Links & Guides
+
+- *Note that a lot of these links lead to specific companies who are selling
+  testing software or something similar. The guides are still good, they're just
+  trying to promote their own product. I'm not endorsing their product or
+  suggesting we use it, I just liked the guide.*
+- *links marked with a '1' are must reads, '2' means helpful but not required,
+  '3' is for additional reading*
+- (1)[Software Testing Methodologies](https://smartbear.com/learn/automated-testing/software-testing-methodologies/)
+- (1)[GoogleTest Primer](http://google.github.io/googletest/primer.html)
+- (2)[Comparing Floating Point Numbers, 2012 Edition](https://randomascii.wordpress.com/2012/02/25/comparing-floating-point-numbers-2012-edition/)
+  - This appears to be the bible on comparing floating point numbers. Most other
+    articles I found linked back to this as their primary source and GoogleTest
+    cites it as their rational for their FP comparison assertions. This is also
+    part of an excellent series of blogs on floating point numbers
+- (2)[What is Continuous Integration?](https://www.atlassian.com/continuous-delivery/continuous-integration)
+- (2)[What Is End To End Testing? A Helpful Introductory Guide](https://www.testim.io/blog/end-to-end-testing-guide/)
+- (2)[Test Driven Development](https://en.wikipedia.org/wiki/Test-driven_development)
+- (2)[How to test software, part I: mocking, stubbing, and contract testing](https://circleci.com/blog/how-to-test-software-part-i-mocking-stubbing-and-contract-testing/)
+- (3)Best Practices for HPC Software Developers: #4 "Testing & Documenting Your Code" ([video](https://www.youtube.com/watch?v=kAC0N84JaHA))([slides](https://www.olcf.ornl.gov/wp-content/uploads/2016/04/testing_webinar.pdf))
+- (3)[Automated Regression Testing: Everything You Need To Know](https://www.testim.io/blog/automated-regression-testing/)
+- (3)[Software Testing](https://en.wikipedia.org/wiki/Software_testing#Testing_approach)
+- (3)[HPC testing best practices, one of the talks here](https://ideas-productivity.org/events/hpc-best-practices-webinars/)
+- (3)[gtest MPI listener](https://github.com/LLNL/gtest-mpi-listener)
