@@ -11,7 +11,7 @@ If you are new to the testing world, check the bottom of this page for a glossar
 
 ### Building & Launching with the Included Script
 
-An example launch script can be found at
+If you are on a supported machine, the simplest way to build and run tests is with the script
 [`cholla/bin/scripts/run_tests.sh`](../blob/CAAR/builds/scripts/run_tests.sh).
 That script contains function to cleans, sources setup scripts, optionally
 builds GoogleTest, builds Cholla, builds the tests, then launches the tests. The
