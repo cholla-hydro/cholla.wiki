@@ -105,7 +105,7 @@ In general any test consists of a couple of components
   [parameterized](https://google.github.io/googletest/reference/testing.html#TEST_P)
   tests.
 - All the different `TEST` macros have two arguments, the test suite/fixture
-  name and the individual test name and the full name of the test is the
+  name and the individual test name. The full name of the test is the
   suite/fixture name followed by the test name seperated by a period. Details of
   our naming conventions can be found in the [Naming Scheme](#naming-scheme)
   section.
