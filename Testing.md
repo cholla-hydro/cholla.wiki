@@ -131,14 +131,14 @@ In general any test consists of a couple of components
 - All assertions have two different versions, `ASSERT_*` and `EXPECT_*`. The
   `ASSERT` versions test the result and *stop the current test if it fails*
   whereas the `EXPECT` version tests the results and allows the test to continue
-  running if it fails. Generally you should use the `EXPECT` version so that
+  running if it fails. Generally you should use the `EXPECT` version, so that a
   test failure gives you as much information as possible unless there's a reason
   that you must stop the test if something fails.
-  - Example: If you're looping through test results from and HLLC test you want
-    to know all the fluxes that are wrong so you would use `EXPECT`. Whereas if
+  - Example: If you're looping through test results from an HLLC test, you want
+    to know all the fluxes that are wrong so you would use `EXPECT`. If
     you're checking that two datasets in HDF5 files have the same names before
-    you compare their contents you would use an '`ASSERT` since there's no point
-    in comparing energy to density for example.
+    you compare their contents you would use an '`ASSERT`, since there's no point
+    in comparing energy to density.
 - Example:
 
       ```cpp
