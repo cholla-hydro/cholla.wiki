@@ -12,14 +12,20 @@ If you are new to the testing world, check the bottom of this page for a glossar
 ### Building & Launching with the Included Script
 
 If you are on a supported machine, the simplest way to build and run tests is with the script
-[`cholla/bin/scripts/run_tests.sh`](../blob/CAAR/builds/scripts/run_tests.sh).
-That script contains a function to clean, source setup scripts, optionally
-build GoogleTest, build Cholla, build the tests, and launch the tests. The
-machine name and launch command are automatically set based on the hostname, the
-make type defaults to `hydro` but can be set with the `-t` flag. There is a
-function `buildAndRunTests` that runs all the other functions in the proper
-order, make sure to indicate which compiler is being used with the `-c` flag.
-Details can be found in the block comments above each function.
+[`cholla/builds/scripts/run_tests.sh`](../blob/CAAR/builds/scripts/run_tests.sh).
+That script contains functions to clean, source setup scripts, optionally
+build GoogleTest, build Cholla, build the tests, and launch the tests. For example, using the script to build with GCC and run all hydro tests:
+
+```bash
+> cd cholla
+> source builds/scripts/run_tests.sh
+> buildAndRunTests -c gcc -t hydro
+```
+
+The machine name and launch command are automatically set based on the hostname. The
+make type defaults to `hydro` but can be set to another type with the `-t` flag. The compiler is set with the `-c` flag; to use a different compiler thenreplace `gcc` with the name of that compiler. Note that it must exactly match the name used in the setup file, i.e. on Summit you can use `xl`. The function `buildAndRunTests` runs all the other functions in the proper
+order., make sure to indicate which compiler is being used with the `-c` flag.
+Details can be found in the block comments above each function in the shell script.
 
 To use `buildAndRunTests` you need to have GoogleTest available. You can either
 load a GoogleTest module or install and compile it from source yourself. If
@@ -28,15 +34,6 @@ is pointing at the install path. If you compile it yourself then you can use the
 `buildGoogleTest` function in `run_tests.sh` or pass `buildAndRunTests` the `-g`
 flag.
 
-Example, using the script to build with GCC and running all hydro tests:
-
-```bash
-> cd cholla
-> source builds/scripts/run_tests.sh
-> buildAndRunTests -c gcc -t hydro
-```
-
-To run a different make type just replace `hydro` with the name of the make type. To use a different compiler then replace `gcc` with the name of that compiler. Note that it must exactly match the name used in the setup file, i.e. on Summit you can use `xl`.
 
 ### Building & Launching Manually
 
