@@ -52,8 +52,8 @@ flag.
    for building Cholla in the previous step.
    - Example: `make -j TYPE=hydro TEST=true`
 5. Launch the tests: Tests should be launched within an interactive or batch job
-   if you're running on a cluster as they can be very computationally intensive,
-   use the appropriate launch command for your system, note that the tests
+   if you're running on a cluster as they can be very computationally intensive.
+   Be sure to use the appropriate launch command for your system. Note that the tests
    themselves do not use MPI and the appropriate launch command for launching
    the system tests is given with the `--mpi-launcher` flag. Tests also require
    some command line arguments to run, these are listed here:
