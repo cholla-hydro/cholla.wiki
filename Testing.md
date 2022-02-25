@@ -13,8 +13,8 @@ If you are new to the testing world, check the bottom of this page for a glossar
 
 If you are on a supported machine, the simplest way to build and run tests is with the script
 [`cholla/bin/scripts/run_tests.sh`](../blob/CAAR/builds/scripts/run_tests.sh).
-That script contains function to cleans, sources setup scripts, optionally
-builds GoogleTest, builds Cholla, builds the tests, then launches the tests. The
+That script contains a function to clean, source setup scripts, optionally
+build GoogleTest, build Cholla, build the tests, and launch the tests. The
 machine name and launch command are automatically set based on the hostname, the
 make type defaults to `hydro` but can be set with the `-t` flag. There is a
 function `buildAndRunTests` that runs all the other functions in the proper
