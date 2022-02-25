@@ -74,11 +74,10 @@ flag.
        or
        `jsrun --smpiargs="-gpu" --cpu_per_rs 1 --tasks_per_rs 1 --gpu_per_rs 1 --nrs 2`
        will fail.
-     - `--runCholla=false` - Makes the system test not launch Cholla.
-     - `--compareSystemTestResults=false` - Makes the system test not launch
-       Cholla. Generally this and `--runCholla=false` should only be used for
-       large MPI tests where the user wishes to separate the execution of cholla
+     - `--runCholla=false` - Makes the system test not launch Cholla. Generally this and `--compareSystemTestResults=false` should only be used for
+      large MPI tests where the user wishes to separate the execution of cholla
        and the comparison of results onto different machines/jobs.
+     - `--compareSystemTestResults=false` - Launches Cholla, but does not compare the results to fiducial data. 
      - Any GoogleTest flags you might desire. Noteworthy flags: `--gtest_filter`
        can be used to only run certain tests and `--gtest_output` can be use to
        generate XML or JSON reports
