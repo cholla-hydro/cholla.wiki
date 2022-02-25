@@ -63,7 +63,9 @@ flag.
    - `--build-type` - The make type used, e.g. `hydro`, `gravity`, etc.
    - `--machine` - The machine used. Must match the name returned by [`cholla/builds/machine.sh`](../blob/CAAR/builds/machine.sh)
    - A full launch command that runs all the hydro tests looks like:
-     - `{chollaRoot}/bin/cholla.type.machine.tests --cholla-root {chollaRoot} --build-type hydro --machine spock --gtest_filter=*tALL*:*tHYDRO*`
+     - `{chollaRoot}/bin/cholla.type.machine.tests --cholla-root {chollaRoot} --build-type hydro --machine spock --gtest_filter=*tHYDRO*`
+   - A full launch command that runs only hydro system tests looks like:
+     - `{chollaRoot}/bin/cholla.type.machine.tests --cholla-root {chollaRoot} --build-type hydro --machine spock --gtest_filter=*tHYDROSYSTEM*`
    - **Optional Flags**
      - `--mpi-launcher` - The mpi launcher to use. It *must* end in the
        parameter that indicates the number of ranks to launch and that parameter
