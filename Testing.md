@@ -9,6 +9,23 @@ If you are new to the testing world, check the bottom of this page for a glossar
 
 ## Building & Running Existing Tests
 
+### Setup
+
+The tests have three dependencies:
+
+- GoogleTest, which can be can be installed as part of the testing scripts or
+  loaded as a module if your system has it
+- The [Cholla-tests-data](https://github.com/cholla-hydro/cholla-tests-data)
+  submodule which in turn requires [Git LFS](https://git-lfs.github.com).
+  - To download the cholla-tests-data submodule simply clone cholla then run
+    `git submodule update --init` in the cholla repository. See the submodule
+    [README](https://github.com/cholla-hydro/cholla-tests-data/blob/main/README.md)
+    for more details.
+  - If you don't have Git LFS available on your cluster then you can clone the
+    repo on a computer with Git LFS, it's easy to install on personal computers,
+    and copy the contents to the `cholla-tests-data` directory inside the Cholla
+    repository
+
 ### Building & Launching with the Included Script
 
 If you are on a supported machine, the simplest way to build and run tests is with the script
@@ -33,7 +50,6 @@ you load it with a module make sure the `GOOGLETEST_ROOT` environment variable
 is pointing at the install path. If you compile it yourself then you can use the
 `buildGoogleTest` function in `run_tests.sh` or pass `buildAndRunTests` the `-g`
 flag.
-
 
 ### Building & Launching Manually
 
@@ -79,7 +95,7 @@ flag.
      - `--runCholla=false` - Makes the system test not launch Cholla. Generally this and `--compareSystemTestResults=false` should only be used for
       large MPI tests where the user wishes to separate the execution of cholla
        and the comparison of results onto different machines/jobs.
-     - `--compareSystemTestResults=false` - Launches Cholla, but does not compare the results to fiducial data. 
+     - `--compareSystemTestResults=false` - Launches Cholla, but does not compare the results to fiducial data.
      - Any GoogleTest flags you might desire. Noteworthy flags: `--gtest_filter`
        can be used to only run certain tests and `--gtest_output` can be use to
        generate XML or JSON reports
@@ -259,10 +275,10 @@ Here are detailed instructions:
    - Example: for the test above the input file should be named
      `tHYDROSYSTEMSodShockTube_CorrectInputExpectCorrectOutput.txt`
 5. Store the fiducial data file that is being compared against in
-   `cholla/src/system_tests/fiducial_data/` and name it
-   `TestSuiteName_TestName.h5`. Note that since all `*.h5` files are ignored by
-   git according to Cholla's `.gitignore` rules all fiducial data files must be
-   added using `git add --force`
+   the `system_tests` directory of the
+   [cholla-tests-data repository](https://github.com/cholla-hydro/cholla-tests-data)
+   and name it `TestSuiteName_TestName.h5`. Note that this will require Git LFS
+   to be installed on your system
    - Note: You must use HDF5 files that are formatted the same way that Cholla
      formats HDF5 files. Text files will not work.
    - Note: MPI system tests still expect a single fiducial file that encompasses
@@ -278,7 +294,8 @@ the hydro fields data slightly more work is required to get it working. The
 single HDF5 file. To combine the fields file (e.g. `1.h5.0`) and the particle
 file (e.g. `1_particles.h5.0`) use the `combine_hydro_particles.py` script in
 `python_sripts`. Simple edit the path variables to point at your file and then
-run the script then put the combined file in `src/system_tests/fiducial_data`
+run the script then put the combined file in the `system_tests` directory of the
+[cholla-tests-data repository](https://github.com/cholla-hydro/cholla-tests-data)
 with the usual naming convention. If your test case is particles only and does
 not output a hydro field file then all you need to do is change the name of the
 `density` dataset in the `_particles.h5` to `particle_density` then name and
@@ -526,11 +543,11 @@ Cholla and the tests to make sure that everything compiles.
 ## Known issues
 
 ### Summit
-- Since the system tests launch MPI jobs the tests must be run from within a job, 
-  running on the header nodes is blocked by Summit
-- Currently running the tests when compiled with GCC doesn't work on Summit, you 
-  have to use XL. The cause is unclear since GCC works fine on other systems
 
+- Since the system tests launch MPI jobs the tests must be run from within a job,
+  running on the header nodes is blocked by Summit
+- Currently running the tests when compiled with GCC doesn't work on Summit, you
+  have to use XL. The cause is unclear since GCC works fine on other systems
 
 ## Glossary
 
