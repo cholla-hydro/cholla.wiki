@@ -40,9 +40,8 @@ build GoogleTest, build Cholla, build the tests, and launch the tests. For examp
 ```
 
 The machine name and launch command are automatically set based on the hostname. The
-make type defaults to `hydro` but can be set to another type with the `-t` flag. The compiler is set with the `-c` flag; to use a different compiler thenreplace `gcc` with the name of that compiler. Note that it must exactly match the name used in the setup file, i.e. on Summit you can use `xl`. The function `buildAndRunTests` runs all the other functions in the proper
-order., make sure to indicate which compiler is being used with the `-c` flag.
-Details can be found in the block comments above each function in the shell script.
+make type defaults to `hydro` but can be set to another type with the `-t` flag. The compiler is set with the `-c` flag; to use a different compiler replace `gcc` with the name of that compiler. Note that it must exactly match the name used in the setup file, i.e. on Summit you can use `xl`. The function `buildAndRunTests` runs all the other functions in the proper
+order. Details can be found in the block comments above each function in the shell script.
 
 To use `buildAndRunTests` you need to have GoogleTest available. You can either
 load a GoogleTest module or install and compile it from source yourself. If
