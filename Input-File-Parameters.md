@@ -135,13 +135,21 @@ If the Makefile parameter TILED_INITIAL_CONDITIONS is set, the following paramet
 
 **rho_l**: left state density, in code units. Used in Riemann initial conditions.
 
-**v_l**: left state velocity, in code units. Used in Riemann initial conditions.
+**vx_l**: left state velocity in the X-direction, in code units. Used in Riemann initial conditions.
+
+**vy_l**: left state velocity in the Y-direction, in code units. Used in Riemann initial conditions.
+
+**vz_l**: left state velocity in the Z-direction, in code units. Used in Riemann initial conditions.
 
 **P_l**: left state pressure, in code units. Used in Riemann initial conditions.
 
 **rho_r**: right state density, in code units. Used in Riemann initial conditions.
 
-**v_r**: right state velocity, in code units. Used in Riemann initial conditions.
+**vx_r**: right state velocity in the X-direction, in code units. Used in Riemann initial conditions.
+
+**vy_r**: right state velocity in the Y-direction, in code units. Used in Riemann initial conditions.
+
+**vz_r**: right state velocity in the Z-direction, in code units. Used in Riemann initial conditions.
 
 **P_r**: right state pressure, in code units. Used in Riemann initial conditions.
 
