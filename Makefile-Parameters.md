@@ -1,4 +1,4 @@
-Most of the configuration options in Cholla currently require turning on or off flags in the makefile. The makefile template contains all of the currently available options. Below is a brief summary of their meanings.
+Most of the configuration options in Cholla currently require turning on or off flags in a make.type file. This page contains most of the available options, along with a brief summary of their meanings.
 
 # Makefile Options
 
@@ -35,26 +35,27 @@ Most of the configuration options in Cholla currently require turning on or off 
 * **HLLC**: Use an HLLC Riemann solver, as described in Stone (2008).
 
 # Hydro Integrators
-* **CTU**: Use the corner-transport-upwind method, as described in Stone (2008)
 * **VL**: Use the Van Leer predictor-corrector method, as described in Stone (2009)
-
-If neither CTU nor VL is selected, Cholla will use a simple 1D PLM / PPM scheme, (essentially CTU without updating interface states with corner upwind fluxes) as described in Schneider (2017)
+* **SIMPLE**: Use a simple dimensionally-split PLM or PPM style integrator, as described in Schneider (2017)
 
 # Cooling functions
-* **COOLING_GPU**: Use one of the cooling functions defined in cooling_cuda.cu. By default, a piecewise parabolic analytic fit to a CIE cooling curve that cuts off at 10^4 K. If turned on, the default behavior is to limit the hydro timestep by the cooling time.
+* **COOLING_GPU**: Use one of the cooling functions defined in cooling_cuda.cu. By default, a piecewise parabolic analytic fit to a CIE cooling curve that cuts off at 10^4 K.
 * **CLOUDY_COOL**: Use a cooling / heating table created with Cloudy assuming solar metallicity and a HM2012 UV background to apply cooling / heating (see Schneider 2017).
 * **COOLING_GRACKLE**:
 
-# FFT Gravity
-* **GRAVITY**: Turns on the FFT gravity solver for gas self-gravity
+# Self Gravity
+* **GRAVITY**: Turns on the gravity solver for gas self-gravity; requires choosing a solver (see below)
+* **GRAVITY_GPU**: Gravity arrays reside in GPU memory only (are not copied over to the CPU)
 
 One of the following two solvers must be selected:
-* **PFFT**: Use the PFFT library to compute 3D FFTs on host processors, distributed with MPI. This option requires at least two MPI tasks. Requires the PFFT library to be installed.
-* **CFFT**: Use the Cuda FFT library to compute 3D FFTs on a single GPU. This option can use only one MPI task.
+* **PARIS**: A block based 3D FFT solver
+* **SOR**: A successive over relaxation solver (currently not supported with GRAVITY_GPU)
 
 One of the following two couplings must be selected:
 * **COUPLE_GRAVITATIONAL_WORK**: Gravitational work is calculated directly and added to the total energy
 * **COUPLE_DELTA_E_KINETIC**: Change in kinetic energy due to gravity term added to momentum is calculated, this is added to the total energy
+
+Optional parameters:
 * **OUTPUT_POTENTIAL**: Write out the potential to file
 * **GRAVITY_5_POINTS_GRADIENT**: Use a 5 point approximation when estimating the potential at the cell center (by default 3 point is used)
 
@@ -62,7 +63,7 @@ One of the following two couplings must be selected:
 Note: Particles can be used alone, but in order to use particles + hydro, FFT Gravity must also be turned on
 * **PARTICLES**: Turn on particle solver
 * **PARTICLES_CPU**: Use the CPU to evolve the particles
-* **PARTICLES_GPU**: Use the GPU to evolve the particles (single GPU only)
+* **PARTICLES_GPU**: Use the GPU to evolve the particles
 * **ONLY_PARTICLES**: Run an n-body simulation only (no hydro)
 * **SINGLE_PARTICLE_MASS**: Set a single mass for all the particles (if not selected, particle masses must be set in initial conditions)
 * **PARTICLE_IDS**: Assign IDs to particles
@@ -78,8 +79,6 @@ Note: Particles can be used alone, but in order to use particles + hydro, FFT Gr
 * **TEMPERATURE_FLOOR**: Apply a temperature floor to all cells. The specific numerical value can be changed by changing TEMP_FLOOR in global.h
 
 * **AVERAGE_SLOW_CELLS**: If a cell is causing the timestep to become very small relative to a set number, average the conserved quantities for that cell with its nearest neighbors. This requires "min_dt_slow" to be set, which is done by default only when GRAVITY is turned on.
-
-* **DYNAMIC_GPU_ALLOC**: If turned on, GPU memory is allocated every timestep. This is only necessary if the amount of free memory can change over time, for example if you are using a single GPU to run a monitor and Cholla.
 
 * **CPU_TIME**: Measure / print out some timing statistics for a simulation as it runs.
 
