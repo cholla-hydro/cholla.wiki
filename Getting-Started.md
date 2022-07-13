@@ -1,7 +1,7 @@
 ## Requirements
-* An NVIDIA graphics card
+* An NVIDIA or AMD graphics card
 * A C/C++ compiler, such as g++
-* The NVIDIA cuda compiler, nvcc (the CUDA toolkit is available [here](https://developer.nvidia.com/accelerated-computing-toolkit))
+* The NVIDIA CUDA compiler, nvcc (the CUDA toolkit is available [here](https://developer.nvidia.com/accelerated-computing-toolkit)), or the AMD HIP compiler (see the [hip installation guide](https://rocmdocs.amd.com/en/latest/Installation_Guide/HIP-Installation.html))
 * The hdf5 library (recommended)
 
 ## Downloading the code
@@ -13,19 +13,19 @@ or create your own fork on github and clone that (recommended if you plan to con
 
 ## Compiling the code
 
-The main repository contains a Makefile that is used to configure the code. Once you have downloaded the required compilers and libraries, you should be able to compile Cholla by typing
+The main repository contains a Makefile that is used to configure the code, and a 'builds' directory where you can define your own make types (see [Compiling Cholla](https://github.com/cholla-hydro/cholla/wiki/Compiling-Cholla)). Once you have downloaded the required compilers and libraries and added your machine to the builds, you should be able to compile Cholla by typing
 
 ```make```
 
-in the top-level directory. If successful, this will create an executable called "cholla" in the same directory. You will probably have to edit the makefile to tell it where the libraries are. If you are running Cholla on a cluster, you may also need to load the relevant modules prior to compiling the code.
+in the top-level directory. If successful, this will create an executable called "cholla.[host].[type]" in the 'bin' directory, where [host] and [type] correspond to your machine name and the build type you selected (hydro, gravity, particles, etc.).
 
-Note: It is important that the code be compiled for the correct GPU architecture. This is specified in the makefile via the -arch flag. The GPU architecture can be found by running the "Device_Query" sample program from the NVIDIA Cuda toolkit (located in the "Samples/Utilities" folder wherever Cuda was installed). Several common architectures are -arch=sm_35 for Tesla K20's, -arch=sm_60 for Tesla P100's, or -arch=sm_70 for Tesla V100's.
+Note: It is important that the code be compiled for the correct GPU architecture. For NVIDIA GPUs, this is specified in the make.host file via the -arch flag. The GPU architecture can be found by running the "Device_Query" sample program from the NVIDIA Cuda toolkit (located in the "Samples/Utilities" folder wherever Cuda was installed). Several common architectures are -arch=sm_35 for Tesla K20's, -arch=sm_60 for Tesla P100's, or -arch=sm_70 for Tesla V100's.
 
 ## Running the code (serial mode)
 
 To run cholla on a single GPU, you execute the binary and provide it with an input parameter file. For example, to run a 1D Sod Shock tube test, within the top-level directory you would type:
 
-```./cholla examples/1D/Sod.txt```
+```.bin/cholla.[yourhost].hydro examples/1D/Sod.txt```
 
 The code will write some information about the input parameters to the terminal:
 
@@ -65,6 +65,6 @@ Cholla can also be run using multiple GPUs when it is compiled using the Message
 
 and compile the code. (If you have already compiled the code in serial mode, be sure to clean up first: `make clean`.) Once the code is compiled with mpi, you can run it using as many processes as you have available GPUs - Cholla assumes there is one GPU per MPI process. For example, if you have 4 GPUs, you could run a 3D sound wave test via:
 
-```mpirun -np 4 ./cholla examples/3D/sound_wave.txt```
+```mpirun -np 4 ./bin/cholla.[yourhost].hydro examples/3D/sound_wave.txt```
 
 The code will automatically divide the simulation domain amongst the GPUs. If you are running on a cluster, you may have to specify additional information about the number of GPUs per node in the batch submission script (e.g. PBS, slurm, LSF).
