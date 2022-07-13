@@ -2,7 +2,7 @@ Most of the configuration options in Cholla currently require turning on or off 
 
 # Makefile Options
 
-* **CUDA**: Turns on GPU version of Cholla. The non-GPU version is no longer supported, and may contain bugs.
+* **CUDA**: Turns on GPU version of Cholla. The non-GPU version is no longer supported.
 * **CUDA_ERROR_CHECK**: Turns on optional GPU error checking. Can be helpful for debugging GPU platform errors.
 
 * **MPI_CHOLLA**: Turns on MPI version of Cholla. Output files will be appended with the process number.
