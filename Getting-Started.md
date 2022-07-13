@@ -19,7 +19,7 @@ The main repository contains a Makefile that is used to configure the code, and 
 
 in the top-level directory. If successful, this will create an executable called "cholla.[host].[type]" in the 'bin' directory, where [host] and [type] correspond to your machine name and the build type you selected (hydro, gravity, particles, etc.).
 
-Note: It is important that the code be compiled for the correct GPU architecture. For NVIDIA GPUs, this is specified in the make.host file via the -arch flag. The GPU architecture can be found by running the "Device_Query" sample program from the NVIDIA Cuda toolkit (located in the "Samples/Utilities" folder wherever Cuda was installed). Several common architectures are -arch=sm_35 for Tesla K20's, -arch=sm_60 for Tesla P100's, or -arch=sm_70 for Tesla V100's.
+Note: It is important that the code be compiled for the correct GPU architecture. For NVIDIA GPUs, this is specified in the make.host file via the -arch flag. The GPU architecture can be found by running the "Device_Query" sample program from the NVIDIA Cuda toolkit (located in the "Samples/Utilities" folder wherever Cuda was installed). Several common architectures are -arch=sm_35 for Tesla K20's, -arch=sm_60 for Tesla P100's, or -arch=sm_70 for Tesla V100's. For AMD GPUs, it is specified using the --offload-arch flag (see make.host.frontier for an example for MI250X).
 
 ## Running the code (serial mode)
 
