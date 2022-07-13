@@ -51,10 +51,6 @@ One of the following two solvers must be selected:
 * **PARIS**: A block based 3D FFT solver
 * **SOR**: A successive over relaxation solver (currently not supported with GRAVITY_GPU)
 
-One of the following two couplings must be selected:
-* **COUPLE_GRAVITATIONAL_WORK**: Gravitational work is calculated directly and added to the total energy
-* **COUPLE_DELTA_E_KINETIC**: Change in kinetic energy due to gravity term added to momentum is calculated, this is added to the total energy
-
 Optional parameters:
 * **OUTPUT_POTENTIAL**: Write out the potential to file
 * **GRAVITY_5_POINTS_GRADIENT**: Use a 5 point approximation when estimating the potential at the cell center (by default 3 point is used)
