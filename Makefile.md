@@ -11,7 +11,7 @@ Most of the configuration options in Cholla currently require turning on or off 
 * **SET_MPI_GRID**: Set the MPI process grid decomposition manually. Can be useful for scaling tests, etc.
 
 * **PRECISION** = 1 or 2 : Run with single or double precision.
-* **N_STEPS_LIMIT** = : Limit the total number of steps taken.
+* **N_STEPS_LIMIT** = : Limit the total number of steps taken to a certain number (useful primarily for testing).
 
 # Output options
 * **OUTPUT**: Output data files. If neither BINARY or HDF5 are turned on, will default to text outputs.
