@@ -33,6 +33,7 @@ Most of the configuration options in Cholla currently require turning on or off 
 * **EXACT**: Use an exact Riemann solver, as described in Toro (2006).
 * **ROE**: Use a Roe Riemann solver, as described in Stone (2008).
 * **HLLC**: Use an HLLC Riemann solver, as described in Stone (2008).
+* **HLLD**: Use an HLLD Riemann solver, as described in [Miyoshi & Kusano (2008)](https://www.sciencedirect.com/science/article/pii/S0021999105001142?via%3Dihub). This is the only solver that supports MHD at this time.
 
 # Hydro Integrators
 * **VL**: Use the Van Leer predictor-corrector method, as described in Stone (2009)
@@ -77,6 +78,8 @@ Note: Particles can be used alone, but in order to use particles + hydro, FFT Gr
 * **AVERAGE_SLOW_CELLS**: If a cell is causing the timestep to become very small relative to a set number, average the conserved quantities for that cell with its nearest neighbors. This requires "min_dt_slow" to be set, which is done by default only when GRAVITY is turned on.
 
 * **CPU_TIME**: Measure / print out some timing statistics for a simulation as it runs.
+
+* **MHD**: Enable magnetic fields. Only works with the HLLD solver and the Van Leer integrator and only in 3D
 
 
 
