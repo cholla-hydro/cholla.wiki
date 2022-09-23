@@ -35,7 +35,7 @@ build GoogleTest, build Cholla, build the tests, and launch the tests. For examp
 
 ```bash
 > cd cholla
-> source builds/scripts/run_tests.sh
+> source builds/run_tests.sh
 > buildAndRunTests -c gcc -t hydro
 ```
 
