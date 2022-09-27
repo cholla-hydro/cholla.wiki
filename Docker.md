@@ -49,7 +49,7 @@ docker push <tag-name>
 Docker terminal command example of pushing alwinm/test to dockerhub:
 ```
 docker build -t test .
-docker run -it test /bin/bash
+docker run -it test /bin/bash # during this step, I git clone cholla and make sure it compiles in my container. 
 docker tag test alwinm/test
 docker login -u alwinm hub.docker.com
 docker push alwinm/test
