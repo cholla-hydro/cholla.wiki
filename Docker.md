@@ -5,6 +5,21 @@
 The current use case for Docker containers is limited to compiling Cholla.
 Currently, @alwinm believes that it is difficult to get Docker to run Cholla on AMD GPUs, and has not yet experimented with running Cholla with Nvidia GPUs.
 
+```
+# Run docker container interactively with given tagname using shell /bin/bash
+docker run -it <TAGNAME> /bin/bash 
+
+# Specific example of above for a container prepared to compile Cholla with CUDA
+docker run -it alwinm/cholla:cuda_v0.2 /bin/bash 
+
+# Mounting a volume so you can access host files from within the Docker container
+docker run -v <HOST_DIR_ABSOLUTE_PATH>:<DOCKER_DIR_ABSOLUTE_PATH> -it <TAGNAME> /bin/bash
+
+# Specific example assuming you want to access ~/cholla on your host and name it /cholla_docker in the Docker container
+docker run -v ~/cholla/:/cholla_docker -it alwinm/cholla:cuda_v0.2 /bin/bash
+
+```
+
 # Creating Docker containers
 
 This section is for Cholla maintainers and contains information for creating and uploading Docker containers.
