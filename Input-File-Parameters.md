@@ -63,6 +63,28 @@ set to 0 then Cholla will generate a random seed. If set to non-zero then that
 will be used as the seed, making all results fully deterministic. At the time of
 writing the PRNG is only used for initializing particles.
 
+### Optional arguments for float32 single precision output
+
+**n_out_float32**: For 0, disables f32 output. Otherwise, set to define the multiple of `outstep` for float32 outputs to be made
+
+**out_float_density**: if > 0, Enables density field output 
+
+**out_float_momentum_x**: if > 0, Enables momentum_x field output 
+
+**out_float_momentum_y**: if > 0, Enables momentum_y field output 
+
+**out_float_momentum_z**: if > 0, Enables momentum_z field output 
+
+**out_float_Energy**: if > 0, Enables Energy field output 
+
+**out_float_GasEnergy**: if > 0, Enables GasEnergy field output 
+
+**out_float_magnetic_x**: if > 0, Enables magnetic_x field output 
+
+**out_float_magnetic_y**: if > 0, Enables magnetic_y field output 
+
+**out_float_magnetic_z**: if > 0, Enables magnetic_z field output 
+
 ### Needed for Rotated Projection Outputs
 
 If the Makefile parameter `ROTATED_PROJECTION` is defined, the following parameters are needed. The rotation is about the delta axis.
