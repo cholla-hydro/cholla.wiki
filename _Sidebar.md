@@ -12,6 +12,7 @@
 ### Advanced 
 - [[Docker]]
 - [[Restarting]]
+- [[Grid_Enum-and-adding-passive-scalars]]
 
 ### In progress
 - [[Units]]
