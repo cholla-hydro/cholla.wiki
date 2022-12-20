@@ -285,6 +285,31 @@ Here are detailed instructions:
    - Example: for the test above the fiducial data file should be named
      `tHYDROSYSTEMSodShockTube_CorrectInputExpectCorrectOutput.h5`
 
+#### System Tests for Periodic Problems (waves)
+
+If the problem you want to test is a wave, or similar periodic problem, then
+instead of using a fiducial data file you can check for correctness by computing
+the L1 error of the final state vs. the initial state. This can be done easily
+with the `runL1ErrorTest` method instead of the `runTest` method and doesn't
+require a fiducial data file. Other than that all steps are similar to a system
+tests with fiducial data file, see the doxygen documentation in the header file
+for more info.
+
+```cpp
+// External Libraries and Headers
+#include <gtest/gtest.h>
+
+// Local includes
+#include "../system_tests/system_tester.h"
+
+TEST(tHYDROSYSTEMSoundWave,
+      CorrectInputExpectCorrectOutput)
+{
+  systemTest::SystemTestRunner soundwaveTest;
+  soundwaveTest.runL1Error(maxAllowedErrorHere);
+}
+```
+
 #### System Tests with Particles
 
 Since the particle data is stored in a different file and different format than
