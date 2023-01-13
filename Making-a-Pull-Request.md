@@ -18,7 +18,7 @@ Currently Cholla has been tested with v15 of the Clang tools. Later versions sho
 
 ### Clang Format
 
-`clang-format` can be run on the entire codebase either by running the `tools/clang-format_runner.sh` script or running `make format`.
+`clang-format` can be run on the entire codebase either by running the `tools/clang-format_runner.sh` script or running `make format`. This can be added as a precommit hook by running `echo [PATH_TO_CHOLLA]/.git/hooks/pre-commit`.
 
 ### Clang Tidy
 
