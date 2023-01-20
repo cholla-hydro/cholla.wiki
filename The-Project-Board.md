@@ -21,4 +21,6 @@ We opt to take a permissive approach for adding new tasks to To-Do lists.
 
 # Project Scale
 
-Whether a task is its own project vs a subtask of a project depends on scale. Some projects are categories (Documentation, Testing, Code Standardization, Bugs). Other projects are large tasks (MHD, Dust). The overall goal is to manage the size of an individual project so that it does not become unwieldy. 
+Whether a task is its own project vs a subtask of a project depends on scale. Some projects are categories (Documentation, Testing, Code Standardization, Bugs). Other projects are large tasks (MHD, Dust). The overall goal is to manage the size of an individual project and the number of cards (sub-tasks) so that it does not become unwieldy. 
+
+We encourage the use of task lists in issues when appropriate. This allows many sub-tasks to be agglomerated into a single card, and issues can be moved across projects when needed.
