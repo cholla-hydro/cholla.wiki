@@ -19,7 +19,7 @@ We opt to take a permissive approach for adding new tasks to To-Do lists.
 
 * Improving documentation is always encouraged
 * Improving test coverage is always encouraged
-* Use best judgment for other cases
+* Use best judgment for other cases. If new item is not To-Do, decide between leaving it as No Status or off the board.
 * Open a [Discussion](https://github.com/cholla-hydro/cholla/discussions/categories/ideas) for anything requiring discussion and convert to issue as appropriate. 
 
 # Project Scale
