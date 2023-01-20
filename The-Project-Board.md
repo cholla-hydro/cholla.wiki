@@ -8,6 +8,7 @@
 
 
 Must be member of cholla-hydro organization to make projects
+
 For project to show up in repo, it must be linked and set as public.
 
 # Approving New Tasks
