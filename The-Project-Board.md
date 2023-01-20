@@ -11,6 +11,8 @@ Must be member of cholla-hydro organization to make projects
 
 For project to show up in repo, it must be linked and set as public.
 
+For project to be linked, it must have at least 1 item. 
+
 # Approving New Tasks
 
 We opt to take a permissive approach for adding new tasks to To-Do lists. 
