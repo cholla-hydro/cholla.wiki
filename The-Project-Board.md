@@ -4,7 +4,7 @@
 
 [Link to our repo project board](https://github.com/cholla-hydro/cholla/projects)
 
-[Link to our organization project board](https://github.com/orgs/cholla-hydro/projects)
+[Link to our organization project board](https://github.com/orgs/cholla-hydro/projects?query=is%3Aopen)
 
 
 Must be member of cholla-hydro organization to make projects
