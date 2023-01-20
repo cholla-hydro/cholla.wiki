@@ -16,4 +16,7 @@
 
 ### In progress
 - [[Units]]
+
+### Contributing 
 - [[Making a Pull Request]]
+- [[The Project Board]]
