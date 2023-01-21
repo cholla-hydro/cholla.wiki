@@ -6,6 +6,12 @@ Currently, Cholla requires that the restart has the same number of processes as 
 
 Loading hydro is governed by [this section of code](https://github.com/cholla-hydro/cholla/blob/7ce2daaf99ce9c2d75493bda6954dafc67fc6dc3/src/io/io.cpp#L2510)
 
+Example restart using command line override (no change to input file needed) to continue a run where it left off, assuming you can predict nfile: 
+```
+./bin/cholla input_file.txt # original run
+./bin/cholla input_file.txt init=Read_Grid indir=./dirname/ outdir=./dirname/ nfile=4 # 
+```
+
 # Particles 
 
 Expects [**indir**][**nfile**]_particles.h5.[rank]
