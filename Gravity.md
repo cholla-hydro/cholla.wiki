@@ -4,3 +4,18 @@ Static gravity is activated using ```STATIC_GRAV```. Static gravity is a simple 
 
 
 ### (TODO: Paris Solver, other Gravity types)
+
+Document the following flags:
+
+```GRAVITY```
+```GRAVITY_GPU``` (thankfully, there is no GRAVITY_CPU)
+```GRAVITY_5_POINTS_GRADIENT```
+```GRAVITY_ANALYTIC_COMP```
+```DGRAVITY_LONG_INTS```
+
+```PARIS_GALACTIC```
+```PARIS_GALACTIC_3PT```
+```PARIS_GALACTIC_5PT```
+```PARIS_GALACTIC_TEST```
+```PARIS_3PT```
+```PARIS_5PT```
