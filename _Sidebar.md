@@ -6,6 +6,15 @@
 - [[Input File Parameters]]
 - [[Output]]
 
+### Physics
+- [[Cooling]]
+- [[Cosmology]]
+- [[Dust]]
+- [[Feedback]]
+- [[Gravity]]
+- [[MHD]]
+- [[Particles]]
+
 ### Testing
 - [[Testing]]
 
