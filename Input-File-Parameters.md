@@ -67,23 +67,23 @@ writing the PRNG is only used for initializing particles.
 
 **n_out_float32**: For 0, disables f32 output. Otherwise, set to define the multiple of `outstep` for float32 outputs to be made
 
-**out_float_density**: if > 0, Enables density field output 
+**out_float_density**: if > 0, Enables density field output
 
-**out_float_momentum_x**: if > 0, Enables momentum_x field output 
+**out_float_momentum_x**: if > 0, Enables momentum_x field output
 
-**out_float_momentum_y**: if > 0, Enables momentum_y field output 
+**out_float_momentum_y**: if > 0, Enables momentum_y field output
 
-**out_float_momentum_z**: if > 0, Enables momentum_z field output 
+**out_float_momentum_z**: if > 0, Enables momentum_z field output
 
-**out_float_Energy**: if > 0, Enables Energy field output 
+**out_float_Energy**: if > 0, Enables Energy field output
 
-**out_float_GasEnergy**: if > 0, Enables GasEnergy field output 
+**out_float_GasEnergy**: if > 0, Enables GasEnergy field output
 
-**out_float_magnetic_x**: if > 0, Enables magnetic_x field output 
+**out_float_magnetic_x**: if > 0, Enables magnetic_x field output
 
-**out_float_magnetic_y**: if > 0, Enables magnetic_y field output 
+**out_float_magnetic_y**: if > 0, Enables magnetic_y field output
 
-**out_float_magnetic_z**: if > 0, Enables magnetic_z field output 
+**out_float_magnetic_z**: if > 0, Enables magnetic_z field output
 
 ### Needed for Rotated Projection Outputs
 
@@ -143,17 +143,23 @@ If the Makefile parameter TILED_INITIAL_CONDITIONS is set, the following paramet
 
 ### Parameters used in some initial conditions functions
 
-**rho**: density, in code units. Used in Constant, Sound_Wave, and Square_Wave initial conditions.
+**rho**: density, in code units. Used in Constant, Sound_Wave, and Square_Wave initial conditions among others.
 
-**vx**: x velocity, in code units. Used in Constant, Sound_Wave, and Square_Wave initial conditions.
+**vx**: x velocity, in code units. Used in Constant, Sound_Wave, and Square_Wave initial conditions among others.
 
-**vy**: y velocity, in code units. Used in Constant, Sound_Wave, and Square_Wave initial conditions.
+**vy**: y velocity, in code units. Used in Constant, Sound_Wave, and Square_Wave initial conditions among others.
 
-**vz**: z velocity, in code units. Used in Constant, Sound_Wave, and Square_Wave initial conditions.
+**vz**: z velocity, in code units. Used in Constant, Sound_Wave, and Square_Wave initial conditions among others.
 
-**P**: pressure, in code units. Used in Constant, Sound_Wave, and Square_Wave initial conditions.
+**P**: pressure, in code units. Used in Constant, Sound_Wave, and Square_Wave initial conditions among others.
 
 **A**: wave amplitude, used in Sound_Wave and Square Wave initial conditions
+
+**Bx**: Magnetic field in the X-direction, in code units. Used in most MHD initial conditions
+
+**By**: Magnetic field in the Y-direction, in code units. Used in most MHD initial conditions
+
+**Bz**: Magnetic field in the Z-direction, in code units. Used in most MHD initial conditions
 
 **rho_l**: left state density, in code units. Used in Riemann initial conditions.
 
@@ -165,6 +171,12 @@ If the Makefile parameter TILED_INITIAL_CONDITIONS is set, the following paramet
 
 **P_l**: left state pressure, in code units. Used in Riemann initial conditions.
 
+**Bx_l**: left state magnetic field in the X-direction, in code units. Used in Riemann initial conditions.
+
+**By_l**: left state magnetic field in the Y-direction, in code units. Used in Riemann initial conditions.
+
+**Bz_l**: left state magnetic field in the Z-direction, in code units. Used in Riemann initial conditions.
+
 **rho_r**: right state density, in code units. Used in Riemann initial conditions.
 
 **vx_r**: right state velocity in the X-direction, in code units. Used in Riemann initial conditions.
@@ -175,4 +187,36 @@ If the Makefile parameter TILED_INITIAL_CONDITIONS is set, the following paramet
 
 **P_r**: right state pressure, in code units. Used in Riemann initial conditions.
 
+**Bx_r**: right state magnetic field in the X-direction, in code units. Used in Riemann initial conditions.
+
+**By_r**: right state magnetic field in the Y-direction, in code units. Used in Riemann initial conditions.
+
+**Bz_r**: right state magnetic field in the Z-direction, in code units. Used in Riemann initial conditions.
+
 **diaph**: location of the initial discontinuity, in code units. Used in Riemann initial conditions.
+
+**rEigenVec_rho**: The right eigenvector value for the density, in code units. Used in the linear wave initial conditions
+
+**rEigenVec_MomentumX**: The right eigenvector value for the momentum in the X-direction, in code units. Used in the linear wave initial conditions
+
+**rEigenVec_MomentumY**: The right eigenvector value for the momentum in the Y-direction, in code units. Used in the linear wave initial conditions
+
+**rEigenVec_MomentumZ**: The right eigenvector value for the momentum in the Z-direction, in code units. Used in the linear wave initial conditions
+
+**rEigenVec_E**: The right eigenvector value for the energy, in code units. Used in the linear wave initial conditions
+
+**rEigenVec_Bx**: The right eigenvector value for the magnetic field in the X-direction, in code units. Used in the linear wave initial conditions
+
+**rEigenVec_By**: The right eigenvector value for the magnetic field in the Y-direction, in code units. Used in the linear wave initial conditions
+
+**rEigenVec_Bz**: The right eigenvector value for the magnetic field in the Z-direction, in code units. Used in the linear wave initial conditions
+
+**pitch**: The angle in radians. Used in the linear wave and circularly polarized alfven wave initial conditions.
+
+**yaw**: The angle in radians. Used in the linear wave and circularly polarized alfven wave initial conditions.
+
+**polarization**: The polarization. Used in the circularly polarized alfven wave initial conditions. Can only be -1 or 1 for left or right polarization.
+
+**radius**: The radius of some part of the initial conditions. Used in the advecting field loop to set the radius of the loop and the MHD blast wave to set the radius of the initial overpressure region
+
+**P_blast**: The pressure inside the overpressure region of a blast wave test. Used in the MHD blast wave initial conditions.
