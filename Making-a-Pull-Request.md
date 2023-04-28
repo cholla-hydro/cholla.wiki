@@ -18,7 +18,7 @@ Instructions for running the tests can be found in the [Testing](Testing) page.
 | Linux  | [LLVM Packages page](https://apt.llvm.org) |
 | Docker | [Docker images](https://hub.docker.com/r/chollahydro/cholla) |
 | Summit | ```module load ums/default ums-stf010/default llvm/15.0.0-latest``` |
-| Crusher/Frontier | ```module load ums/default ums012/default llvm/16.0.0-20230327``` (Currently unusable) |
+| Crusher/Frontier | ```module load ums/default ums012/default llvm/16.0.0-20230327``` (Currently unusable due to conflicts with clang-format-15) |
 | Unix without root/sudo | ```python -m pip install clang-format==15.0.7 clang-tools --user``` |
 
 WARNING: Later versions of clang-format produce different output compared with earlier versions of clang-format, so you must exactly specify the version currently being used in our Actions. Both `clang-format` and `clang-tidy` can be integrated into most common IDEs/editors reasonably easily. Once installed make sure that the clang tools are on your path. You can do this on C-3PO by adding `export PATH="/usr/lib/llvm-15/bin:$PATH"` to your `.bashrc` or similar file for you shell.
