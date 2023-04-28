@@ -31,7 +31,7 @@ Currently Cholla has been tested with v15 of the Clang tools. Later versions sho
 
 ### Clang Tidy
 
-`clang-tidy` can be run by running `make tidy`. Note that it can take 5-10 minutes to run and possibly longer on a single core machine. By default `make tidy` runs two instances of `clang-tidy` in parallel, one each for the C++ and CUDA files. It then writes the results to two files named `tidy_results_cpp.log` and `tidy_results_gpu.log`, 
+`clang-tidy` can be run by running `make tidy`. Note that it can take 5-10 minutes to run and possibly longer on a single core machine. By default `make tidy` runs two instances of `clang-tidy` in parallel, one each for the C++ and CUDA files. It then writes the results to two files named `tidy_results_cpp_(MAKE_TYPE).log` and `tidy_results_gpu_(MAKE_TYPE).log`, 
 
 Extra arguments can be passed to clang tidy with the `CLANG_TIDY_ARGS` make variables. This can be used to run only a single check or subset of checks. Example: `make tidy TYPE=hydro CLANG_TIDY_ARGS="--checks=-*,bugprone-assignment-in-if-condition --list-checks"` runs clang tidy on all files with the hydro build, turns off all checks (the `-*`) then enables the `bugprone-assignment-in-if-condition` check and lists all checks to be run without actually running any of them (the `--list-checks`).
 
