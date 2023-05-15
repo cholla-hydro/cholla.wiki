@@ -55,3 +55,45 @@ Projections are similar to slices in that they are 2 dimensional datasets, but a
 Rotated projections are similar, but are integrated along an axis specified by the input parameter file (see the relevant wiki page for details).
 
 ### Particle data
+
+
+### Concatenation scripts
+Under [python_scripts](https://github.com/cholla-hydro/cholla/tree/main/python_scripts) are a variety of scripts useful for concatenating multi-rank inputs into a single file. 
+
+The following are provided as scripts meant to be copied out of the repo, edited, and run. 
+
+`cat_dset_3D.py`
+`cat_particles.py`
+`cat_projection.py`
+`cat_rotated_projection.py`
+`cat_slice.py`
+
+
+As of PR #298, the following is provided to be used as an import. 
+
+`
+cat.py
+`
+To use this module, place it on your path. Then import `cat` and access the functions within. Example usage:
+
+```python
+import cat
+cat.hydro(0, '', '') # concatenates 0.h5.* in the current directory and outputs to 0.h5 in the current directory
+cat.projection(1, 'raw_projection/', 'cat_projection/') # concatenates raw_projection/1_proj.h5.* and outputs to cat_projection/1_proj.h5
+cat.slice(2, './', '') # concatenates 2_slice.h5.* to 2_slice.h5 in the current directory
+
+# Loops from 0 to n and concatenates all the slices in the current directory if they have not already been concatenated.
+import os 
+i = 0
+while True:
+    if not os.path.isfile(str(i)+'_slice.h5.0'):
+        break
+    if not os.path.isfile(str(i)+'_slice.h5'):
+        print(str(i)+'_slice.h5')
+        cat.slice(i,'','')
+        print(str(i)+'_slice.h5')
+    i += 1
+
+
+```
+
