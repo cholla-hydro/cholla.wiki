@@ -21,7 +21,17 @@ Instructions for running the tests can be found in the [Testing](Testing) page.
 | Crusher/Frontier | ```module load ums/default ums012/default llvm/16.0.0-20230327``` (Currently unusable due to conflicts with clang-format-15) |
 | Unix without root/sudo | ```python -m pip install clang-format==15.0.7 clang-tools --user``` |
 
-WARNING: Later versions of clang-format produce different output compared with earlier versions of clang-format, so you must exactly specify the version currently being used in our Actions. Both `clang-format` and `clang-tidy` can be integrated into most common IDEs/editors reasonably easily. Once installed make sure that the clang tools are on your path. You can do this on C-3PO by adding `export PATH="/usr/lib/llvm-15/bin:$PATH"` to your `.bashrc` or similar file for you shell.
+Generally the Linux install instructions simplify to 
+
+```bash
+wget https://apt.llvm.org/llvm.sh
+chmod +x llvm.sh
+sudo ./llvm.sh <version number> all
+```
+
+Once installed make sure that the clang tools are on your path. You can typically do this by adding `export PATH="/usr/lib/llvm-<version>/bin:$PATH"` to your `.bashrc` or similar file for your shell. If LLVM was installed in a different location then you will need to add that path instead. 
+
+WARNING: Later versions of clang-format produce different output compared with earlier versions of clang-format, so you must exactly specify the version currently being used in our Actions. Both `clang-format` and `clang-tidy` can be integrated into most common IDEs/editors reasonably easily.
 
 Currently Cholla has been tested with v15 of the Clang tools. Later versions should work but earlier versions may not.
 
