@@ -552,15 +552,11 @@ Here are some examples of full test names to refer to:
 
 ## Automated Testing
 
-Forthcoming. The Pitt CRC is looking into adding this as a service.
+All the NIVIDIA builds are build and testing on Pitt CRC hardware using Jenkins on each pull request. Additionally, as part of the Jenkins pipeline, clang-tidy is run on each build type.
 
-In the meantime. A GitHub Actions matrix job has been setup in
+To test the AMD builds a GitHub Actions matrix job has been setup in
 [`cholla/.github/workflows/build_tests.yml`](../blob/CAAR/.github/workflows/build_tests.yml)
-that builds every make type of Cholla against both CUDA+GCC and HIP+Clang.
-Multiple CUDA, clang, and GCC versions can also be easily added to the matrix,
-though it would require manually excluding some of the matrix jobs since e.g. we
-don't want a separate HIP build for each version of CUDA we decide to test;
-there's a comment in `build_tests.yml` that details how to do this. Note that
+that builds every make type of Cholla against HIP+Clang. Note that
 this GitHub Actions workflow *does not* actually run the tests, it just builds
 Cholla and the tests to make sure that everything compiles.
 
