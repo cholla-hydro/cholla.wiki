@@ -63,9 +63,10 @@ Note: Particles can be used alone, but in order to use particles + hydro, FFT Gr
 * **ONLY_PARTICLES**: Run an n-body simulation only (no hydro)
 * **SINGLE_PARTICLE_MASS**: Set a single mass for all the particles (if not selected, particle masses must be set in initial conditions)
 * **PARTICLE_IDS**: Assign IDs to particles
+* **PARTICLE_AGE**: Assign a time to particles
 
 # Feedback
-Note: feedback requires PARTICLES, PARTICLES_GPU, PARTICLES_IDS, DE
+Note: feedback requires PARTICLES, PARTICLES_GPU, PARTICLE_IDS, PARTICLE_AGE, DE
 * **FEEDBACK**: Turn on feedback
 * **ONLY_RESOLVED**: Treat all supernovae as though shell formation is resolved
 * **NO_WIND_FEEDBACK**: Turn off wind feedback
