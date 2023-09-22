@@ -17,4 +17,4 @@ Cooling is computed from the table using bilinear interpolation. A custom functi
 
 ### CIE Cooling
 
-CIE cool provides an analytic fit to a solar metallicity CIE cooling curve calculated using Cloudy, with 0 cooling below 10^4 K. 
+CIE cool provides an analytic fit to a solar metallicity CIE cooling curve calculated using Cloudy, with 0 cooling below 10^4 K.
