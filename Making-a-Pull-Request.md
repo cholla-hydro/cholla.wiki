@@ -2,7 +2,7 @@
 
 ## Checks to Run 
 
-Before making a PR please run `clang-format`, `clang-tidy`, and the tests to verify your code is properly formatted and without major errors. 
+Before making a PR please run `clang-format`, `clang-tidy`, and the tests to verify your code is properly formatted and without major errors. We use LLVM v17.0.1 at the time of writing.
 
 ### Tests
 
@@ -17,9 +17,9 @@ Instructions for running the tests can be found in the [Testing](Testing) page.
 | MacOS  | Homebrew      |
 | Linux  | [LLVM Packages page](https://apt.llvm.org) |
 | Docker | [Docker images](https://hub.docker.com/r/chollahydro/cholla) |
-| Summit | ```module load ums/default ums-stf010/default llvm/15.0.0-latest``` |
-| Crusher/Frontier | ```module load ums/default ums012/default llvm/16.0.0-20230327``` (Currently unusable due to conflicts with clang-format-15) |
-| Unix without root/sudo | ```python -m pip install clang-format==15.0.7 clang-tools --user``` |
+| Summit | ```module load llvm/16.0.0``` |
+| Crusher/Frontier | ```module load llvm/17.0.1``` (If this package is unavailable then choose the latest LLVM v17 build) |
+| Unix without root/sudo | ```python -m pip install clang-format==17.0.1 clang-tools --user``` |
 
 Generally the Linux install instructions simplify to 
 
@@ -33,7 +33,7 @@ Once installed make sure that the clang tools are on your path. You can typicall
 
 WARNING: Later versions of clang-format produce different output compared with earlier versions of clang-format, so you must exactly specify the version currently being used in our Actions. Both `clang-format` and `clang-tidy` can be integrated into most common IDEs/editors reasonably easily.
 
-Currently Cholla has been tested with v15 of the Clang tools. Later versions should work but earlier versions may not.
+Currently Cholla has been tested with v17.0.1 of the Clang tools. Later versions should work but earlier versions may not.
 
 ### Clang Format
 
