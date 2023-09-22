@@ -6,7 +6,6 @@ Most of the configuration options in Cholla currently require turning on or off 
 * **CUDA_ERROR_CHECK**: Turns on optional GPU error checking. Can be helpful for debugging GPU platform errors.
 
 * **MPI_CHOLLA**: Turns on MPI version of Cholla. Output files will be appended with the process number.
-* **BLOCK**: Tells Cholla to use a block-based MPI decomposition. Only works for even numbers of processes, otherwise Cholla will default to a slab-based decomposition. Slab decompositions are not supported in the gravity version of Cholla.
 
 * **SET_MPI_GRID**: Set the MPI process grid decomposition manually. Can be useful for scaling tests, etc.
 
