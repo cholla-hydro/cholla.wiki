@@ -64,6 +64,13 @@ Note: Particles can be used alone, but in order to use particles + hydro, FFT Gr
 * **SINGLE_PARTICLE_MASS**: Set a single mass for all the particles (if not selected, particle masses must be set in initial conditions)
 * **PARTICLE_IDS**: Assign IDs to particles
 
+# Feedback
+Note: feedback requires PARTICLES, PARTICLES_GPU, PARTICLES_IDS, DE
+* **FEEDBACK**: Turn on feedback
+* **ONLY_RESOLVED**: Treat all supernovae as though shell formation is resolved
+* **NO_WIND_FEEDBACK**: Turn off wind feedback
+* **NO_SN_FEEDBACK**: Turn off supernova feedback
+
 # Additional options
 * **DE**: Use the dual energy formalism to advect / correct estimates for internal energy, as described in Bryan (2014)
 
