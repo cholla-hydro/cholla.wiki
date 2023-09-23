@@ -22,7 +22,7 @@ Results of the example problems provided in `cholla/examples`:
 - [[2D KH Discontinuous]] -- Demonstrates formation of eddies and mixing due to shear flows. Initialized with a discontinuous boundary.
 - [[2D KH Resolution Independent]] -- Demonstrates formation of eddies and mixing due to shear flows. Mixing is independent of resolution.
 - [[2D Noh]] -- Initializes an infinitely strong circular shock extending from the origin. Parameters from [Liska & Wendroff (2003)](https://ui.adsabs.harvard.edu/abs/2003SJSC...25..995L/abstract).
-- [[2D Rayleigh Taylor]] -- An instability due gravity of a layer of lower-density fluid upwelling until a higher-density fluid. Parameters from [Liska & Wendroff (2003)](https://ui.adsabs.harvard.edu/abs/2003SJSC...25..995L/abstract).
+- [[2D Rayleigh Taylor]] -- A gravitational instability consisting of a layer of lower-density fluid upwelling until a higher-density fluid. Parameters from [Liska & Wendroff (2003)](https://ui.adsabs.harvard.edu/abs/2003SJSC...25..995L/abstract).
 - [[2D Constant]] -- Initializes and maintains uniform density and pressure.
 - [[2D Disk]] -- 2D disk, initialized following a Kuzmin profile, in keplerian rotation.
 - [[2D Sod]] -- A 2D Riemann problem demonstrating the ability of a code to resolve shocks and contact discontinuities in a narrow region. From [Sod (1978)](https://ui.adsabs.harvard.edu/abs/1978JCoPh..27....1S/abstract).
