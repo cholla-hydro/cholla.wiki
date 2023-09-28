@@ -5,6 +5,7 @@
 - [[Makefile Parameters]]
 - [[Input File Parameters]]
 - [[Output]]
+- [[Restarting]]
 
 ### Physics
 - [[Cooling]]
@@ -23,7 +24,6 @@
 
 ### Advanced 
 - [[Docker]]
-- [[Restarting]]
 - [[grid_enum and adding passive scalars]]
 
 ### In progress
