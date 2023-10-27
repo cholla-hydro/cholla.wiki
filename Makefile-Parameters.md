@@ -84,7 +84,7 @@ Note: feedback requires PARTICLES, PARTICLES_GPU, PARTICLE_IDS, PARTICLE_AGE, DE
 
 * **AVERAGE_SLOW_CELLS**: If a cell is causing the timestep to become very small relative to a set number, average the conserved quantities for that cell with its nearest neighbors. This requires "min_dt_slow" to be set, which is done by default only when GRAVITY is turned on.
 
-* **CPU_TIME**: Measure / print out some timing statistics for a simulation as it runs.
+* **CPU_TIME**: Measure / print out some timing statistics for a simulation as it runs. Also prints out the GPU memory usage statistic on every time step
 
 * **MHD**: Enable magnetic fields. Only works with the HLLD solver and the Van Leer integrator and only in 3D
 
