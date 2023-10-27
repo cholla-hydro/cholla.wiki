@@ -3,7 +3,7 @@ Most of the configuration options in Cholla currently require turning on or off 
 # Makefile Options
 
 * **CUDA**: Turns on GPU version of Cholla. The non-GPU version is no longer supported.
-* **DISABLE_GPU_ERROR_CHECKING**: Turns off optional GPU error checking. GPU error checking is on by default with a device sync that can impact performance. Passing this macro flag disable that error checking to improve performance.
+* **DISABLE_GPU_ERROR_CHECKING**: Turns off optional GPU error checking. GPU error checking is on by default with a device sync that may impact performance. Passing this macro flag disables GPU error checking altogether and may improve performance.
 
 * **MPI_CHOLLA**: Turns on MPI version of Cholla. Output files will be appended with the process number.
 
