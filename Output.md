@@ -58,44 +58,31 @@ Rotated projections are similar, but are integrated along an axis specified by t
 
 TODO
 
-
 ### Concatenation scripts
-Under [python_scripts](https://github.com/cholla-hydro/cholla/tree/main/python_scripts) are a variety of scripts useful for concatenating multi-rank inputs into a single file. 
 
-The following are provided as scripts meant to be copied out of the repo, edited, and run. 
+Under [python_scripts](https://github.com/cholla-hydro/cholla/tree/main/python_scripts) are a variety of scripts useful for concatenating multi-rank inputs into a single file.
 
-`cat_dset_3D.py`
-`cat_particles.py`
-`cat_projection.py`
-`cat_rotated_projection.py`
-`cat_slice.py`
+The following are provided as scripts with a CLI or they can be imported as a module and used in other python programs
 
+- `concat_2d_data.py`, for concatenating 3D datasets
+- `concat_3d_data.py`, for concatenating 2D datasets such as slices, projections, and rotated projections
+- `concat_particles.py`, for concatenating particle datasets
 
-As of PR #298, the following is provided to be used as an import. 
+#### CLI Usage
 
-`
-cat.py
-`
-To use this module, place it on your path. Then import `cat` and access the functions within. Example usage:
+The CLI for all the scripts is similar and details can be found when passing the `--help` option to the script. In general you need to tell the script which directory to read files from (the `-s`/`--source-directory` flag), where to write the concatenated files (the `-o`/`--output-directory` flag), how many ranks were used (the `-n`/`--num-processes` flag), and which outputs to concatenate (the `-c`/`--concat-outputs` flag). The `-c` flag accepts a couple of different input formats, it can be a single number (e.g. 8), a range (e.g. 2-9), or a list (e.g. [1,2,3]); ranges are inclusive.
 
-```python
-import cat
-cat.hydro(0, '', '') # concatenates 0.h5.* in the current directory and outputs to 0.h5 in the current directory
-cat.projection(1, 'raw_projection/', 'cat_projection/') # concatenates raw_projection/1_proj.h5.* and outputs to cat_projection/1_proj.h5
-cat.slice(2, './', '') # concatenates 2_slice.h5.* to 2_slice.h5 in the current directory
-
-# Loops from 0 to n and concatenates all the slices in the current directory if they have not already been concatenated.
-import os 
-i = 0
-while True:
-    if not os.path.isfile(str(i)+'_slice.h5.0'):
-        break
-    if not os.path.isfile(str(i)+'_slice.h5'):
-        print(str(i)+'_slice.h5')
-        cat.slice(i,'','')
-        print(str(i)+'_slice.h5')
-    i += 1
-
-
+**Example**
+```bash
+./concat_3d_data.py -s /PATH/TO/SOURCE/DIRECTORY/ -o /PATH/TO/DESTINATION/DIRECTORY/ -n 8  -c 0-10
 ```
 
+#### Import Usage
+
+The scripts above contain three public functions, `concat_2d_dataset`, `concat_3d_dataset`, and `concat_particles_dataset`. These functions will each concatenate a single output time of a 2D, 3D or particle dataset respectively and can be imported into another python program assuming the scripts are in your python path. Generally the easiest way to import this script is to add the `python_scripts` directory to your python path in your script like this:
+
+```python
+import sys
+sys.path.append('/PATH/TO/CHOLLA/python_scripts')
+import concat_3d_data
+```
