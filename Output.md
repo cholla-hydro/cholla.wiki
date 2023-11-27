@@ -64,8 +64,8 @@ Under [python_scripts](https://github.com/cholla-hydro/cholla/tree/main/python_s
 
 The following are provided as scripts with a CLI or they can be imported as a module and used in other python programs
 
-- `concat_2d_data.py`, for concatenating 3D datasets
-- `concat_3d_data.py`, for concatenating 2D datasets such as slices, projections, and rotated projections
+- `concat_2d_data.py`, for concatenating 2D datasets such as slices, projections, and rotated projections
+- `concat_3d_data.py`, for concatenating 3D datasets
 - `concat_particles.py`, for concatenating particle datasets
 
 #### CLI Usage
