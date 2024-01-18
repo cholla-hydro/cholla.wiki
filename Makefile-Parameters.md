@@ -75,9 +75,9 @@ Note: feedback requires PARTICLES, PARTICLES_GPU, PARTICLE_IDS, PARTICLE_AGE, DE
 # Additional options
 * **DE**: Use the dual energy formalism to advect / correct estimates for internal energy, as described in Bryan (2014)
 
-* **SCALAR**: Initialize additional scalar fields. The default number of scalar fields is 1, but more can be added by changing the value of `NSCALARS` in global.h. `SCALAR` can be used to initialize existing scalar fields (such as dust, chemistry, etc.) or to define new ones. If defining a new scalar field, the `BASIC_SCALAR` flag must also be used.
+* **SCALAR**: Initialize additional scalar fields. Must be used with at least one additional build flag, such as `BASIC_SCALAR`, `DUST`, or `CHEMISTRY_GPU`. New additional scalar fields can also be added according to [these instructions](https://github.com/cholla-hydro/cholla/wiki/Grid_Enum-and-adding-passive-scalars).
 
-* **BASIC_SCALAR**: Initialize a new scalar field. See info on defining new scalars [here](https://github.com/cholla-hydro/cholla/wiki/Grid_Enum-and-adding-passive-scalars).
+* **BASIC_SCALAR**: Initialize an unused scalar field. See info on accessing the `basic_scalar` field [here](https://github.com/cholla-hydro/cholla/wiki/Grid_Enum-and-adding-passive-scalars).
 
 * **STATIC_GRAV**: Turn on static gravity. Currently, gravitational forces are added by hand by modifying the relevant functions in "gravity_cuda.cu".
 
