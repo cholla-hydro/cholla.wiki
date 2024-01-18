@@ -125,6 +125,10 @@ If the Makefile parameter `COSMOLOGY` is defined, the following parameters are n
 
 **Omega_L**:
 
+### Needed for Dust
+
+**grain_radius**: dust grain size in units of 0.1 micron.
+
 ### Needed for manual MPI grid
 
 If the Makefile parameter SET_MPI_GRID is defined, the following parameters are needed
