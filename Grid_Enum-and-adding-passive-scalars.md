@@ -1,33 +1,12 @@
 # Grid Enum
 
-## Motivation
+Cholla stores all of the conserved variables in a single contiguous array (per GPU). This means that the location of a given variable will always correspond to an integer times the total number of grid cells, i.e. density is located at location 0, x momentum at location 1*ncells, etc. Because Cholla has many possible fields, not all of which are allocated for every build type, we use a C++ Enum to keep track of data field offsets in the grid. This list is defined in ```grid_enum.h```. In general, this can be used with a cell id to access values in the conserved variable array in either device or host code (though note that the host arrays are only updated when data is being output). For example, to access the value of the total Energy field within a kernel, one could use ```conserved[id + n_cells*grid_enum::Energy]```. ```n_cells``` may be ```H.n_cells``` or ```G.H.n_cells``` as appropriate for the scope of the function.
 
-A C++ Enum has interesting properties which make it a useful way to keep track of data field offsets in grid. 
+# Adding Passive Scalars
 
-"If the first enumerator does not have an initializer, the associated value is zero. For any other enumerator whose definition does not have an initializer, the associated value is the value of the previous enumerator plus one."
+Passive scalars are advected fields. To add a new scalar field, it must be included in the ```grid_enum.h``` list of scalars, wrapped in the appropriate ```#ifdef```s. See the "basic_scalar" field for an example. Cholla will automatically advect the new scalar as long as it has been enrolled within the scalar block of grid_enum. To access it in code, you can then use ```conserved[id+n_cells*grid_enum::your_scalar_name]```.
 
-The reason we use Enum is to more easily support additional physics fields. Imagine having fields A,B,C, needing to know their offsets a,b,c,  and supporting all 7 non-trivial combinations (it would be 8 if you included the case of nothing on). 
+WARNING: adding a new field in ```grid_enum``` does NOT create Conserved objects on the host that look like ```C.your_scalar_name``` or ```C.d_your_scalar_name```--if you want those, you'll have to create them yourself.
 
-```
-A: a=0
-B: b=0
-C: c=0
-AB: a=0 b=1
-BC: b=0 c=1
-AC: a=0 c=1
-ABC: a=0 b=1 c=2
-```
+New scalar fields will not be output by default. For output, you will need to modify the appropriate function in io.cpp (Write_Grid_HDF5, as of 1-18-2024). If applicable, it also needs to be added to read appropriately when using ```init=Read_Grid``` (e.g. for restarts).
 
-Rather than put ourselves through the ```if/else``` gauntlet, using enum is a much easier way to get the desired behavior, where the next required offset is defined if needed, and given the right value (1+ the previous) if defined.
-
-## Using grid_enum and adding passive scalars
-
-To add a new scalar field, add it to the ```grid_enum.h``` list of scalars, wrapped in the appropriate ```#ifdef```s. 
-
-To access it, use ```density[id+n_cells*grid_enum::your_scalar_name]```. ```n_cells``` may be ```H.n_cells``` or ```G.H.n_cells``` as appropriate. 
-
-WARNING: adding a new field in ```grid_enum``` does NOT create Conserved objects that look like ```C.your_scalar_name``` or ```C.d_your_scalar_name```--if you want those, you'll have to create them yourself.
-
-You'll also want to make sure it outputs correctly, and if applicable, reads appropriately when ```init=Read_Grid``` (e.g. for restarts).
-
-Cholla will automatically advect the new scalar as long as it has been enrolled within the scalar block of grid_enum.
