@@ -1,16 +1,17 @@
 # General + Hydro
 
-Cholla supports restarting a simulation from a checkpoint. The default full grid output serves as a checkpoint for hydro builds (amend this statement if/when particles, MHD, etc. restarts are supported).
+Cholla supports restarting a simulation from a checkpoint. Currently, hydro, MHD, dust, cosmology, scalars, and particles are all supported in restarts.
 
-Currently, Cholla requires that the restart has the same number of processes as the original simulation, and will expect to read the raw un-concatenated output files with filenames [**indir**][**nfile**].h5.[rank], where [**indir**] is the directory path holding the output files to be read, `time = [nfile] * outstep `, and [rank] is the MPI rank id. Note that [**indir**] should end with a slash (/) and may be a relative path. In summary, a restart requires the input file parameters [**indir**] and [**nfile**], and requires the correct number of requested ranks when submitting the job.
+Cholla can read either concatenated or raw (un-concatenated) output files using either the `Read_Grid_Cat` or `Read_Grid` initial conditions function. These functions can be called using command line overriding with no change to the input parameter file. For example,
 
-Loading hydro is governed by [this section of code](https://github.com/cholla-hydro/cholla/blob/7ce2daaf99ce9c2d75493bda6954dafc67fc6dc3/src/io/io.cpp#L2510)
-
-Example restart using command line override (no change to input file needed) to continue a run where it left off, assuming you can predict nfile: 
 ```
-./bin/cholla input_file.txt # original run
-./bin/cholla input_file.txt init=Read_Grid indir=./dirname/ outdir=./dirname/ nfile=4 # 
-```
+./bin/cholla input_file.txt  # original run
+./bin/cholla input_file.txt init=Read_Grid indir=./dirname/ outdir=./dirname/ nfile=4  # restart
+``` 
+
+Currently, Cholla requires that the restart has the same number of processes as the original simulation. Input data should be located in [**indir**], which should end with a slash (/) and may be a relative path. [**outdir**] is the directory where new data should be written. The files located in [**indir**] are expected to be named according to [**nfile**].h5.[rank], where `time = [**nfile**] * outstep` and [**rank**] is the MPI rank ID. 
+
+Loading hydro is governed by `Grid3D::Read_Grid()` in `src/io/io.cpp`.
 
 # Particles 
 
