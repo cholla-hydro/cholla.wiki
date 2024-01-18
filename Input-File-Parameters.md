@@ -56,7 +56,7 @@ Given as a number, options include 1 (periodic), 2 (reflective), 3 (transmissive
 
 **nfull**: If slice or projection outputs are being used, set to define the multiple of `outstep` for full grid outputs to be made
 
-**custom_bcnd**: If using a custom boundary condition, name of the boundary condition corresponding to the user-defined function, set in the `Custom_Boundary` function in [boundary_conditions.cpp](https://github.com/cholla-hydro/cholla/blob/master/src/boundary_conditions.cpp)
+**custom_bcnd**: If using a custom boundary condition, name of the boundary condition corresponding to the user-defined function, set in the `Custom_Boundary` function in [boundary_conditions.cpp](https://github.com/cholla-hydro/cholla/blob/main/src/grid/boundary_conditions.cpp)
 
 **prng_seed**: The seed given to the pseudo random number generator (PRNG). If
 set to 0 then Cholla will generate a random seed. If set to non-zero then that
