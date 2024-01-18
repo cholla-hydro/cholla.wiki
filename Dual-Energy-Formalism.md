@@ -32,4 +32,4 @@ In practice Cholla does something slightly different.
 
 To use the dual-energy formalism, you just need to define the `DE` macro at compile-time
 
-The `DE_ETA_1` and `DE_ETA_2` are automatically defined within Cholla. At the time of writing this page, Cholla sets `DE_ETA_1` to different values based on whether it is configured in cosmology. In cosmological simulations, `DE_ETA_1` is always set to 1. This means that the separately advected "thermal energy" field is **always** prioritized over $E$ when computing the thermal pressure.
+The `DE_ETA_1` and `DE_ETA_2` macros are automatically defined within Cholla. At the time of writing this page, Cholla sets `DE_ETA_1` to different values based on whether it is configured in cosmology. In cosmological simulations, `DE_ETA_1` is always set to 1. This means that the separately advected "thermal energy" field is **always** prioritized over $E$ when computing the thermal pressure.
