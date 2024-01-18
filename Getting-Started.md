@@ -1,6 +1,6 @@
 ## Requirements
 * An NVIDIA or AMD graphics card
-* A C/C++ compiler, such as g++
+* A C/C++ compiler, such as g++ (it hasn't been tested recently with other compilers)
 * The NVIDIA CUDA compiler, nvcc (the CUDA toolkit is available [here](https://developer.nvidia.com/accelerated-computing-toolkit)), or the AMD HIP compiler (see the [hip installation guide](https://rocmdocs.amd.com/en/latest/Installation_Guide/HIP-Installation.html))
 * The hdf5 library (recommended)
 
