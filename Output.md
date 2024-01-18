@@ -36,7 +36,7 @@ If Cholla is run with the dual energy flag ('DE'), the thermal energy field will
 If Cholla is run with the passive scalar flag ('SCALAR'), a number of scalar fields may also be present, e.g.:
 - 'scalar0', the value of the first passive scalar.
 
-If Cholla is run with `DUST`:
+If Cholla is run with 'DUST':
 - 'dust_density', the dust density in code units (M_sun / kpc^3)
 
 ### Slices, Projections, and Rotated Projections
@@ -54,8 +54,8 @@ Projections are similar to slices in that they are 2 dimensional datasets, but a
 - 'T_xy'
 - 'd_xz'
 - 'T_xz'
-- 'd_dust_xy', (if `DUST` was used)
-- 'd_dust_xz', (if `DUST` was used)
+- 'd_dust_xy', (if 'DUST' was used)
+- 'd_dust_xz', (if 'DUST' was used)
 
 Rotated projections are similar, but are integrated along an axis specified by the input parameter file (see the relevant wiki page for details).
 
