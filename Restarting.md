@@ -9,7 +9,7 @@ Cholla can read either concatenated or raw (un-concatenated) output files using 
 ./bin/cholla input_file.txt init=Read_Grid indir=./dirname/ outdir=./dirname/ nfile=4  # restart
 ``` 
 
-Currently, Cholla requires that the restart has the same number of processes as the original simulation. Input data should be located in [**indir**], which should end with a slash (/) and may be a relative path. [**outdir**] is the directory where new data should be written. The files located in [**indir**] are expected to be named according to [**nfile**].h5.[rank], where `time = [**nfile**] * outstep` and [**rank**] is the MPI rank ID. 
+Cholla requires that the restart has the same number of processes as the original simulation. Input data should be located in [**indir**], which should end with a slash (/) and may be a relative path. [**outdir**] is the directory where new data should be written. The files located in [**indir**] are expected to be named according to [**nfile**].h5.[rank], where `time = [**nfile**] * outstep` and [**rank**] is the MPI rank ID. 
 
 Loading hydro is governed by `Grid3D::Read_Grid()` in `src/io/io.cpp`.
 
