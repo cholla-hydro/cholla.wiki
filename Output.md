@@ -34,7 +34,7 @@ If Cholla is run with the dual energy flag ('DE'), the thermal energy field will
 - 'GasEnergy', the thermal energy density, equivalent to the total energy density minus the kinetic energy density.
 
 If Cholla is run with the passive scalar flag ('SCALAR'), a number of scalar fields may also be present, e.g.:
-- 'scalar0', the density of the passive scalar
+- 'scalar0', the value of the first passive scalar.
 
 ### Slices, Projections, and Rotated Projections
 For 3D simulations, Cholla can also be run with flags to output slices and projections of the data. (This can be useful for larges simulations if saving the full dataset is too costly to achieve a high time resolution for snapshots.) The relevant make flags are 'SLICES', 'PROJECTIONS', and 'ROTATED_PROJECTIONS'. All produce hdf5 files similar to full grid outputs, with the same header attributes. Datasets present in slices include all the conserved variables, as well as the thermal energy density and scalars, if the simulation was run with them. Three slices will be output: 'xy' slices (a slice along the z-midplane), 'xz' slices (and a slice along the y midplane), and 'yz' slices (a slice along the x midplane). Datasets in the hdf5 file are named according to which direction the slice was made. For example, datasets in a 'slice_xy' file will include:
