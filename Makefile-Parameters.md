@@ -73,7 +73,7 @@ Note: feedback requires PARTICLES, PARTICLES_GPU, PARTICLE_IDS, PARTICLE_AGE, DE
 * **NO_SN_FEEDBACK**: Turn off supernova feedback
 
 # Additional options
-* **DE**: Use the dual energy formalism to advect / correct estimates for internal energy, as described in Bryan (2014)
+* **DE**: Use the dual energy formalism to advect / correct estimates for internal energy. More details are provided [here](https://github.com/cholla-hydro/cholla/wiki/Dual-Energy-Formalism).
 
 * **SCALAR**: Initialize additional scalar fields. Must be used with at least one additional build flag, such as `BASIC_SCALAR`, `DUST`, or `CHEMISTRY_GPU`. New additional scalar fields can also be added according to [these instructions](https://github.com/cholla-hydro/cholla/wiki/Grid_Enum-and-adding-passive-scalars).
 
