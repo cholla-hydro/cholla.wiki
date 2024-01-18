@@ -63,6 +63,8 @@ set to 0 then Cholla will generate a random seed. If set to non-zero then that
 will be used as the seed, making all results fully deterministic. At the time of
 writing the PRNG is only used for initializing particles.
 
+**output_always**: Output grid at every timestep. Must be specified as 0 (false) or 1 (true). Useful for debugging.
+
 ### Optional arguments for float32 single precision output
 
 **n_out_float32**: For 0, disables f32 output. Otherwise, set to define the multiple of `outstep` for float32 outputs to be made
