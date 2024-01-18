@@ -20,7 +20,6 @@ Most of the configuration options in Cholla currently require turning on or off 
 * **SLICES**: For 3D simulations, output x-z and y-z slices of density, x momentum, y momentum, z momentum, total energy, thermal energy, and passive scalars. Only compatible with HDF5 outputs.
 * **PROJECTION**: For 3D simulations, output x-z and y-z projections of density and density-weighted temperature. Only compatible with HDF5 outputs.
 * **ROTATED_PROJECTION**: For 3D simulations, output rotated projections of density and density-weighted temperature. Only compatible with HDF5 outputs.
-* **OUTPUT_ALWAYS**: Output grid at every timestep. Useful for debugging.
 
 # Spatial reconstruction methods
 * **PCM**: Use piecewise constant reconstruction for hydro integrator. Very diffusive, useful primarily for testing.
