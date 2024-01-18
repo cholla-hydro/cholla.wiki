@@ -2,7 +2,7 @@
 
 Cholla supports restarting a simulation from a checkpoint. Currently, hydro, MHD, dust, cosmology, scalars, and particles are all supported in restarts.
 
-Cholla can read either concatenated or raw (un-concatenated) output files using either the `Read_Grid_Cat` or `Read_Grid` initial conditions function. These functions can be called using command line overriding with no change to the input parameter file. For example,
+Cholla can read either concatenated or raw (un-concatenated) output files using either the `Read_Grid_Cat` or `Read_Grid` initial conditions function in the input parameter file. These functions can also be called using command line overriding with no change to the input parameter file. For example,
 
 ```
 ./bin/cholla input_file.txt  # original run
