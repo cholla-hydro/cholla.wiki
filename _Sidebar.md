@@ -10,6 +10,7 @@
 ### Physics
 - [[Cooling]]
 - [[Cosmology]]
+- [[Dual Energy Formalism]]
 - [[Dust]]
 - [[Feedback]]
 - [[Gravity]]
