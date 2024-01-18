@@ -18,7 +18,7 @@ The dual-energy formalism is parameterized by 2 parameters $\eta_1$ and $\eta_2$
 2. Near the end of each timestep (after updating all the fields with fluxes & and any source terms), the "thermal energy" energy is optionally overwritten with the value taken from $(E-E_{\rm kinetic})$
     - to motivate this step, it's important to understand that when we separately advecting the "thermal energy" and add the $-p(\nabla \cdot {\bf v})\Delta t/ \rho$ source term, we are effectively ignoring the effects of shock heating
     - Consequently, we might want to overwrite the "thermal energy" if we want to capture the effects of shock heating. 
-    - The precise condition that dictates when we overwrite the "thermal energy" field involves a comparison of $\eta_2$ and the values in neighboring cells. When $\eta_2$ is too high, we would effectively exclude shock-heating from weaker shocks. When $eta_2$ is too low we may include spurious heating that is introduced by the truncation error of $(E-E_{\rm kinetic})$.
+    - The precise condition that dictates when we overwrite the "thermal energy" field involves a comparison of $\eta_2$ and the values in neighboring cells. When $\eta_2$ is too high, we would effectively exclude shock-heating from weaker shocks. When $\eta_2$ is too low we may include spurious heating that is introduced by the truncation error of $(E-E_{\rm kinetic})$.
     - **NOTE:** [Bryan+ 2014](https://ui.adsabs.harvard.edu/abs/2014ApJS..211...19B) call this step "synchronization" - we find that name somewhat confusing since it may imply a bidirectional update (updating both "thermal energy" and $E$)
 
 In practice Cholla does something slightly different.
