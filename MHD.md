@@ -6,7 +6,7 @@ The VL+CT integrator utilizes a staggered grid with the magnetic fields centered
 
 ## Turning on MHD & Supported Options
 
-To turn on MHD build with the `MHD` flag. In addition, MHD only supports the Van Leer (`VL`) integrator, the `HLLD` Riemann solver, and the `PCM`, `PLMC`, and `PPMC` reconstruction methods; we do plan to support primitive variable reconstruction in the near future. If Cholla MHD is built with an unsupported configuration then it should raise a compile time error; if it does not then please open an issue about it.
+To turn on MHD build with the `MHD` flag. In addition, MHD only supports the Van Leer (`VL`) integrator, the `HLLD` Riemann solver, and the `PCM`, `PLMC`, and `PPMC` reconstruction methods. We plan to support primitive variable reconstruction in the near future. If Cholla MHD is built with an unsupported configuration then it should raise a compile time error; if it does not then please open an issue about it.
 
 ### Output
 
