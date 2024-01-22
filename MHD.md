@@ -2,7 +2,7 @@
 
 The MHD implementation utilizes the VL+CT integrator described in [Stone & Gardiner 2009](https://ui.adsabs.harvard.edu/abs/2009NewA...14..139S/abstract) with the HLLD Riemann solver from [Miyoshi & Kusano 2005](https://ui.adsabs.harvard.edu/abs/2005JCoPh.208..315M/abstract); details of the Cholla implementation and performance can be found in Caddy & Schneider 2024. Interface reconstruction is supported in first, second, and third order with the following methods: Piecewise Constant Method (PLM), Piecewise Linear Method with limiting in the Characteristic Variables (PLMC)([Stone et al. 2005](https://ui.adsabs.harvard.edu/abs/2008ApJS..178..137S/abstract)), and Piecewise Parabolic Method in the Characteristic Variables (PPMC)([Felker & Stone 2018](https://ui.adsabs.harvard.edu/abs/2018JCoPh.375.1365F/abstract)).
 
-The VL+CT integrator utilizes a staggered grid with the magnetic fields centered at cell faces rather than cell centers. All magnetic field are stored at the i+1/2 interface.
+The VL+CT integrator utilizes a staggered grid with the magnetic fields centered at cell faces rather than cell centers. All magnetic fields are stored at the i+1/2 interface.
 
 ## Turning on MHD & Supported Options
 
