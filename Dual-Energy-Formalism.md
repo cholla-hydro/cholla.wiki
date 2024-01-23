@@ -4,7 +4,7 @@ Cholla has the capability to employ the dual-energy formalism in order to simula
 
 To ensure the conservation of mass, momentum, and energy, the hydro solvers provided in Cholla evolve the conserved quantities $(\rho, \rho v_x, \rho v_y, \rho v_z, E)$. The bulk of the work during each timestep is to calculate the fluxes in each conserved quantites between every cell. The flux calculations require knowledge of the thermal pressure, which is given by $p = (\gamma - 1) (E-E_{\rm kinetic})$. 
 
-Problems arise in simulations with large Mach numbers (such as cosmological simulations). When the Mach number is very large, then $(E - E_{\rm kinetic})$ is very small. Numerical issue arise, since the thermal pressure linearly scales with this small difference between two very large numbers.
+Problems arise in simulations with large Mach numbers (such as cosmological simulations). When the Mach number is very large, then $(E - E_{\rm kinetic})$ is very small. Numerical issues arise, since the thermal pressure linearly scales with this small difference between two very large numbers.
 
 ## About the Dual Energy Formalism
 
