@@ -10,7 +10,7 @@ To turn on MHD, build with the `MHD` flag. In addition, MHD only supports the Va
 
 ### Output
 
-MHD only supports output with HDF5 files, so if output is enabled, the `HDF5` flag must also be passed. Full grid and slice outputs are supported. In the case of slices, the magnetic fields are converted to cell-centered values. Projections and rotated projections are not yet supported--if this is a feature you need, please open an issue and we can work with you to add it.
+MHD only supports output with HDF5 files, so if output is enabled, the `HDF5` flag must also be passed. Full grid and slice outputs are fully supported. In the case of slices, the magnetic fields are converted to cell-centered values. Projections and rotated projections also supported for outputting density,temperature, and in the case of rotated projections, velocity as well.
 
 ## Initializing
 
