@@ -1,7 +1,9 @@
-# 3D Spherical Collapse: Currently broken
-This test illustrates the ability of a code to handle gravitational collapse due to spherical overdensity. The test consists of a sphere of radius 0.2 centered at (0.5, 0.5, 0.5) with a density of 1, surrounded by a background density of 0.0005. Pressure is constant everywhere at 0.0005. This test is performed with the gravity build (`cholla/builds/make.type.gravity`). Full initial conditions can be found in `cholla/src/grid/initial_conditions.cpp`under `Spherical_Overdensity_3D()`. 
+# 3D Spherical Collapse
+
+This test illustrates the ability of a code to handle gravitational collapse due to spherical overdensity. The test consists of a sphere of radius 0.2 centered at (0.5, 0.5, 0.5) with a density of 1, surrounded by a background density of 0.0005. Pressure is constant everywhere at 0.0005. This test is performed with the gravity build (`cholla/builds/make.type.gravity`). Full initial conditions can be found in `cholla/src/grid/initial_conditions.cpp`under `Spherical_Overdensity_3D()`.
 
 ## Parameter file: (`cholla/examples/3D/Spherical_Collapse.txt`)
+
 Note that the output directory needs to be changed for the user.
 ```
 #
@@ -42,8 +44,13 @@ outdir=/data/groups/comp-astro/bruno/cosmo_sims/sphere_collapse/output_files/
 #outdir=/raid/bruno/data/cosmo_sims/cholla_pm/sphere_collapse/
 #outdir=/gpfs/alpine/scratch/bvilasen/ast149/sphere_collapse/output_files/
 ```
-Upon completion, you should obtain 39 output files. The initial and final densities (in code units) of a slice along the y-midplane is shown below.  Examples of how to plot projections and slices can be found in `cholla/python_scripts/Projection_Slice_Tutorial.ipynb`.  
-<img src="./images/spherical-collapse_density_xz.png" alt="Two 2D histograms side by side, showing density of cells in the z direction vs cells in x direction. The leftmost is the initial density plot with circle of density 1 and radius  51.2 centered on (128,128). The remaining cells have a density of 0.0005. The rightmost plot is the final density plot at t = 0.38 with " width="1200" />  
-A skewer in x along y and z midplanes yields the 1-dimensional solution (density and pressure):  
-<img src="./images/spherical-collapse_density_x.png" alt="On top are two scatter plots side by side of density vs cells in the x direction. The leftmost is the initial density plot with a constant density 1 across cells 75-175 and a density of 0.0005 elsewhere. The rightmost plot is the final density plot at t = 0.38. On bottom there are two scatter plots side by side of pressure vs cells in the x direction. On the left is the inital pressure function, with a value of 0.0005. On the right is the final pressure function. " width="1200" />  
-Currently (8/1/23) this test is producing identical initial and final states regardless of whether the default hydro or gravity build is used. 
+
+Upon completion, you should obtain 39 output files. The initial and final densities (in code units) of a slice along the z-midplane is shown below.  Examples of how to plot projections and slices can be found in `cholla/python_scripts/Projection_Slice_Tutorial.ipynb`.
+
+### Initial Density
+
+<img src="./images/spherical_collapse_density_xy_t0.png" alt="A 2D histogram, showing density of cells in the xy plane at y=128. The plot is the initial state density plot at t = 0 with an over dense spherical region in the center." width="1200" />
+
+### Final Density
+
+<img src="./images/spherical_collapse_density_xy_t0.png" alt="A 2D histogram, showing density of cells in the xy plane at y=128. The plot is the final state density plot at t = 0.38 with an over dense spherical region in the center that is slightly smaller than in the initial conditions." width="1200" />
