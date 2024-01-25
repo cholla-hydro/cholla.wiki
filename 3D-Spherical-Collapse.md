@@ -48,6 +48,6 @@ outdir=/data/groups/comp-astro/bruno/cosmo_sims/sphere_collapse/output_files/
 Upon completion, you should obtain 39 output files. The initial and final densities (in code units) of a slice along the z-midplane is shown below.  Examples of how to plot projections and slices can be found in `cholla/python_scripts/Projection_Slice_Tutorial.ipynb`.
 
 <p flaot="left">
-    <img src="./images/spherical_collapse_density_xy_t0.png" alt="A 2D histogram, showing density of cells in the xy plane at y=128. The plot is the initial state density plot at t = 0 with an over dense spherical region in the center." width="425" />
-    <img src="./images/spherical_collapse_density_xy_t38.png" alt="A 2D histogram, showing density of cells in the xy plane at y=128. The plot is the final state density plot at t = 0.38 with an over dense spherical region in the center that is slightly smaller than in the initial conditions." width="425" />
+    <img src="./images/spherical_collapse_density_xy_t0.png" alt="A 2D histogram, showing density of cells in the xy plane at y=128. The plot is the initial state density plot at t = 0 with an over dense spherical region in the center." width="500" />
+    <img src="./images/spherical_collapse_density_xy_t38.png" alt="A 2D histogram, showing density of cells in the xy plane at y=128. The plot is the final state density plot at t = 0.38 with an over dense spherical region in the center that is slightly smaller than in the initial conditions." width="500" />
 </p>
