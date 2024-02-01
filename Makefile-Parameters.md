@@ -81,8 +81,11 @@ Note: feedback requires PARTICLES, PARTICLES_GPU, PARTICLE_IDS, PARTICLE_AGE, DE
 
 * **STATIC_GRAV**: Turn on static gravity. Currently, gravitational forces are added by hand by modifying the relevant functions in "gravity_cuda.cu".
 
-* **DENSITY_FLOOR**: Apply a density floor to all cells. The specific numerical value can be changed by changing DENS_FLOOR in global.h. Note the the associated physical value will depend on the code units (also defined in global.h).
-* **TEMPERATURE_FLOOR**: Apply a temperature floor to all cells. The specific numerical value can be changed by changing TEMP_FLOOR in global.h
+* **DENSITY_FLOOR**: Apply a density floor to all cells. The specific numerical value can be changed by specifying the `density_floor` variable in the input parameter file in $g/cm^3$. The default value is zero.
+
+* **TEMPERATURE_FLOOR**: Apply a temperature floor to all cells. The specific numerical value can be changed by specifying the `temperature_floor` variable in the input parameter file in $K$. The default value is zero.
+
+* **SCALAR_FLOOR**: Apply a scalar floor to all cells. The specific numerical value can be changed by specifying the `scalar_floor` variable in the input parameter file. The default value is zero.
 
 * **AVERAGE_SLOW_CELLS**: If a cell is causing the timestep to become very small relative to a set number, average the conserved quantities for that cell with its nearest neighbors. This requires "min_dt_slow" to be set, which is done by default only when GRAVITY is turned on.
 
