@@ -81,9 +81,9 @@ Note: feedback requires PARTICLES, PARTICLES_GPU, PARTICLE_IDS, PARTICLE_AGE, DE
 
 * **STATIC_GRAV**: Turn on static gravity. Currently, gravitational forces are added by hand by modifying the relevant functions in "gravity_cuda.cu".
 
-* **DENSITY_FLOOR**: Apply a density floor to all cells. The specific numerical value can be changed by specifying the `density_floor` variable in the input parameter file in $g/cm^3$. The default value is zero.
+* **DENSITY_FLOOR**: Apply a density floor to all cells. The specific numerical value can be changed by specifying the `density_floor` variable in the input parameter file in $\textrm{g}/\textrm{cm}^3$. The default value is zero.
 
-* **TEMPERATURE_FLOOR**: Apply a temperature floor to all cells. The specific numerical value can be changed by specifying the `temperature_floor` variable in the input parameter file in $K$. The default value is zero.
+* **TEMPERATURE_FLOOR**: Apply a temperature floor to all cells. The specific numerical value can be changed by specifying the `temperature_floor` variable in the input parameter file in $\textrm{K}$. The default value is zero.
 
 * **SCALAR_FLOOR**: Apply a scalar floor to all cells. The specific numerical value can be changed by specifying the `scalar_floor` variable in the input parameter file. The default value is zero.
 
