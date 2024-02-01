@@ -119,6 +119,16 @@ If the Makefile parameter `ROTATED_PROJECTION` is defined, the following paramet
 
 **nzr**: number of pixels of the rotated projection output, vertical direction (recommended to use something slightly larger than the grid size, e.g. 1.5`nz`
 
+### Needed for floors
+
+**density_floor**: Apply a density floor to all cells in $\textrm{g}/\textrm{cm}^{3}$. If left unspecified, the density floor is set to zero.
+
+**temperature_floor**: Apply a density floor to all cells in $\textrm{K}$. If left unspecified, the temperature floor is set to zero.
+
+**scalar_floor**: Apply a floor to a scalar field. The particular scalar the floor is applied to is specified using the `field_num` argument of `Apply_Scalar_Floor` when it is called in [src/grid/grid3D.cpp](https://github.com/cholla-hydro/cholla/blob/dev/src/grid/grid3D.cpp), and should be specified with its `grid_enum` index (see [grid_enum documentation](https://github.com/cholla-hydro/cholla/wiki/Grid_Enum-and-adding-passive-scalars) for more info).
+If left unspecified, the scalar floor is set to zero.
+
+
 ### Needed for Cosmology
 
 If the Makefile parameter `COSMOLOGY` is defined, the following parameters are needed
