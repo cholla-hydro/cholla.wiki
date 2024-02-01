@@ -85,7 +85,7 @@ Note: feedback requires PARTICLES, PARTICLES_GPU, PARTICLE_IDS, PARTICLE_AGE, DE
 
 * **TEMPERATURE_FLOOR**: Apply a temperature floor to all cells. The specific numerical value can be changed by specifying the `temperature_floor` variable in the input parameter file in $\textrm{K}$. The default value is zero.
 
-* **SCALAR_FLOOR**: Apply a scalar floor to all cells. The specific numerical value can be changed by specifying the `scalar_floor` variable in the input parameter file. The default value is zero.
+* **SCALAR_FLOOR**: Apply a scalar floor to all cells. The particular scalar the floor is applied to is specified using the `field_num` argument of `Apply_Scalar_Floor` when it is called in [src/grid/grid3D.cpp](https://github.com/cholla-hydro/cholla/blob/dev/src/grid/grid3D.cpp), and should be specified with its `grid_enum` index (see [grid_enum documentation](https://github.com/cholla-hydro/cholla/wiki/Grid_Enum-and-adding-passive-scalars) for more info). The default value is zero.
 
 * **AVERAGE_SLOW_CELLS**: If a cell is causing the timestep to become very small relative to a set number, average the conserved quantities for that cell with its nearest neighbors. This requires "min_dt_slow" to be set, which is done by default only when GRAVITY is turned on.
 
