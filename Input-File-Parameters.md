@@ -1,4 +1,4 @@
-This page briefly describes parameters that may be defined in the input file. All parameters are case sensitive. Required parameters for all setups are listed first, followed by optional parameters required for specific Makefile flags or initial conditions. A [sample](https://github.com/cholla-hydro/cholla/blob/master/examples/sample.txt) parameter file can be found in the [examples](https://github.com/cholla-hydro/cholla/tree/master/examples) directory.
+This page briefly describes parameters that may be defined in the input file. All parameters are case sensitive. Required parameters for all setups are listed first, followed by parameters required for specific Makefile flags or initial conditions. A [sample](https://github.com/cholla-hydro/cholla/blob/master/examples/sample.txt) parameter file can be found in the [examples](https://github.com/cholla-hydro/cholla/tree/master/examples) directory.
 
 # Required Parameters
 
@@ -24,7 +24,7 @@ For 1D problems, ny and nz should be set to 1. For 2D problems, nz should be set
 
 **tout**: final output time, in code units (see global.h)
 
-**outstep**: time interval for output, in code units. In the case that more than one type of output file is defined, this will correspond to the most frequent output
+**outstep**: time interval for output, in code units (see global.h). In the case that more than one type of output file is defined, this will correspond to the most frequent output.
 
 **gamma**: ratio of specific heats, Cholla currently supports only a single gamma for all cells
 
@@ -54,7 +54,15 @@ Given as a number, options include 1 (periodic), 2 (reflective), 3 (transmissive
 
 **indir**: If the `Read_Grid` initial conditions are used, path to the directory where the input file can be found.
 
-**nfull**: If slice or projection outputs are being used, set to define the multiple of `outstep` for full grid outputs to be made
+**n_hydro**: If the desired output for the full hydro grid output is less than outstep, set this to a multiple giving the desired output candence (i.e. if outstep is 50 in code units and n_hydro is 20, full hydro grids will be output every 1000 in code units).
+
+**n_particle**: As above, but for particle outputs
+
+**n_slice**: As above, but for slice outputs
+
+**n_projection**: As above, but for projection outputs
+
+**n_rotated_projection**: As above, but for rotated projection outputs
 
 **custom_bcnd**: If using a custom boundary condition, name of the boundary condition corresponding to the user-defined function, set in the `Custom_Boundary` function in [boundary_conditions.cpp](https://github.com/cholla-hydro/cholla/blob/main/src/grid/boundary_conditions.cpp)
 
@@ -67,7 +75,7 @@ writing the PRNG is only used for initializing particles.
 
 ### Optional arguments for float32 single precision output
 
-**n_out_float32**: For 0, disables f32 output. Otherwise, set to define the multiple of `outstep` for float32 outputs to be made
+**n_out_float32**: For 0, disables f32 output. Otherwise, set to define the multiple of `outstep` for float32 outputs to be made (same behavior as the other n_output_type parameters above)
 
 **out_float_density**: if > 0, Enables density field output
 
