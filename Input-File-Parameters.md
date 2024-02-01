@@ -54,6 +54,13 @@ Given as a number, options include 1 (periodic), 2 (reflective), 3 (transmissive
 
 **indir**: If the `Read_Grid` initial conditions are used, path to the directory where the input file can be found.
 
+**custom_bcnd**: If using a custom boundary condition, name of the boundary condition corresponding to the user-defined function, set in the `Custom_Boundary` function in [boundary_conditions.cpp](https://github.com/cholla-hydro/cholla/blob/main/src/grid/boundary_conditions.cpp)
+
+**prng_seed**: The seed given to the pseudo random number generator (PRNG). If
+set to 0 then Cholla will generate a random seed. If set to non-zero then that
+will be used as the seed, making all results fully deterministic. At the time of
+writing the PRNG is only used for initializing particles.
+
 **n_hydro**: If the desired output for the full hydro grid output is less than outstep, set this to a multiple giving the desired output candence (i.e. if outstep is 50 in code units and n_hydro is 20, full hydro grids will be output every 1000 in code units).
 
 **n_particle**: As above, but for particle outputs
@@ -63,13 +70,6 @@ Given as a number, options include 1 (periodic), 2 (reflective), 3 (transmissive
 **n_projection**: As above, but for projection outputs
 
 **n_rotated_projection**: As above, but for rotated projection outputs
-
-**custom_bcnd**: If using a custom boundary condition, name of the boundary condition corresponding to the user-defined function, set in the `Custom_Boundary` function in [boundary_conditions.cpp](https://github.com/cholla-hydro/cholla/blob/main/src/grid/boundary_conditions.cpp)
-
-**prng_seed**: The seed given to the pseudo random number generator (PRNG). If
-set to 0 then Cholla will generate a random seed. If set to non-zero then that
-will be used as the seed, making all results fully deterministic. At the time of
-writing the PRNG is only used for initializing particles.
 
 **output_always**: Output grid at every timestep. Must be specified as 0 (false) or 1 (true). Useful for debugging.
 
