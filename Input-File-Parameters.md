@@ -73,6 +73,10 @@ writing the PRNG is only used for initializing particles.
 
 **output_always**: Output grid at every timestep. Must be specified as 0 (false) or 1 (true). Useful for debugging.
 
+**legacy_flat_outdir**: Output data in a single directory rather than in separate directories per time step. Likely to be deprecated in the future.
+
+**n_steps_limit**: Set a limit for the number of time steps. Negative or zero values are interpreted as no limit.
+
 ### Optional arguments for float32 single precision output
 
 **n_out_float32**: For 0, disables f32 output. Otherwise, set to define the multiple of `outstep` for float32 outputs to be made (same behavior as the other n_output_type parameters above)
