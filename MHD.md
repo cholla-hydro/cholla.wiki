@@ -6,7 +6,7 @@ The VL+CT integrator utilizes a staggered grid with the magnetic fields centered
 
 ## Turning on MHD & Supported Options
 
-To turn on MHD, build with the `MHD` flag. In addition, MHD only supports the Van Leer (`VL`) integrator, the `HLLD` Riemann solver, and the `PCM`, `PLMC`, and `PPMC` reconstruction methods. We plan to support primitive variable reconstruction in the near future. If Cholla MHD is built with an unsupported configuration, then it should raise a compile time error; if it does not, please open an issue about it.
+To turn on MHD, build with the `MHD` flag. In addition, MHD only supports the Van Leer (`VL`) integrator and the `HLLD` Riemann solver. MHD supports all reconstruction methods (`PCM`, `PLMP`, `PLMC`, and `PPMC`) except `PPMP` (PPM with limiting in the primitive variables). If Cholla MHD is built with an unsupported configuration, then it should raise a compile time error; if it does not, please open an issue about it.
 
 ### Output
 
@@ -16,6 +16,9 @@ MHD only supports output with HDF5 files, so if output is enabled, the `HDF5` fl
 
 The initial magnetic fields can be set in the same manner as the hydro fields, see the `Grid3D::Orszag_Tang_Vortex` function in [`initial_conditions.cpp`](https://github.com/cholla-hydro/cholla/blob/main/src/grid/initial_conditions.cpp) for an example. Note that the initial conditions *must* be divergence-free for the VL+CT integrator to work. The easiest way to ensure this condition for non-trivial fields is to initialize from the vector potential rather than the magnetic field directly; the `mhd::utils::Init_Magnetic_Field_With_Vector_Potential` function in [`mhd_utilities.cu`](https://github.com/cholla-hydro/cholla/blob/main/src/grid/mhd_utilities.cu) has been provided to convert a vector potential into the magnetic field.
 
+## Reconstruction Choice
+
+Piecewise Linear Method (PLM) is the default. We have found that PPMC, while giving more accurate results in problems with smooth flows, is often very oscillatory near shocks. PLMC and PLMP give similar results, PLMP is slightly more oscillatory near shocks, though this is not present in all problems and is slightly faster than PLMC (~4-5%). Either PLM method works well, though one may work better than the other for specific problems.
 
 ## Caveats and Known Issues
 
