@@ -49,3 +49,91 @@ To only run `clang-tidy` on certain files you must use the `TIDY_FILES` make var
 - `make tidy TIDY_FILES="src/main.cpp src/riemann_solvers/hlld_cuda.cu"` will run clang-tidy on `main.cpp` and `hlld_cuda.cu`
 - `make tidy TIDY_FILES="$(git diff --name-only HEAD HEAD~N)"` will run clang-tidy on all files that were changed in the last N commits 
 - `make tidy TIDY_FILES="$(git diff --name-only HEAD $(git merge-base ROOT_BRANCH $(git branch --show-current)))"` will run clang-tidy on all files changed since this branch branched off of `ROOT_BRANCH`
+
+# Style Guide
+
+## Naming
+`clang-tidy` will fail for violations of the style guide. Our naming conventions are as follows:
+- Functions: `Loud_Snake_Case`
+- Variables: `snake_case`
+- Class/struct definitions: `PascalCase`
+- Private variables: `_` suffix, e.g. `snake_case_`
+- Filenames: `snake_case`
+- Host-resident variables: `host` prefix, e.g. `host_snake_case`
+- Device-resident variables: `dev` prefix, e.g. `dev_snake_case`
+- Global variables: `g` prefix, e.g. `g_snake_case`
+### Physics Variables
+In addition to our standard programming naming style guide, we have standard names for physics variables:
+- Mass density: `density`
+- Momentum density: `momentum`
+- Velocity: `velocity`
+- Vector components: suffix specifying direction, e.g. `velocity_x`
+- Energy density: `energy`, `gas_energy`, `kinetic_energy` `magnetic_energy`, `total_energy`
+- Pressure: `pressure`, `gas_pressure`, `magnetic_pressure`
+- Scalar: `scalar`
+- Temperature: `temperature`
+- Magnetic field: `magnetic`
+- Electric field: `electric`
+- Number density: `number_density`
+- CUDA/index IDs: `thread_id`, `id_x`, `id_y`, `id_z`
+- Log, sine, etc. of a variable: `log`, `sine`, etc. prefix, e.g. `log_density`
+- Specific quantities: `specific` prefix, e.g. `specific_energy`
+- Wave speeds: `speed` with suffix specifying name, e.g. `speed_alfven`
+- Flux: field name with `flux` suffix, e.g. `density_flux`
+    - Integrator flux arrays are simply `flux` with the appropriate directional suffix, e.g. `flux_x`
+- Cell dimensions: `dx`, `dy`, `dz`
+- Timestep: `dt`
+- Inverse timestep: `dti`
+
+Please include citations for any model equations, etc. used in your contribution.
+
+## Formatting
+`clang-format` can be used to automatically enforce the formatting style guide. The full list of specifications can be found in the [.clang-format](https://github.com/cholla-hydro/cholla/blob/main/.clang-format) file.
+- Two spaces for indentation
+- Lines should not exceed 120 characters
+- Curly braces should be on their own line, e.g.
+```
+// i.e. this
+void func(args)
+{
+  stuff
+}
+
+// not this
+void func(args) {
+  stuff
+}
+```
+with an exception for conditional statements. Conditional statements should follow:
+```
+// i.e. this
+if (condition) {
+  stuff
+} else {
+  other stuff
+}
+```
+- Consecutive assignments should be aligned, e.g.
+```
+// This
+int aaaa = 12;
+int b    = 23;
+int ccc  = 23;
+
+#define SHORT_NAME       42
+#define LONGER_NAME      0x007f
+#define EVEN_LONGER_NAME (2)
+#define foo(x)           (x * x)
+#define bar(y, z)        (y + z)
+
+// Not this
+int aaaa = 12;
+int b = 23;
+int ccc = 23;
+
+#define SHORT_NAME 42
+#define LONGER_NAME 0x007f
+#define EVEN_LONGER_NAME (2)
+#define foo(x) (x * x)
+#define bar(y, z) (y + z)
+```
