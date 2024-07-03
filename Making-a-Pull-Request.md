@@ -51,9 +51,10 @@ To only run `clang-tidy` on certain files you must use the `TIDY_FILES` make var
 - `make tidy TIDY_FILES="$(git diff --name-only HEAD $(git merge-base ROOT_BRANCH $(git branch --show-current)))"` will run clang-tidy on all files changed since this branch branched off of `ROOT_BRANCH`
 
 # Style Guide
+Cholla developers are asked to follow our style guide for naming and formatting in their contributions. Certain naming and all formatting conventions are automatically enforced by `clang-tidy` and `clang-format`, respectively. We also have standardized names for common physics variables. Naming for physics variables is not enforceable by `clang-tidy`, but please try to follow them as much as possible.
 
 ## Naming
-`clang-tidy` will fail for violations of the style guide. Our naming conventions are as follows:
+### Enforced by `clang-tidy`
 - Functions: `Loud_Snake_Case`
 - Variables: `snake_case`
 - Class/struct definitions: `PascalCase`
@@ -63,7 +64,6 @@ To only run `clang-tidy` on certain files you must use the `TIDY_FILES` make var
 - Device-resident variables: `dev` prefix, e.g. `dev_snake_case`
 - Global variables: `g` prefix, e.g. `g_snake_case`
 ### Physics Variables
-In addition to our standard programming naming style guide, we have standard names for physics variables:
 - Mass density: `density`
 - Momentum density: `momentum`
 - Velocity: `velocity`
@@ -88,7 +88,7 @@ In addition to our standard programming naming style guide, we have standard nam
 Please include citations for any model equations, etc. used in your contribution.
 
 ## Formatting
-`clang-format` can be used to automatically enforce the formatting style guide. The full list of specifications can be found in the [.clang-format](https://github.com/cholla-hydro/cholla/blob/main/.clang-format) file. Some examples of our formatting conventions are:
+The full list of specifications can be found in the [.clang-format](https://github.com/cholla-hydro/cholla/blob/main/.clang-format) file. Some examples of our formatting conventions are:
 - Two spaces for indentation
 - Lines should not exceed 120 characters
 - Curly braces should be on their own line, e.g.
