@@ -22,6 +22,6 @@ The provided table spans densities `log(n) = -6` to `log(n) = 6` (cm^-3) and tem
 
 Cooling is computed from the table using bilinear interpolation. A custom function is used for double precision because the CUDA built-in performs interpolation using 8-bit accuracy.
 
-### GPU Chemistry/Cooling
+### H/He Chemistry/Cooling
 
 Tracks non-equilibrium ionization states of hydrogen and helium and calculates cooling/heating rates based on a uniform UV background. Time-dependent UVB phothoheating and photoionization rates are passed as a text file, with an input parameter specifying the text file name.
