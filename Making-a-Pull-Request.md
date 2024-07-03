@@ -64,11 +64,11 @@ Cholla developers are asked to follow our style guide for naming and formatting 
 - Device-resident variables: `dev` prefix, e.g. `dev_snake_case`
 - Global variables: `g` prefix, e.g. `g_snake_case`
 ### Physics Variables
-- Mass density: `density`
-- Momentum density: `momentum`
+- Mass: `density`
+- Momentum: `momentum`
 - Velocity: `velocity`
 - Vector components: suffix specifying direction, e.g. `velocity_x`
-- Energy density: `energy`, `gas_energy`, `kinetic_energy` `magnetic_energy`, `total_energy`
+- Energy: `energy`, `gas_energy`, `kinetic_energy` `magnetic_energy`, `total_energy`
 - Pressure: `pressure`, `gas_pressure`, `magnetic_pressure`
 - Scalar: `scalar`
 - Temperature: `temperature`
