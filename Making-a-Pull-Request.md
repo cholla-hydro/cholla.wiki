@@ -106,7 +106,6 @@ void func(args) {
 ```
 with an exception for conditional statements. Conditional statements should follow:
 ```
-// i.e. this
 if (condition) {
   stuff
 } else {
