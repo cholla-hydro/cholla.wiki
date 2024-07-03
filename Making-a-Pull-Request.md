@@ -88,7 +88,7 @@ In addition to our standard programming naming style guide, we have standard nam
 Please include citations for any model equations, etc. used in your contribution.
 
 ## Formatting
-`clang-format` can be used to automatically enforce the formatting style guide. The full list of specifications can be found in the [.clang-format](https://github.com/cholla-hydro/cholla/blob/main/.clang-format) file.
+`clang-format` can be used to automatically enforce the formatting style guide. The full list of specifications can be found in the [.clang-format](https://github.com/cholla-hydro/cholla/blob/main/.clang-format) file. Some examples of our formatting conventions are:
 - Two spaces for indentation
 - Lines should not exceed 120 characters
 - Curly braces should be on their own line, e.g.
