@@ -8,7 +8,9 @@ Before making a PR please run `clang-format`, `clang-tidy`, and the tests to ver
 
 Instructions for running the tests can be found in the [Testing](Testing) page. 
 
-## Clang Tools
+## Running Clang Tools Locally
+
+There are essentially 2 discrete ways to run the clang-tools locally (i) manually installing and invoking the tools or (ii) invoking the [pre-commit software](https://pre-commit.com/). If you just care about running ``clang-format``, the latter approach can be much more convenient.
 
 ### Installation
 
@@ -49,6 +51,16 @@ To only run `clang-tidy` on certain files you must use the `TIDY_FILES` make var
 - `make tidy TIDY_FILES="src/main.cpp src/riemann_solvers/hlld_cuda.cu"` will run clang-tidy on `main.cpp` and `hlld_cuda.cu`
 - `make tidy TIDY_FILES="$(git diff --name-only HEAD HEAD~N)"` will run clang-tidy on all files that were changed in the last N commits 
 - `make tidy TIDY_FILES="$(git diff --name-only HEAD $(git merge-base ROOT_BRANCH $(git branch --show-current)))"` will run clang-tidy on all files changed since this branch branched off of `ROOT_BRANCH`
+
+### Invoking through pre-commit software
+
+The [pre-commit software](https://pre-commit.com/) is software written in python that is designed to provide a framework for attaching arbitrary sets of linting tools to git's commit-hooks. It is designed to easily download and manage isolated copies of third-party tools (like ``clang-format``). To use pre-commit to invoke clang-format you need to install it (with pip) and then invoke the following from the root of the Grackle directory:
+
+```bash
+pre-commit run --all-files
+```
+
+The above command will install local copies of ``clang-format`` (they will be manage locally by pre-commit and the software is cached) and will then modify the files in your repository.
 
 # Style Guide
 Cholla developers are asked to follow our style guide for naming and formatting in their contributions. Certain naming and all formatting conventions are automatically enforced by `clang-tidy` and `clang-format`, respectively. We also have standardized names for common physics variables. Naming for physics variables is not enforceable by `clang-tidy`, but please try to follow them as much as possible.
