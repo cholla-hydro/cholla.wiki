@@ -1,5 +1,5 @@
 # 1D Test 3 (strong shock test)
-This test is similar to the strong shock test but with only an initial pressure discontinuity. This shows the ability of a code to resolve contacts. Toro's *Riemann solvers and numerical methods for fluid dynamics* Sec. 6.3.3, test 3. The setup consists of a pressure of 1000 for 0 \< x \< 0.5 and 0.01 for 0.5 \< x \< 1.0. Gamma is set to 1.4 and density is 1.0 everywhere. This test was performed with the hydro build (`cholla/builds/make.type.hydro`). Full initial conditions can be found in `cholla/src/grid/initial_conditions.cpp`under `Riemann()`. 
+This test is similar to the strong shock test but with only an initial pressure discontinuity. This shows the ability of a code to resolve contacts. Toro's *Riemann solvers and numerical methods for fluid dynamics* Sec. 6.3.3, test 3. The setup consists of a pressure of 1000 for 0 \< x \< 0.5 and 0.01 for 0.5 \< x \< 1.0. Gamma is set to 1.4 and density is 1.0 everywhere. This test was performed with the hydro build (`cholla/builds/make.type.hydro`) and Van Leer integrator. Full initial conditions can be found in `cholla/src/grid/initial_conditions.cpp`under `Riemann()`. 
 
 ## Parameter file: (modified from`cholla/examples/1D/test_3.txt`)
 Modified to add yl_bcnd, yu_bcnd, zl_bcnd, and zu_bcnd=0

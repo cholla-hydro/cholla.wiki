@@ -1,5 +1,5 @@
 # 2D Sod Shock Test
-Illustrates the ability of a code to resolve shocks and contact discontinuities over a narrow region. Parameters from Sod (1978). The test consists of two constant states (on left pressure and density are equal to 1; on right they are equal to 0.1) separated by a discontinuity at 0.5. Gamma is set to 1.4. This test is performed with the default hydro build (`cholla/builds/make.type.hydro`).  
+Illustrates the ability of a code to resolve shocks and contact discontinuities over a narrow region. Parameters from Sod (1978). The test consists of two constant states (on left pressure and density are equal to 1; on right they are equal to 0.1) separated by a discontinuity at 0.5. Gamma is set to 1.4. This test is performed with the default hydro build (`cholla/builds/make.type.hydro`) and Van Leer integrator.  
 
 ## Parameter file: (modified from `cholla/examples/2D/sod.txt`)  
 Modified to add zl_bcnd=0 and zu_bcnd=0.  

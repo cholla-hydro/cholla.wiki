@@ -1,5 +1,5 @@
 # 1D Square Wave
-This test initializes a square wave density pertubation. The setup consists of an initial density and pressure of 1.0 and 0.01, respectively. A square wave is initialized with amplitude 1.5. Gamma is set to 1.666666666666667. This test was performed with the hydro build (`cholla/builds/make.type.hydro`). Full initial conditions can be found in `cholla/src/grid/initial_conditions.cpp`under `Square_Wave()`. 
+This test initializes a square wave density pertubation. The setup consists of an initial density and pressure of 1.0 and 0.01, respectively. A square wave is initialized with amplitude 1.5. Gamma is set to 1.666666666666667. This test was performed with the hydro build (`cholla/builds/make.type.hydro`) and Van Leer integrator. Full initial conditions can be found in `cholla/src/grid/initial_conditions.cpp`under `Square_Wave()`. 
 
 ## Parameter file: (modified from`cholla/examples/1D/square_wave.txt`)
 Modified to add yl_bcnd, yu_bcnd, zl_bcnd, and zu_bcnd=0
@@ -62,6 +62,9 @@ https://github.com/evazlimen/cholla-example-tests/assets/109487593/fa4e2879-5c8c
 
 We see a square waveform of amplitude 1.5 propagating rightwards.  
 
-If the wave is left to propagate for an extended period of time, we observe a breakdown in the structure:
+If the wave is left to propagate for an extended period of time, we observe a rapid breakdown in the structure. This breakdown is much fast with the Van Leer integrator than with the Simple integrator:
 
+Van Leer:
+
+Simple:
 https://github.com/evazlimen/cholla-example-tests/assets/109487593/7e45ec1c-0d61-452f-abc9-eeb2f1eb0024

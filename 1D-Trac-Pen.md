@@ -1,5 +1,5 @@
 # 1D Trac-Pen Shock Tube
-This test shows the ability of a code to resolve shocks in high mach numbers and is originally from Trac & Pen, 2004. The setup consists of a density and pressure of 11.0 for -3 \< x \< 0 and 0.01. For 0 \< x \< 3.0, density is set to 0.2 and pressure to 0.01. Gamma is set to 1.66666667 and the velocity is 120.0 ('boosted') everywhere. This test was performed with the hydro build (`cholla/builds/make.type.hydro`). Full initial conditions can be found in `cholla/src/grid/initial_conditions.cpp`under `Riemann()`. 
+This test shows the ability of a code to resolve shocks in high mach numbers and is originally from Trac & Pen, 2004. The setup consists of a density and pressure of 11.0 for -3 \< x \< 0 and 0.01. For 0 \< x \< 3.0, density is set to 0.2 and pressure to 0.01. Gamma is set to 1.66666667 and the velocity is 120.0 ('boosted') everywhere. This test was performed with the hydro build (`cholla/builds/make.type.hydro`) and Van Leer integrator. Full initial conditions can be found in `cholla/src/grid/initial_conditions.cpp`under `Riemann()`. 
 
 ## Parameter file: (modified from`cholla/examples/1D/trac_pen.txt`)
 Modified to add yl_bcnd, yu_bcnd, zl_bcnd, and zu_bcnd=0
@@ -63,10 +63,10 @@ diaph=0.0
 gamma=1.66666667
 ```
 Upon completion, you should obtain two output files. The initial and final density, pressure, and velocity (in code units) of the solution (pink dots) is shown below compared to the exact solution (purple line). Note that we only plot on the domain [-1.5, 1.5]. Examples of how to extract and plot data can be found in cholla/python_scripts/plot_sod.ipynb.  
-<img src="./images/1dtrac-penCORRECT_6panel_density_pressure.png" width="1200" />  
+<img src="./images/1dtrac-pen-vl_6panel_density_pressure.png" width="1200" />  
 We see a shock, followed by a rarefaction, contact discontinuity, shock, shock, and rarefaction.  
 We can also compare to the performace of the shock tube with no boost:  
-<img src="./images/1d_trac-pen_CORRECT_zerov_6panel_density_pressure.png" width="1200" />  
+<img src="./images/1d_trac-pen-unboosted-vl_6panel_density_pressure.png" width="1200" />  
 This solution is in agreement with that of Trac and Pen (2004):  
 Plot information from Trac and Pen (2004): "In Fig. 1, we compare the results of the static and boosted tests. In Fig. 1(a), the static test results for MACH code (open circles) and Relaxing TVD code (crosses) are plotted against the exact solution (solid lines). The Relaxing TVD results have been shifted both horizontally and vertically for clarity. The plots have been rescaled such that the initial discontinuity is placed at x = 0 and the shock front at x = 1. The grid spacing corresponds to delta x =  0.02"  
 

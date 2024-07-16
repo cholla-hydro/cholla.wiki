@@ -1,5 +1,5 @@
 # 1D Noh Strong Shock: Currently broken!
-This test highlights the ability of a code to track a high Mach number shock. Density is set to 1.0 and pressure to 0.000001 everywhere. For x \< 0.5 the velocity is set to 1, while for x \> 0.5, velocity is set to -1. Gamma is set to 1.66667. This test was performed with the hydro build (`cholla/builds/make.type.hydro`). Full initial conditions can be found in `cholla/src/grid/initial_conditions.cpp`under `Riemann()`. 
+This test highlights the ability of a code to track a high Mach number shock. Density is set to 1.0 and pressure to 0.000001 everywhere. For x \< 0.5 the velocity is set to 1, while for x \> 0.5, velocity is set to -1. Gamma is set to 1.66667. This test was performed with the hydro build (`cholla/builds/make.type.hydro`) and Van Leer integrator. Full initial conditions can be found in `cholla/src/grid/initial_conditions.cpp`under `Riemann()`. 
 
 ## Parameter file: (modified from `cholla/examples/1D/noh_1D.txt`)
 Modified to add yl_bcnd, yu_bcnd, zl_bcnd, and zu_bcnd=0. Changed init=Riemann. 
@@ -61,14 +61,14 @@ diaph=0.5
 # value of gamma
 gamma=1.66667
 ```
-Upon completion, you should obtain two output files. The final density and pressure (in code units) of the solution is shown below .  Examples of how to extract and plot data can be found in `cholla/python_scripts/plot_sod.ipynb`.  
-<img src="images/1dnoh_density_pressure.png" alt="Two scatter plots side by side. The left shows density vs cells in the x direction while the right shows pressure vs cells in the x direction. The density plot shows what resembles a concave down parabola until x = 40 where it jupms from a value of 0.675 to 0775. It jumps back to 0.675 at x = 55 and resumes the concave down parabola. The pressure plot shows a concave down parabola starting at a value of 0.055 and increasing to 0.075 at x = 50 before decreasing symmetrically." width="1200" />  
+Upon completion, you should obtain two output files. The final density and pressure (in code units) of the solution is shown below, integrated with the Van Leer integrator.  Examples of how to extract and plot data can be found in `cholla/python_scripts/plot_sod.ipynb`.  
+<img src="images/1dnoh_density_pressure-vanleer.png" alt="Two scatter plots side by side. The left shows density vs cells in the x direction while the right shows pressure vs cells in the x direction. The density plot shows what resembles a concave down parabola until x = 40 where it jupms from a value of 0.675 to 0775. It jumps back to 0.675 at x = 55 and resumes the concave down parabola. The pressure plot shows a concave down parabola starting at a value of 0.055 and increasing to 0.075 at x = 50 before decreasing symmetrically." width="1200" />  
 
-Note that currently (Cholla SHA ab36c0f630a82e6eb9ea5e0f43c9e4eb0e81b004) this solution does not match that of Liska and Wendroff 2003 (shown below): the center of the density plot does not flatten out, forming a maximum that abruptly drops off at the edges. 
+Note that currently (7/16/2024) this solution does not match that of Liska and Wendroff 2003 (shown below) with either the Van Leer or Simple integration schemes: the center of the density plot does not flatten out, forming a maximum that abruptly drops off at the edges. 
 
 <img src="images/liskawendroff2003-noh.png" width="1200" /> 
 
-Further, the Noh test performs differently upon variation of the output frequency (here, we also vary CFL numbers):
+Further, the Noh test performs differently upon variation of the output frequency (here, we also vary CFL numbers). Plots made with the simple integration scheme:
 
 <img src="images/1dnoh-cfl.3.png" width="300" /> <img src="images/1dnoh-cfl.1.png" width="300" /> <img src="images/1dnoh-cfl.01.png" width="300" /> 
 

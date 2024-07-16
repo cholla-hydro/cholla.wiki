@@ -1,5 +1,5 @@
 # 2D Gresho Vortex: Currently broken
-This test is used to test accuracy, conservation of angular momentum, and symmetry. It produces a stationary, time-independent vortex in which the centrifugal force is exactly balanced by pressure gradients. Parameters from Liska and Wendroff 2003. A vortex is centered at the origin, with density set to 1.0 everywhere. Gamma is set to 1.4. Full initial conditions can be found in `cholla/src/grid/initial_conditions.cpp`under `Gresho()`.This test is performed with the static gravity build (`cholla/builds/make.type.static_grav`).  
+This test is used to test accuracy, conservation of angular momentum, and symmetry. It produces a stationary, time-independent vortex in which the centrifugal force is exactly balanced by pressure gradients. Parameters from Liska and Wendroff 2003. A vortex is centered at the origin, with density set to 1.0 everywhere. Gamma is set to 1.4. Full initial conditions can be found in `cholla/src/grid/initial_conditions.cpp`under `Gresho()`.This test is performed with the static gravity build (`cholla/builds/make.type.static_grav`) and Van Leer integrator.  
 
 ## Parameter file: (`cholla/examples/2D/Gresho.txt`)- for dev branch  
 On main you will need to comment/uncomment appropriate accelerations in `src/gravity/static_grav.h`  
@@ -53,9 +53,12 @@ An evolution of the pressure with density contours at 10 fps is shown below:
 https://github.com/evazlimen/cholla-fork/assets/109487593/314eafca-b2b0-450c-a3b9-bc99e03f4295
 
 Final pressure and magnitude of velocity of the upper right corner is shown below:
-<img src="./images/2dgresho_brokenpressure_v_xy.png" width="1200" />  
+<img src="./images/2dgresho_brokenpressure_v_xy_vanleer.png" width="1200" />  
 
 We can compare final pressure and magnitude of velocity to Multiphase Flow with Interphase eXchanges (MFiX) [test manual](https://mfix.netl.doe.gov/doc/vvuq-manual/main/html/fluid/fld-04.html):
 <img src="./images/gresho_mfix.png" width="1200" />  
 
-This is very different from the Cholla solution.  
+This is very different from the Cholla solution. However, the Van Leer integrator appears to produce a velocity solution which more closely matches that of MFiX. The result of the Simple integrator is shown below:
+<img src="./images/2dgresho_brokenpressure_v_xy.png" width="1200" />   
+
+Additionally, no difference was found when turning on the H correction.
