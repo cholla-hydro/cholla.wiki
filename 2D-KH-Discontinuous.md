@@ -43,9 +43,9 @@ outdir=./
 ```
 Upon completion, you should obtain 201 output files. The initial and final density and pressure (in code units) is shown below. Examples of how to plot projections and slices can be found in `cholla/python_scripts/Projection_Slice_Tutorial.ipynb`.  
 Density:  
-<img src="./images/2dkh_discontinuous_density_xy.png" width="1200" />  
+<img src="./images/2dkh-discontinuous_density_xy.png" width="1200" />  
 Pressure:  
-<img src="./images/2dkh_discontinuous_pressure_xy.png" width="1200" />  
+<img src="./images/2dkh-discontinuous_pressure_xy.png" width="1200" />  
 
 We see even on a relatively low resolution grid, significant shear mixing has occured. An evolution of the density at 10 fps is seen below:  
 
