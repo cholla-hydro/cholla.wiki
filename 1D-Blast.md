@@ -47,4 +47,5 @@ We see a contact discontinuity around x = 0.6 followed by a shock at x = 0.65 an
 
 We can also obtain the evolution of the density (here at 10 fps):
 
-https://github.com/evazlimen/cholla-example-tests/assets/109487593/d27f9808-7803-4c71-95ea-c2389cdfa013
+https://github.com/user-attachments/assets/9655bcc2-f743-48d8-9e3e-98d824120572
+
