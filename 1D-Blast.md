@@ -47,5 +47,7 @@ We see a contact discontinuity around x = 0.6 followed by a shock at x = 0.65 an
 
 We can also obtain the evolution of the density (here at 10 fps):
 
-https://github.com/user-attachments/assets/9655bcc2-f743-48d8-9e3e-98d824120572
+
+https://github.com/user-attachments/assets/e21c4be8-906c-4609-9203-31c16917bbf7
+
 
