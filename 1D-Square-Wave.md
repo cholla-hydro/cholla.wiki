@@ -58,7 +58,7 @@ gamma=1.666666666666667
 ```
 Upon completion, you should obtain 101 output files. We can obtain the evolution of the density (here at 10 fps). Pressure is constant to the $10^{-14}$ level. Examples of how to extract and plot data can be found in `cholla/python_scripts/plot_sod.ipynb`.  
 
-https://github.com/evazlimen/cholla-example-tests/assets/109487593/fa4e2879-5c8c-4eb6-8073-4f8d7fb357fe
+<img src="https://github.com/user-attachments/assets/aac2bb0c-81a8-4520-b4af-cb367701a745" width="682" height="452" />
 
 We see a square waveform of amplitude 1.5 propagating rightwards.  
 
@@ -66,5 +66,8 @@ If the wave is left to propagate for an extended period of time, we observe a ra
 
 Van Leer:
 
+<img src="https://github.com/user-attachments/assets/52248416-8606-43e8-bac5-8d4179581785" width="682" height="452" />
+
 Simple:
+
 https://github.com/evazlimen/cholla-example-tests/assets/109487593/7e45ec1c-0d61-452f-abc9-eeb2f1eb0024
