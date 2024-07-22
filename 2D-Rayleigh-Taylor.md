@@ -57,6 +57,4 @@ Upon completion, you should obtain 101 output files. The initial, intermediate, 
 This is comparable to the solution from Liska and Wendroff (2003):
 <img src="./images/liska203-rayleigh-taylor.png" width="800" />  
 
-We can see an evolution of the mixing:  
- 
-https://github.com/evazlimen/cholla-fork/assets/109487593/32a4c200-28ee-48d9-9f32-32a5940d01e9
+We can see an evolution of the mixing [[here|/images/rt-d.mp4]].
