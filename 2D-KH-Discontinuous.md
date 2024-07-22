@@ -47,9 +47,7 @@ Density:
 Pressure:  
 <img src="./images/2dkh-discontinuous_pressure_xy.png" width="1200" />  
 
-We see even on a relatively low resolution grid, significant shear mixing has occured. An evolution of the density at 10 fps is seen below:  
-
-https://github.com/evazlimen/cholla-example-tests/assets/109487593/11b32ddc-48f4-4185-b5cf-d391918a2445  
+We see even on a relatively low resolution grid, significant shear mixing has occured. An evolution of the density at 10 fps is seen [[here|/images/kh-discont-d.mp4]]:  
 
 We can compare Cholla (left) to the results of the [Athena](https://www.astro.princeton.edu/~jstone/Athena/tests/kh/kh.html) code (right), on a 512x512 grid at t = 1.00. Density is shown on a linear color map between 0.9 and 2.1  
 <img src="./images/2d_khdiscontinuous_512density_xy.gif" width="400" />  

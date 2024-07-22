@@ -50,8 +50,8 @@ Higher resolution solution:
 
 The solution does appear to be independent of resolution. We can also compare the time evolution of the density at the above resolutions. These were simulated until t = 5 to observe the breakdown of the nonlinear regime:   
 
-https://github.com/evazlimen/cholla-fork/assets/109487593/d28f9493-54c4-4439-a1f7-d209cb61c646
+[[lower resolution|/images/kh_res_ind_2d_128.mp4]]
 
-https://github.com/evazlimen/cholla-fork/assets/109487593/67d1bb8f-fe93-4706-8f4a-56d796cf79ee  
+[[higher resolution|/images/kh_res_ind_2d_256.mp4]]
 
 The evolutions are almost identical during the linear regime.

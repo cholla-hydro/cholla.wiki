@@ -48,9 +48,7 @@ Density:
 Pressure:  
 <img src="./images/2dgresho_brokenpressure_xy.png" width="1200" />  
 
-An evolution of the pressure with density contours at 10 fps is shown below:  
-
-https://github.com/evazlimen/cholla-fork/assets/109487593/314eafca-b2b0-450c-a3b9-bc99e03f4295
+An evolution of the pressure with density contours at 10 fps is shown [[here|/images/gresho_pressure.mp4]]:  
 
 Final pressure and magnitude of velocity of the upper right corner is shown below:
 <img src="./images/2dgresho_brokenpressure_v_xy_vanleer.png" width="1200" />  
