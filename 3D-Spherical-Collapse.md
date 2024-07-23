@@ -1,6 +1,6 @@
 # 3D Spherical Collapse
 
-This test illustrates the ability of a code to handle gravitational collapse due to spherical overdensity. The test consists of a sphere of radius 0.2 centered at (0.5, 0.5, 0.5) with a density of 1, surrounded by a background density of 0.0005. Pressure is constant everywhere at 0.0005. This test is performed with the gravity build (`cholla/builds/make.type.gravity`). Full initial conditions can be found in `cholla/src/grid/initial_conditions.cpp`under `Spherical_Overdensity_3D()`.
+This test illustrates the ability of a code to handle gravitational collapse due to spherical overdensity. The test consists of a sphere of radius 0.2 centered at (0.5, 0.5, 0.5) with a density of 1, surrounded by a background density of 0.0005. Pressure is constant everywhere at 0.0005. This test is performed with the gravity build (`cholla/builds/make.type.gravity`) and Van Leer integrator. Full initial conditions can be found in `cholla/src/grid/initial_conditions.cpp`under `Spherical_Overdensity_3D()`.
 
 ## Parameter file: (`cholla/examples/3D/Spherical_Collapse.txt`)
 
@@ -51,3 +51,5 @@ Upon completion, you should obtain 39 output files. The initial and final densit
     <img src="./images/spherical_collapse_density_xy_t0.png" alt="A 2D histogram, showing density of cells in the xy plane at y=128. The plot is the initial state density plot at t = 0 with an over dense spherical region in the center." width="425" />
     <img src="./images/spherical_collapse_density_xy_t38.png" alt="A 2D histogram, showing density of cells in the xy plane at y=128. The plot is the final state density plot at t = 0.38 with an over dense spherical region in the center that is slightly smaller than in the initial conditions." width="425" />
 </p>
+
+The solutions for the Van Leer and Simple integrators are identical.

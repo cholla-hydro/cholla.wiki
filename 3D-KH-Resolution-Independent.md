@@ -47,9 +47,6 @@ Lower resolution solution:
 Higher resolution solution:  
 <img src="./images/3dkh_res_indres256_t3.png" alt="Solution with resolution 256x256x256. " width="1200" />  
 We see that eddies have formed as a result. The mixing is highly symmetrical and forms a repeating pattern. Notably, mixing is independent of resolution: while higher resolution provides smoother density and pressure gradients, it does not impact the level of mixing. 
-We can also compare the time evolution of the density at the above resolutions. The evolution is highly similar until eddy formation moves into the non-linear regime after t=3:   
+We can also compare the time evolution of the density at [[lower|/images/kh-128-3d.mp4]] and [[higher|/images/kh-256-3d.mp4]] resolutions. The evolution is highly similar until eddy formation moves into the non-linear regime after t=3:   
 
-https://github.com/evazlimen/cholla-fork/assets/109487593/b1a42997-ba19-4f36-a780-8fae13d0a14e
-
-https://github.com/evazlimen/cholla-fork/assets/109487593/b85d0dd1-2d55-4c96-b975-bf8d3073013c
 

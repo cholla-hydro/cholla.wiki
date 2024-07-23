@@ -1,5 +1,5 @@
 # 3D Sound Wave
-Shows the propagation of a sound wave through the grid. The test consists of a linear wave of amplitude 1e-4 on a background density of 1.0 and pressure of 0.6. Gamma is set to 1.666666666666667. This test is performed with the default hydro build (`cholla/builds/make.type.hydro`). Full initial conditions can be found in `cholla/src/grid/initial_conditions.cpp`under `Sound_Wave()`
+Shows the propagation of a sound wave through the grid. The test consists of a linear wave of amplitude 1e-4 on a background density of 1.0 and pressure of 0.6. Gamma is set to 1.666666666666667. This test is performed with the default hydro build (`cholla/builds/make.type.hydro`) and Van Leer integrator. Full initial conditions can be found in `cholla/src/grid/initial_conditions.cpp`under `Sound_Wave()`
 
 ## Parameter file: (`cholla/examples/3D/sound_wave.txt`)
 ```
@@ -54,8 +54,5 @@ A=1e-4
 # value of gamma
 gamma=1.666666666666667
 ```
-Upon completion, you should obtain five output files. The wave is easier to see by increasing tout. Here, we see the evolution of the density and pressure at 10 fps:  
+Upon completion, you should obtain five output files. The wave is easier to see by increasing tout. Here, we see the evolution of the [[density|/images/sound_wave_3d_density.mp4]] and [[pressure|/images/sound_wave_3d_pressure.mp4]] at 10 fps. 
 
-https://github.com/evazlimen/cholla-example-tests/assets/109487593/d518f382-432d-4d4c-8950-6c2cf3c16003
-  
-https://github.com/evazlimen/cholla-example-tests/assets/109487593/483ea110-6dea-4c47-a551-961c934efb6a

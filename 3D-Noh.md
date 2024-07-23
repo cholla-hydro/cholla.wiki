@@ -1,5 +1,5 @@
 # 3D Noh Strong Shock
-This test highlights the ability of a code to track a high Mach number shock. Parameters from Stone 2008. The test consists of an infinitely strong spherical shock radiating from the origin. There is initially a constant density of 1.0 across the grid and a velocity of 1.0 towards the center everywhere. Pressure is set to $10^{-6}$ everywhere Gamma is set to 1.66666667. This test is performed with the default hydro build (`cholla/builds/make.type.hydro`).  
+This test highlights the ability of a code to track a high Mach number shock. Parameters from Stone 2008. The test consists of an infinitely strong spherical shock radiating from the origin. There is initially a constant density of 1.0 across the grid and a velocity of 1.0 towards the center everywhere. Pressure is set to $10^{-6}$ everywhere Gamma is set to 1.66666667. This test is performed with the default hydro build (`cholla/builds/make.type.hydro`) and Van Leer integrator.  
 
 **Important**: refer to [issue 323](https://github.com/cholla-hydro/cholla/issues/323) in order to run on dev.  
 
