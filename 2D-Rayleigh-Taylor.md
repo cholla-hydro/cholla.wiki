@@ -51,8 +51,7 @@ You must add the following lines to `src/gravity/static_grav.h` under the functi
 Any other values assigned to *gx and *gy should be commented out.  
   
 Upon completion, you should obtain 101 output files. The initial, intermediate, and final density and pressure (in code units) is shown below. Examples of how to plot projections and slices can be found in `cholla/python_scripts/Projection_Slice_Tutorial.ipynb`.  
-<img src="./images/2drayleigh-taylor_gravity_density_xy.png" width="800" />  
-<img src="./images/2drayleigh-taylor_gravity_pressure_xy.png" width="800" />  
+<img src="./images/rayleigh_taylor_2D_xy.png" width="800" />
 
 This is comparable to the solution from Liska and Wendroff (2003):
 <img src="./images/liska203-rayleigh-taylor.png" width="800" />  
