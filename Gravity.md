@@ -7,7 +7,7 @@ Cholla Primarily implements 2 gravity-related modules:
 > [!NOTE]  
 > At the time of writing, these 2 modules are presently incompatible with each another. If you want to want to consider a static potential with the self-gravity solver, you currently need to write separate machinery for the self-gravity solver. Honestly this seems to be a historical artifact that would be straight-forward to fix (most other simulations codes treat static and self-gravity separately)
 
-Historically, Cholla also supported a SOR-based Self-Gravity, but that has been broken for a long time (and may be removed in the future)
+Historically, Cholla also supported a SOR-based Self-Gravity, but that has not been maintained for a long time (and may be removed in the future)
 
 # Static Gravity
 
@@ -34,7 +34,7 @@ Static gravity is activated using the ```STATIC_GRAV``` macro, and is used in se
 In addition to static gravity, Cholla has an FFT-based self gravity solver. Only one or the other may be used. The self-gravity solver is turned on with the ```GRAVITY``` macro in the makefile. The default behavior in the [make.type.gravity](https://github.com/cholla-hydro/cholla/blob/dev/builds/make.type.gravity) build (and builds that depend on it) is also to turn on the ```GRAVITY_GPU``` macro, which ensures that gravity fields reside on the GPU (required for gpu-based MPI communications), and the ```PARIS``` macro, which specifies that the Poisson solve will be carried out on the GPU by the cuFFT or rocFFT libraries. Cholla does also have CPU-based gravity solvers, although they are not currently maintained. Definitions of other macros options associated with the gravity solver are given below.
 
 In general, this module relies on a particle-mesh scheme. Broadly speaking, for each timestep Cholla:
-- constructs a total density field that includes contributions of all gravitating dynamic mass. This typically include the mass density of gas and the mass from particles.[^CIC]
+- constructs a total density field that includes contributions of all gravitating dynamic mass. This typically include the mass density of gas and the mass from particles.[^1]
    - this density field **NEVER** include mass from a static background gravitational potential 
 - passes this total density field to the Gravity solver to compute the associated Gravitational Potential
 - subsequently uses this information (and potentially information about a static background potential) to account for gravitational forces
@@ -73,7 +73,7 @@ Cholla's FFT-solver very much definitely adheres to this "rule of thumb." Conseq
 
 ## Non-Periodic Boundary Strategy
 
-Before digging in, we briefly introduce some (fairly standard) notation:  $\vec{x}$ denotes a spatial position, $\rho(\vec{x})$ is a mass density field in the simulation (in this particular discussion, we include contributions from gas **AND** particles), $\vec{g}(\vec{x})$ is the gravitational acceleration, and $\phi(\vec{x})$ is the gravitational potential
+Before digging in, we briefly introduce some (fairly standard) notation:  $\vec{x}$ denotes a spatial position, $\rho({\bf x})$ is a mass density field in the simulation (in this particular discussion, we include contributions from gas **AND** particles), $\vec{g}(\vec{x})$ is the gravitational acceleration, and $\phi(\vec{x})$ is the gravitational potential
 
 ### The Strategy's Ingredients
 Our solution for the non-periodic case involves 2 ingredients: a modified scheme for the Poisson-solve and a static estimate for the potential produced by $\rho_{\rm tot}$
@@ -102,8 +102,8 @@ We now describe the solver's procedure:
 This procedure implicitly leverages 2 fundamental concepts. First, density-potential pairs are additive (e.g. if you have 2 point-masses, you can add together their potentials to get the total gravitational potential). Second, You might notice here that $\rho_{\rm offset}(\vec{x})$ can have negative values. While the concept of negative density is unintuitive (since negative mass is somewhat meaningless), there aren't any mathematical issues with computing gravitational potential from negative potentials.[^negative-density]
 
 It's instructive to revisit boundary conditions for the Poisson-solve and consider them in the context of the procedure's second step:
-1. $\vec{g}_{\rm offset}(\vec{x}_{\rm bound}) = \vec{\nabla} \phi_{\rm offset} \rvert_{\vec{x}_{\rm bound}} =  \vec{\nabla} \phi_{\rm tot} \rvert_{\vec{x}_{\rm bound}} - \vec{\nabla} \phi_{\rm estimate} \rvert_{\vec{x}_{\rm bound}}$
-2. $\rho_{\rm offset}(\vec{x}_{\rm bound})=\rho_{\rm tot}(\vec{x}_{\rm bound}) - \rho_{\rm estimate}(\vec{x}_{\rm bound})$
+1. $`\vec{g}_{\rm offset}(\vec{x}_{\rm bound}) = \vec{\nabla} \phi_{\rm offset} \rvert_{\vec{x}_{\rm bound}} =  \vec{\nabla} \phi_{\rm tot} \rvert_{\vec{x}_{\rm bound}} - \vec{\nabla} \phi_{\rm estimate} \rvert_{\vec{x}_{\rm bound}}`$
+2. $`\rho_{\rm offset}(\vec{x}_{\rm bound})=\rho_{\rm tot}(\vec{x}_{\rm bound}) - \rho_{\rm estimate}(\vec{x}_{\rm bound})`$
 
 This places important requirements on $\rho_{\rm estimate}(\vec{x})$ and $\phi_{\rm estimate}(\vec{x})$:
 - the boundary requirement of the Poisson-solve are satisfied as long as BOTH $\vec{\nabla} \phi_{\rm estimate}$ is a good estimate for $\vec{\nabla} \phi_{\rm tot}$ at the boundaries **AND**  $\rho_{\rm estimate}$ is a good estimate for $\rho_{\rm tot}$ at the boundaries
@@ -124,7 +124,7 @@ At the time of writing, current density-potential pairs used in these problems c
 
 Of these 3 "flaws," the third is probably most troubling (since the estimated density-potential pair models contributions from material beyond the edges of the simulation domain). However, these flaws are probably not a concern since everything seems qualitatively reasonable (it's hard to quantify this).
 
-[^CIC]: In more detail, we use the fairly standard second-order cloud-in-cell (CIC) interpolation technique to distribute the particle mass onto the field. This total density field is the primary input for this solver.
+[^1]: In more detail, we use the fairly standard second-order cloud-in-cell (CIC) interpolation technique to distribute the particle mass onto the field. This total density field is the primary input for this solver.
 
 [^negative-density]: If you are still struggling to wrap your head around this, it may be instructive to recall the parallels with electrostatics. In that context, Poisson's equation, with physical different constants, relates electrostatic potential and charge density (which can be negative).
 
