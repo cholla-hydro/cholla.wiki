@@ -79,25 +79,25 @@ Before digging in, we briefly introduce some (fairly standard) notation:  $\vec{
 Our solution for the non-periodic case involves 2 ingredients: a modified scheme for the Poisson-solve and a static estimate for the potential produced by $\rho_{\rm tot}$
 
 1) **Modified scheme for Poisson-Solve:** This scheme makes use of Discrete Sine Transforms (implemented in terms of FFT machinery). Instead of requiring periodic boundaries, this variant requires the following boundary conditions:
-    1. $\vec{g}(\vec{x}_{\rm bound}) = \vec{0}$ (or equivalently $\vec{\nabla} \phi \rvert_{\vec{x}_{\rm bound}} = \vec{0}$ )
-    2. $\rho(\vec{x}_{\rm bound}) = 0$ (or equivalently $\nabla^2\phi\rvert_{\vec{x}_{\rm bound}} = 0$)
+    1. $`\vec{g}(\vec{x}_{\rm bound}) = \vec{0}`$ (or equivalently $`\vec{\nabla} \phi \rvert_{\vec{x}_{\rm bound}} = \vec{0}`$ )
+    2. $`\rho(\vec{x}_{\rm bound}) = 0`$ (or equivalently $`\nabla^2\phi\rvert_{\vec{x}_{\rm bound}} = 0`$)
     While this modified-scheme no longer requires periodic boundary conditions, it clearly is **NOT** the full solution (only pathological scenarios can satisfy condition 1).
 
 2) **A static estimate for the gravitational potential produced by $\rho_{\rm tot}$**: In more detail, we actually need a static estimate for the density-potential pair
    - Added context: in case you aren't familiar with the concept, every valid gravitational potential profile is associated with a unique density profile. Thus we describe the pair of profiles as a "density-potential" pair [^density-potential-pair]
-   - Let's call refer denote these quantities as $\rho_{\rm estimate}(\vec{x})$ and $\phi_{\rm estimate}(\vec{x})$
-   - At the time of writing, the solver requires $\rho_{\rm estimate}(\vec{x})$ and $\phi_{\rm estimate}(\vec{x})$ to have analytic formulae. (However, the implementation could be generalized to use numerically computed profiles)
+   - Let's call refer denote these quantities as $`\rho_{\rm estimate}(\vec{x})`$ and $`\phi_{\rm estimate}(\vec{x})`$
+   - At the time of writing, the solver requires $`\rho_{\rm estimate}(\vec{x})`$ and $`\phi_{\rm estimate}(\vec{x})`$ to have analytic formulae. (However, the implementation could be generalized to use numerically computed profiles)
 
 ### Tying things together:
 
 Let's briefly review the "inputs" and "outputs":
-- at startup, the gravity solver is initialized so that it "knows" $\rho_{\rm estimate}(\vec{x})$ and $\phi_{\rm estimate}(\vec{x})$
-- during each timestep Cholla provides the solver with the density-field of the dynamical mass $\rho_{\rm tot}(\vec{x})$ and expects it to output the associated potential $\phi_{\rm tot}(\vec{x})$
+- at startup, the gravity solver is initialized so that it "knows" $`\rho_{\rm estimate}(\vec{x})`$ and $`\phi_{\rm estimate}(\vec{x})`$
+- during each timestep Cholla provides the solver with the density-field of the dynamical mass $`\rho_{\rm tot}(\vec{x})`$ and expects it to output the associated potential $`\phi_{\rm tot}(\vec{x})`$
 
 We now describe the solver's procedure:
-1. Compute $\rho_{\rm offset}(\vec{x})=\rho_{\rm tot}(\vec{x}) - \rho_{\rm estimate}(\vec{x})$
-2. Use the Poisson-solve to compute the gravitational potential $\phi_{\rm offset}(\vec{x})$ from $\rho_{\rm offset}(\vec{x})$. [^negative-density]
-3. Compute $\phi_{\rm tot}(\vec{x})=\phi_{\rm offset}(\vec{x}) + \phi_{\rm estimate}(\vec{x})$
+1. Compute $`\rho_{\rm offset}(\vec{x})=\rho_{\rm tot}(\vec{x}) - \rho_{\rm estimate}(\vec{x})`$
+2. Use the Poisson-solve to compute the gravitational potential $`\phi_{\rm offset}(\vec{x})`$ from $`\rho_{\rm offset}(\vec{x})`$. [^negative-density]
+3. Compute $`\phi_{\rm tot}(\vec{x})=\phi_{\rm offset}(\vec{x}) + \phi_{\rm estimate}(\vec{x})`$
 
 This procedure implicitly leverages 2 fundamental concepts. First, density-potential pairs are additive (e.g. if you have 2 point-masses, you can add together their potentials to get the total gravitational potential). Second, You might notice here that $\rho_{\rm offset}(\vec{x})$ can have negative values. While the concept of negative density is unintuitive (since negative mass is somewhat meaningless), there aren't any mathematical issues with computing gravitational potential from negative potentials.[^negative-density]
 
