@@ -95,22 +95,22 @@ Let's briefly review the "inputs" and "outputs":
 - during each timestep Cholla provides the solver with the density-field of the dynamical mass $`\rho_{\rm tot}({\bf x})`$ and expects it to output the associated potential $`\phi_{\rm tot}({\bf x})`$
 
 We now describe the solver's procedure:
-1. Compute $`\rho_{\rm offset}(\vec{x})=\rho_{\rm tot}(\vec{x}) - \rho_{\rm estimate}(\vec{x})`$
-2. Use the Poisson-solve to compute the gravitational potential $`\phi_{\rm offset}\left(\vec{x}\right)`$ from $`\rho_{\rm offset}\left(\vec{x}\right)`$.
-3. Compute $`\phi_{\rm tot}(\vec{x})=\phi_{\rm offset}(\vec{x}) + \phi_{\rm estimate}(\vec{x})`$
+1. Compute $`\rho_{\rm offset}({\bf x})=\rho_{\rm tot}({\bf x}) - \rho_{\rm estimate}({\bf x})`$
+2. Use the Poisson-solve to compute the gravitational potential $`\phi_{\rm offset}\left({\bf x}\right)`$ from $`\rho_{\rm offset}\left({\bf x}\right)`$.
+3. Compute $`\phi_{\rm tot}({\bf x})=\phi_{\rm offset}({\bf x}) + \phi_{\rm estimate}({\bf x})`$
 
-This procedure implicitly leverages 2 fundamental concepts. First, density-potential pairs are additive (e.g. if you have 2 point-masses, you can add together their potentials to get the total gravitational potential). Second, You might notice here that $\rho_{\rm offset}(\vec{x})$ can have negative values. While the concept of negative density is unintuitive (since negative mass is somewhat meaningless), there aren't any mathematical issues with computing gravitational potential from negative potentials.[^negative-density]
+This procedure implicitly leverages 2 fundamental concepts. First, density-potential pairs are additive (e.g. if you have 2 point-masses, you can add together their potentials to get the total gravitational potential). Second, You might notice here that $\rho_{\rm offset}({\bf x})$ can have negative values. While the concept of negative density is unintuitive (since negative mass is somewhat meaningless), there aren't any mathematical issues with computing gravitational potential from negative potentials.[^negative-density]
 
 It's instructive to revisit boundary conditions for the Poisson-solve and consider them in the context of the procedure's second step:
-1. $`\vec{g}_{\rm offset}(\vec{x}_{\rm bound}) = \vec{\nabla} \phi_{\rm offset} \rvert_{\vec{x}_{\rm bound}} =  \vec{\nabla} \phi_{\rm tot} \rvert_{\vec{x}_{\rm bound}} - \vec{\nabla} \phi_{\rm estimate} \rvert_{\vec{x}_{\rm bound}}`$
-2. $`\rho_{\rm offset}(\vec{x}_{\rm bound})=\rho_{\rm tot}(\vec{x}_{\rm bound}) - \rho_{\rm estimate}(\vec{x}_{\rm bound})`$
+1. $`{\bf g}_{\rm offset}({\bf x}_{\rm bound}) = {\bf \nabla} \phi_{\rm offset} \rvert_{{\bf x}_{\rm bound}} =  {\bf \nabla} \phi_{\rm tot} \rvert_{{\bf x}_{\rm bound}} - {\bf \nabla} \phi_{\rm estimate} \rvert_{{\bf x}_{\rm bound}}`$
+2. $`\rho_{\rm offset}({\bf x}_{\rm bound})=\rho_{\rm tot}({\bf x}_{\rm bound}) - \rho_{\rm estimate}({\bf x}_{\rm bound})`$
 
-This places important requirements on $\rho_{\rm estimate}(\vec{x})$ and $\phi_{\rm estimate}(\vec{x})$:
-- the boundary requirement of the Poisson-solve are satisfied as long as BOTH $\vec{\nabla} \phi_{\rm estimate}$ is a good estimate for $\vec{\nabla} \phi_{\rm tot}$ at the boundaries **AND**  $\rho_{\rm estimate}$ is a good estimate for $\rho_{\rm tot}$ at the boundaries
-- as long as the above conditions  are met, it is okay for $\rho_{\rm estimate}(\vec{x})$ to have large deviations from $\rho_{\rm tot}(\vec{x})$. This can only happen far from the boundaries.
+This places important requirements on $\rho_{\rm estimate}({\bf x})$ and $\phi_{\rm estimate}({\bf x})$:
+- the boundary requirement of the Poisson-solve are satisfied as long as BOTH ${\bf \nabla} \phi_{\rm estimate}$ is a good estimate for ${\bf \nabla} \phi_{\rm tot}$ at the boundaries **AND**  $\rho_{\rm estimate}$ is a good estimate for $\rho_{\rm tot}$ at the boundaries
+- as long as the above conditions  are met, it is okay for $\rho_{\rm estimate}({\bf x})$ to have large deviations from $\rho_{\rm tot}({\bf x})$. This can only happen far from the boundaries.
 
 > [!WARNING]  
-> If $\vec{\nabla} \phi_{\rm estimate}$ isn't a good estimate for $\vec{\nabla} \phi_{\rm tot}$ at the boundaries **OR**  $\rho_{\rm estimate}$ isn't a good estimate for $\rho_{\rm tot}$, then the artifacts and inaccuracies will be introduced into the solution
+> If ${\bf \nabla} \phi_{\rm estimate}$ isn't a good estimate for ${\bf \nabla} \phi_{\rm tot}$ at the boundaries **OR**  $\rho_{\rm estimate}$ isn't a good estimate for $\rho_{\rm tot}$, then the artifacts and inaccuracies will be introduced into the solution
 
 
 ## Support for Problem-types with Non-Periodic Boundaries
