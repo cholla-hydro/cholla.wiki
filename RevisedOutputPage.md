@@ -77,7 +77,7 @@ At the time of writing, all files written by Cholla use this schema. Historicall
 
 We also have an alternative schema that is produced
 
-An alternative schema, adopted when we repack snapshot data is shown below. Presently, this is the scheme produced by
+An alternative schema, adopted when we repack snapshot data is shown below. Presently, this is the scheme produced by scripts that concatenate 3D field-data or [repacking previously concatenated field data](#repack)
 
 ```
 /                                  # root group
@@ -104,10 +104,7 @@ In the above diagram:
   block with blockid specified by `{domain/stored_blockid_list}[i]`
 
 > [!NOTE]
-> Files in this format **ALWAYS** provide the `"dims"` attribute (in HEADER-ATTRS) and the ``"domain"`` group.
-> Importantly, `"dims"` specifies `(nDx,nDy,nDz)`, the number of cells on the conceptual global Domain-grid, and the shape of "domain/blockid_location_arr" is `(BLx,BLy,BLz)`.
-> Thus, you always can infer `(nBx,nBy,nBz) = (nDx/BLx, nDy/BLy, nDz/BLz)`.
-> Consequently, you can determine whether a `field/<field-0>` is cell-centered, face-centered, etc. by looking at the field's shape.
+> Files in this format **ALWAYS** provide the `"dims"` attribute (in HEADER-ATTRS) and the ``"domain"`` group. Importantly, `"dims"` specifies `(nDx,nDy,nDz)`, the number of cells on the conceptual global Domain-grid, and the shape of "domain/blockid_location_arr" is `(BLx,BLy,BLz)`. Thus, you always can infer `(nBx,nBy,nBz) = (nDx/BLx, nDy/BLy, nDz/BLz)`. Consequently, you can determine whether a `field/<field-0>` is cell-centered, face-centered, etc. by looking at the field's shape.
 
 The above format is intended to be forward-compatible with a schema that also stores particle-data and gravity-data in the same file. We illustrate what this could look like down below
 
