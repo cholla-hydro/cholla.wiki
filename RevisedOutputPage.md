@@ -86,7 +86,7 @@ An alternative schema, adopted when we repack snapshot data is shown below. Pres
  │    ├── blockid_location_arr     # shape: (BLx,BLy,BLz)
  │    └── stored_blockid_list      # shape: (nBStored,)
  └── field/
-      ├── <field-0>     # 3D shape: (nBStored,nBx,nBy,nBz) or (nBStored, ...)
+      ├── <field-0>     # 4D shape: (nBStored,nBx,nBy,nBz) or (nBStored, ...)
       ├── <field-1>
       └── ...
 ```
