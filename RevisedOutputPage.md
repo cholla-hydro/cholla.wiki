@@ -37,11 +37,11 @@ It's instructive to consider how decomposition relates to the data-types:
 Cholla can write many kinds of datasets.
 The standard kinds of datasets broadly fall into 2 categories:
 
-- there is snapshot-data, which is a "snapshot" of the simulation state (and is required for restarts).
+- snapshot-data, which is a "snapshot" of the simulation state (and is required for restarts).
   This consists of general field-data, gravity-data, and particle-data.
 
 
-- Cholla can also write derived data on 2D grids (e.g. slices/projections).
+- derived data on 2D grids (e.g. slices/projections).
 
 Each time Cholla writes an output, it writes a separate file for each data-kind and for each block.
 For example, a simulation with 16 processes that writes 5 data-kinds at a given cycle will produce `5*16=80` files.
