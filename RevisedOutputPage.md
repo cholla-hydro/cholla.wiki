@@ -75,9 +75,7 @@ At the time of writing, all files written by Cholla use this schema. Historicall
 
 ### Hierarchical Schema
 
-We also have an alternative schema that is produced
-
-An alternative schema, adopted when we repack snapshot data is shown below. Presently, this is the scheme produced by scripts that concatenate 3D field-data or [repacking previously concatenated field data](#repack)
+An alternative schema, adopted when we repack snapshot data, is shown below. Presently, this is the scheme produced by scripts that concatenate 3D field-data or [repacking previously concatenated field data](#repack)
 
 ```
 /                                  # root group
