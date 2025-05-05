@@ -28,6 +28,7 @@
 - [[grid_enum and adding passive scalars]]
 
 ### In progress
+- [[Disk Problem]]
 - [[Units]]
 
 ### Contributing 
