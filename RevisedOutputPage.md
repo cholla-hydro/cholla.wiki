@@ -62,7 +62,7 @@ By default, Cholla writes files in the hdf5 format. HDF5 files store data as "at
 
 ### Flat (Default) Schema:
 
-Cholla's standard "schema" (strategy for organizing data) is "flat" (i.e. there is no hierarchy). We represent this schema down below:
+Cholla's standard "schema" (strategy for organizing data) is "flat" (i.e. there is no hierarchy). We represent this schema below:
 ```
 /                                      # root group
  ├── HEADER-ATTRS  (REQUIRED)
