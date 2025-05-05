@@ -25,7 +25,7 @@ Cholla simulations run on a spatial domain corresponding to a rectangular prism.
 
 ## Domain Partitioning
 
-This domain is partitioned into 1 or more equal volume (non-overlapping) "blocks." The blocks are conceptually organized on a 3D "block-location" grid of shape, which we denote as `(BLx, BLy, BLz)`. When a simulation starts, ths shape is always chosen to match `(n_proc_x, n_proc_y, n_proc_z)`. Each process in a simulation evolves the contents for a separate block. 
+The simulation domain is partitioned into 1 or more equal volume (non-overlapping) "blocks." The blocks are conceptually organized on a 3D "block-location" grid of shape, whose shape we denote as `(BLx, BLy, BLz)`. When a simulation starts, ths shape is always chosen to match `(n_proc_x, n_proc_y, n_proc_z)`. Each process in a simulation evolves the contents for a separate block. 
 
 It's instructive to consider how decomposition relates to the data-types:
 
