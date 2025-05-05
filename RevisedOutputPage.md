@@ -17,11 +17,11 @@ This page describes Cholla data and outputs.
 
 ## Basic Background
 
-Before diving in, it's useful to define some basic terminology. As we all know, Cholla is used to simulates a spatial domain corresponding to a rectangular prism. Cholla primarily deals with 2-types of data:
+Cholla simulations run on a spatial domain corresponding to a rectangular prism. Cholla primarily deals with 2-types of data:
 
-- **grid-data**: basically this is regularly spaced data. Essentially the entire domain can be thought of as a large grid/mesh composed of equal-sized cells. During simulations, we commonly call this "field" data. The canonical example of this datatype is the collection of finite-volume fields used for hydrodynamics. These are tracked at cell-centers. There are also other kinds of fields (e.g. cell-face-centered magnetic fields used in Constrained Transport).
+- **grid-data**: Regularly spaced data composed of a large grid/mesh of equal-sized cells. During simulations, we commonly call this "field" data. The canonical example of this datatype is the collection of finite-volume fields used for hydrodynamics. These are tracked at cell-centers. There are also other kinds of fields (e.g. cell-face-centered magnetic fields used in Constrained Transport).
 
-- **particle-data:** Cholla tracks a collection of "particles," where each particle has unique set of properties. These properties always include an id, position, and velocity. They generally have other properties (e.g. mass). These are commonly used to model dark matter or star-clusters.
+- **particle-data:** Cholla can also track a collection of "particles," where each particle has unique set of properties. These properties always include an id, position, and velocity. They can also have other properties (e.g. mass). These are commonly used to model dark matter or star-clusters.
 
 ## Domain Partitioning
 
