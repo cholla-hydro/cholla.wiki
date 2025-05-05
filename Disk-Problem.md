@@ -101,17 +101,16 @@ Cholla offers machinery to setup an idealized galaxy simulation. Specifically, i
 Ideally, we our initial conditions would be in hydrostatic equilibrium (i.e. the properties of a simulation would not change if we hit "go"). For a handful of reasons, we can't actually achieve initial conditions a handful of reasons (related to the gas in the halo and the boundary conditions), but we pick ICs that are stable.
 
 To accomplish this, it is useful to consider gas in the disk and gas in the halo. Let  $\rho_{\rm disk}(R, z)$ and $P_{\rm disk}(R,z)$ refer to the axis-symmetric profiles for the disk gas. We define $\rho_{\rm halo}(r)$ and $P_{\rm halo}(r)$ as the spherical profiles for gas in the halo. We will provide precise definitions for these profiles momentarily. To ensure a smooth transition between disk and halo, we define the simulation's initial density and pressure profiles as 
-$$
-\begin{eqnarray}
+$$\begin{eqnarray}
 \rho(R,z) = \rho_{\rm disk}(R, z) + \rho_{\rm halo}(\sqrt{R^2+z^2}) \\
 P(R,z) = P_{\rm disk}(R, z) + P_{\rm halo}(\sqrt{R^2+z^2}).
 \end{eqnarray}$$
 It's instructive to note that while $`\rho_{\rm disk}`$ & $`P_{\rm disk}`$ are both 0 "outside of the disk," $`\rho_{\rm halo}`$ & $`P_{\rm halo}`$ are **always** positive.
 
 At all spatial locations within the gas disk (i.e. where $`\rho_{\rm disk}>0`$), we introduce a rotational velocity, $v_{\rm rot}$, to support the disk or that
-$$ \frac{v_{\rm rot}^2 (R, z)}{R} = 
--\left(\frac{\partial\Phi_{\rm cyl,est}}{\partial R}\right)_{R,z} 
-+ \frac{1}{\rho(R,z)}\left(\frac{\partial P}{\partial R}\right)_{R,z},$$
+
+$$\frac{v_{\rm rot}^2 (R, z)}{R} = -\left(\frac{\partial\Phi_{\rm cyl,est}}{\partial R}\right)_{R,z} + \frac{1}{\rho(R,z)} \frac{\partial P}{\partial R} ,$$
+
 where $\Phi_{\rm cyl,est}$ is our best estimate of the total potential (this is defined below).
 
 > [!NOTE]
