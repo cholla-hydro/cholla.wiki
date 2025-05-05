@@ -47,7 +47,7 @@ Each time Cholla writes an output, it writes a separate file for each data-kind 
 For example, a simulation with 16 processes that writes 5 data-kinds at a given cycle will produce `5*16=80` files.
 We provide [scripts](#concatenation-scripts) to concatenate (or consolidate) this data into fewer files.
 
-By default, Cholla writes files in the hdf5 format. HDF5 file store data as attributes" (header-variables describing the data) and "datasets" which stores the data-itself. HDF5 provides a lot of flexibility for organizing this information in a hierarchy of "groups" (similar to how you can organize different files in a hierarchy of directories).
+By default, Cholla writes files in the hdf5 format. HDF5 files store data as "attributes" (header-variables describing the data) and "datasets" which stores the data itself. HDF5 provides a lot of flexibility for organizing this information in a hierarchy of "groups" (similar to how you can organize different files in a hierarchy of directories).
 
 
 > [!NOTE]
