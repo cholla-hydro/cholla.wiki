@@ -17,7 +17,7 @@ This page describes Cholla data and outputs.
 
 ## Basic Background
 
-Cholla simulations run on a spatial domain corresponding to a rectangular prism. Cholla primarily deals with 2-types of data:
+Cholla simulations run on a spatial domain corresponding to a rectangular prism. Cholla primarily deals with 2 types of data:
 
 - **grid-data**: Regularly spaced data composed of a large grid/mesh of equal-sized cells. During simulations, we commonly call this "field" data. The canonical example of this datatype is the collection of finite-volume fields used for hydrodynamics. These are tracked at cell-centers. There are also other kinds of fields (e.g. cell-face-centered magnetic fields used in Constrained Transport).
 
