@@ -194,6 +194,7 @@ Particles are only initialized if you use the ``"Disk_3D_particles"`` initial co
 We use the Kennicutt–Schmidt law to determine the distribution of particles with respect to $r_{\rm cyl}$
 
 $$ \Sigma_{SFR}(R) = a * \Sigma_{\rm gas}^{k_s}, $$
+
 where `a` is some arbitrary normalization constant and $k_s$ is usually 1.4. We can combine this with the formula for the gas surface density, $`\Sigma_{\rm gas}(R) = \Sigma_{{\rm gas},0} \exp(-R / R_{\rm d})`$, to get a more detailed formula for star-formation surface density:
 
 $$\Sigma_{\rm SFR}(R) = a * \Sigma_{{\rm gas},0}^{k_s} * \exp(-r_{\rm cyl} / R_{\rm gas-scale-length}).$$
