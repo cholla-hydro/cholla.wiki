@@ -6,7 +6,10 @@ One of Cholla's flagship applications is Idealized Galaxy Simulations of disk ga
 
 A central ingredient of any galaxy simulation is the physical model of the gravitational potential. This is a complex topic that is relevant in the context of initial conditions **AND** in the context of evolving the simulation over a timestep. The precise treatment of the potential depends on the context **AND** on Cholla's configuration.
 
-It is instructive to first define all possible components of the total potential. Throughout the rest of this page, we will subsequently describe how treatment of these potentials can vary. The total potential is given by: $$\Phi_{\rm tot} = \Phi_{\rm dm} + \Phi_{\rm stars,old} + \Phi_{\rm stars,young} + \Phi_{\rm gas},$$
+It is instructive to first define all possible components of the total potential. Throughout the rest of this page, we will subsequently describe how treatment of these potentials can vary. The total potential is given by: 
+
+$$\Phi_{\rm tot} = \Phi_{\rm dm} + \Phi_{\rm stars,old} + \Phi_{\rm stars,young} + \Phi_{\rm gas},$$
+
 where
 -  $`\Phi_{\rm dm}`$ corresponds to the dark matter halo  (always a static potential)
 -  $`\Phi_{\rm stars,old}`$ corresponds to older stellar populations in the disk (always a static potential)
@@ -70,11 +73,15 @@ All configurations of the idealized Galaxy Simulations:
 > [As we noted above](#configurations), when using the standalone Static-Gravity module, the logic implementing the static potential is duplicated between the initial conditions and the source-term calculations; it's the user's responsibility to ensure logic remains consistent in both parts of the code. (This is **NOT** a concern when using the Self-Gravity module)
 
 Consider the parameterization of the potential of a Miyamoto-Nagai potential (this will be important [again](#analytic-self-gravity-estimate), shortly)
-$$ \Phi_{\rm MN}(R,z; M,a,b)\equiv \frac{-G M}{\sqrt{R^2 + (a + \sqrt{z^2 + b^2})^2}}.$$
+
+$$\Phi_{\rm MN}(R,z; M,a,b)\equiv \frac{-G M}{\sqrt{R^2 + (a + \sqrt{z^2 + b^2})^2}}.$$
+
 At the time of writing, we always define $`\Phi_{\rm stars,old}(R,z)=\Phi_{\rm MN}(R,z; M_{\rm stars}, R_{\rm stars}, z_{\rm stars})`$, where $R$ & $z$ are cylindrical coordinates, $R_{\rm stars}$ & $z_{\rm stars}$ are the scale radius/height, and $M_{\rm stars}$ is the mass of the disk.
 
 At the time of writing, $`\Phi_{\rm dm}`$ is always assumed to be an NFW profile, or
+
 $$\Phi_{\rm dm}(r) = \frac{-G M_{\rm vir}}{r[\ln(1+c) - c/(1+c)]}\ \ln \left(1 +\frac{r}{R_{\rm dm}}\right),$$
+
 where $`r=\sqrt{R^2+z^2}`$ is radius in spherical coordinates, $M_{\rm vir}$ is the dark matter mass, $c$ is halo concentration, and $`R_{\rm dm}`$ is the scale length of the halo.
 
 
@@ -82,13 +89,17 @@ where $`r=\sqrt{R^2+z^2}`$ is radius in spherical coordinates, $M_{\rm vir}$ is 
 
 Now we turn our attention to an analytic estimate related to self-gravity. Be aware: when updating a simulation over a timestep, the gravitational forces acting on particles and the fluid are **NEVER** directly computed from this formula.
 
-Specifically, we define $\hat{\Phi}_{\rm gas,disk}(R,z)$. As we will [become clear below](#gas-initial-conditions), we can roughly approximate our gas disk is roughly characterized by a double-exponential surface density profile $`\rho_{\rm d}(R,) = \rho_{{\rm d},0} \exp(-R/R_{\rm d}) \exp(-|z|/z_{\rm d})`$ . The potential for this density profile does **NOT** have an analytic form. Instead, we use the tables from [Smith+15](https://ui.adsabs.harvard.edu/abs/2015MNRAS.448.2934S) to define $\hat{\Phi}_{\rm gas}(R,z)$ as the superposition of 3 Miyamoto-Nagai disk potentials that approximate the disk potential.
+Specifically, we define $`\hat{\Phi}_{\rm gas,disk}(R,z)`$. As we will [become clear below](#gas-initial-conditions), we can roughly approximate our gas disk is roughly characterized by a double-exponential surface density profile 
+
+$$\rho_{\rm d}(R,) = \rho_{{\rm d},0} \exp(-R/R_{\rm d}) \exp(-|z|/z_{\rm d}).$$
+
+The potential for this density profile does **NOT** have an analytic form. Instead, we use the tables from [Smith+15](https://ui.adsabs.harvard.edu/abs/2015MNRAS.448.2934S) to define $\hat{\Phi}_{\rm gas}(R,z)$ as the superposition of 3 Miyamoto-Nagai disk potentials that approximate the disk potential.
 
 This approximation comes up in 2 cases:
-- During initialization, we assume that $\hat{\Phi}_{\rm gas,disk}(R,z)$ is a good approximation for the self gravity of gas disk and star particles when computing circular velocities.
-- In the context of the self-gravity solver, we assume that  $\hat{\Phi}_{\rm gas,disk}(R,z)$ is a good approximation for the total potential $(\Phi_{\rm gas,disk}(R,z) + \Phi_{\rm gas,halo}(R,z) + \Phi_{\rm stars,young}(R,z))$  at the boundaries of the simulation domain. As discussed on the [[Gravity]] page of the documentation, if this is a bad approximation, then artifacts will arise in the simulation
+- During initialization, we assume that $`\hat{\Phi}_{\rm gas,disk}(R,z)`$ is a good approximation for the self gravity of gas disk and star particles when computing circular velocities.
+- In the context of the self-gravity solver, we assume that $`\hat{\Phi}_{\rm gas,disk}(R,z)`$ is a good approximation for the total potential $`(\Phi_{\rm gas,disk}(R,z) + \Phi_{\rm gas,halo}(R,z) + \Phi_{\rm stars,young}(R,z))`$  at the boundaries of the simulation domain. As discussed on the [[Gravity]] page of the documentation, if this is a bad approximation, then artifacts will arise in the simulation
 
-The primary limitation to this approximation for $\hat{\Phi}_{\rm gas,disk}(R,z)$ is that we don't account for the fact that the gas disk is truncated. Truncation has 2 impacts:
+The primary limitation to this approximation for $`\hat{\Phi}_{\rm gas,disk}(R,z)`$ is that we don't account for the fact that the gas disk is truncated. Truncation has 2 impacts:
 - less importantly: the shape of truncation can be important for the shape of the potential near the truncation radius
 - more importantly: $\hat{\Phi}_{\rm gas,disk}(R,z)$ includes the contributions to the gravitational potential from material outside of the simulation domain (if that sounds "wrong" to you, that's becomes most of your physical intuition comes from spherical symmetry).
 
@@ -100,7 +111,7 @@ Cholla offers machinery to setup an idealized galaxy simulation. Specifically, i
 
 Ideally, we our initial conditions would be in hydrostatic equilibrium (i.e. the properties of a simulation would not change if we hit "go"). For a handful of reasons, we can't actually achieve initial conditions a handful of reasons (related to the gas in the halo and the boundary conditions), but we pick ICs that are stable.
 
-To accomplish this, it is useful to consider gas in the disk and gas in the halo. Let  $\rho_{\rm disk}(R, z)$ and $P_{\rm disk}(R,z)$ refer to the axis-symmetric profiles for the disk gas. We define $\rho_{\rm halo}(r)$ and $P_{\rm halo}(r)$ as the spherical profiles for gas in the halo. We will provide precise definitions for these profiles momentarily. To ensure a smooth transition between disk and halo, we define the simulation's initial density and pressure profiles as 
+To accomplish this, it is useful to consider gas in the disk and gas in the halo. Let  $`\rho_{\rm disk}(R, z)`$ and $`P_{\rm disk}(R,z)`$ refer to the axis-symmetric profiles for the disk gas. We define $`\rho_{\rm halo}(r)`$ and $`P_{\rm halo}(r)`$ as the spherical profiles for gas in the halo. We will provide precise definitions for these profiles momentarily. To ensure a smooth transition between disk and halo, we define the simulation's initial density and pressure profiles as 
 $$\begin{eqnarray}
 \rho(R,z) = \rho_{\rm disk}(R, z) + \rho_{\rm halo}(\sqrt{R^2+z^2}) \\
 P(R,z) = P_{\rm disk}(R, z) + P_{\rm halo}(\sqrt{R^2+z^2}).
@@ -109,9 +120,9 @@ It's instructive to note that while $`\rho_{\rm disk}`$ & $`P_{\rm disk}`$ are b
 
 At all spatial locations within the gas disk (i.e. where $`\rho_{\rm disk}>0`$), we introduce a rotational velocity, $v_{\rm rot}$, to support the disk or that
 
-$$\frac{v_{\rm rot}^2 (R, z)}{R} = -\left(\frac{\partial\Phi_{\rm cyl,est}}{\partial R}\right)_{R,z} + \frac{1}{\rho(R,z)} \frac{\partial P}{\partial R} ,$$
+$$\frac{v_{\rm rot}^2 (R, z)}{R} = -\frac{\partial\Phi_{\rm cyl,est}}{\partial R}\right + \frac{1}{\rho(R,z)} \frac{\partial P}{\partial R} ,$$
 
-where $\Phi_{\rm cyl,est}$ is our best estimate of the total potential (this is defined below).
+where $`\Phi_{\rm cyl,est}`$ is our best estimate of the total potential (this is defined below).
 
 > [!NOTE]
 > Earlier versions of Cholla **_only_** considered the density and pressure of the disk's gas when it computed $v_{\rm rot}$ (in other words, it didn't consider gas from the halo).
@@ -119,7 +130,9 @@ where $\Phi_{\rm cyl,est}$ is our best estimate of the total potential (this is 
 ## A quick primer on Solving Density Profiles in Hydrostatic Eq
 
 It is instructive to briefly consider the generic solution for density profiles in Hydrostatic Equilibrium. In 1D hydrostatic equlibrium requires that:
+
 $$\frac{1}{\rho} \frac{\partial P}{\partial x} + \frac{\partial \Phi}{\partial x} = 0.$$
+
 In spherical symmetry, we can replace $x$ with $r$. If you are considering vertical stratification of a planar "atmosphere", you can replace $x$ with $z$.
 
 In all cases we assume $\Phi$ is independent of $\rho$. To derive a solution, we need an equation of state (EoS) relating $P$ and $\rho$. Solutions are typically derived using the the generic polytropic equation of state: $`P = K\rho^\Gamma `$, where
@@ -140,7 +153,9 @@ $$
 Lets consider the halo gas profile.
 
 As noted in the [Schneider & Robertson 2018](https://ui.adsabs.harvard.edu/abs/2018ApJ...860..135S) , "in setting the halo gas distribution the potential is taken to be spherically symmetric." In other words, the halo gas profile uses a potential called $`\Phi_{\rm sph}(r) = \Phi_{\rm stars}(R=0,z=r) + \Phi_{\rm halo}(r)`$ (it **NEVER** includes contributions from self-gravity). We use an isentropic profile:
-$$ \rho_{\rm h}(r) = \rho_{\rm h}(r_0)\left[ 1+(\gamma - 1) \frac{\Phi_{\rm sph}(r) - \Phi_{\rm sph}(r_0)}{c_{s,{\rm h}}^2(r_0)}\right]^{1/(\gamma-1)}. $$
+
+$$\rho_{\rm h}(r) = \rho_{\rm h}(r_0)\left[ 1+(\gamma - 1) \frac{\Phi_{\rm sph}(r) - \Phi_{\rm sph}(r_0)}{c_{s,{\rm h}}^2(r_0)}\right]^{1/(\gamma-1)}.$$
+
 In the above equation
 - Consequently, we define . At the time of writing, this **never** includes contributions from self-gravity. (this definition of self gravity means that we can **NEVER** achieve perfect )
 - $r_0$ is the "cooling radius." This effectively is where we choose to normalize the profile. Essentially, the parameterized by specifying $\rho_{\rm h}(r_0)$ .
@@ -177,8 +192,10 @@ Particles are only initialized if you use the ``"Disk_3D_particles"`` initial co
 We use the Kennicutt–Schmidt law to determine the distribution of particles with respect to $r_{\rm cyl}$
 
 $$ \Sigma_{SFR}(R) = a * \Sigma_{\rm gas}^{k_s}, $$
-where `a` is some arbitrary normalization constant and $k_s$ is usually 1.4. We can combine this with the formula for the gas surface density, $\Sigma_{\rm gas}(R) = \Sigma_{{\rm gas},0} \exp(-R / R_{\rm d})$, to get a more detailed formula for star-formation surface density:
-$$  \Sigma_{\rm SFR}(R) = a * \Sigma_{{\rm gas},0}^{k_s} * \exp(-r_{\rm cyl} / R_{\rm gas-scale-length}). $$
+where `a` is some arbitrary normalization constant and $k_s$ is usually 1.4. We can combine this with the formula for the gas surface density, $`\Sigma_{\rm gas}(R) = \Sigma_{{\rm gas},0} \exp(-R / R_{\rm d})`$, to get a more detailed formula for star-formation surface density:
+
+$$\Sigma_{\rm SFR}(R) = a * \Sigma_{{\rm gas},0}^{k_s} * \exp(-r_{\rm cyl} / R_{\rm gas-scale-length}).$$
+
 Essentially we can use this to incremental rate of star-formation $d{\rm SFR}$ in the disk between $r_{\rm cyl}$ and $(r_{\rm cyl} + dr_{\rm cyl}$). If we consider some duration of time (in practice set by the `t_out` runtime parameter), you can work an expected number of stars formed between  $r_{\rm cyl}$ and $(r_{\rm cyl} + dr_{\rm cyl}$) during that duration. It's straight-forward to convert this function into a PDF.
 
 > [!Note]
