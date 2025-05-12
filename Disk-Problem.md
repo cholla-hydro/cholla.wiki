@@ -46,6 +46,7 @@ Historically, there have been 3 main physics-module configurations for running a
   - **Purpose:** to model the disk of a galaxy as self-consistently as possible (it's currently unclear whether collapsing gas clouds in simulations without self-consistent star formation are an issue)
 3. Particle-Self-Gravity
   - uses the self-gravity module to effectively achieve a hybrid between the other 2 modes.
+  - enable this mode by setting the `gravity.gas_only_use_static_grav` runtime parameter to `true`
   - The gravitational forces are handled differently for star particles and gas:
     - gravity source terms for the gas are only computed from the static potentials: $`(\Phi_{\rm dm} + \Phi_{\rm stars,old})`$.
     - the star particles experience forces from all components $(\Phi_{\rm dm} + \Phi_{\rm stars,old} + \Phi_{\rm stars,young} + \Phi_{\rm gas})$.
