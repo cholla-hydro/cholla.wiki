@@ -63,6 +63,14 @@ In general, this module relies on a particle-mesh scheme. Broadly speaking, for 
 
 ```PARIS_GALACTIC_TEST```: Turn on to test whether Paris returns the same gravitational potential as the SOR solver. Doesn't work with GRAVITY_GPU, should probably be deprecated.
 
+## Runtime Parameters associated with Static Gravity
+
+| Parameter name  | Description | Default |
+| ------------- | ------------- | ------- |
+| gravity.gas_only_use_static_grav  | Specify whether the gas is only sensitive to the analytic potential or to the analytic potential and self-gravity | false |
+
+
+
 ## Boundary Conditions: Context (and the trivial-case)
 
 *General Background:* Boundary conditions are a messy part of any gravity solver. In general, the choice to use a method that solves gravity in Real space or Fourier space introduces complexity for handling periodic or non-periodic boundaries. As a general rule of thumb:
