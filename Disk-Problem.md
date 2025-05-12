@@ -143,7 +143,7 @@ In all cases we assume $\Phi$ is independent of $\rho$. To derive a solution, we
 - $`\Gamma`$ is a constant called the "polytropic index" (sometimes "polytropic index" refers to a separate, related quantity). The EoS is isothermal (temperature is constant) for $`\Gamma=1`$ and isentropic (entropy is constant) for $`\Gamma=\gamma`$.
 It is instructive to note that $`c_s^2 = \partial P / \partial \rho = K \Gamma \rho^{\Gamma - 1} `$
 
-For $`\Gamma=1`$ (isothermal), the solution is:
+The solution is:
 
 $$
 \begin{eqnarray}
@@ -168,25 +168,30 @@ In the above equation
 
 ## Gas Disk Profile
 
-The gas disk is initialized with an isothermal profile. The gas disk surface density profile is $\Sigma(R) = \Sigma_0 \exp(-R / R_{\rm d})$.
+The gas disk is initialized with an isothermal profile. An exponential gas disk surface density profile is $`\Sigma(R) = \Sigma_0 \exp(-R / R_{\rm d})`$. In practice, we truncate the surface density. The modified surface density equation is given by:
 
-The vertical support is given by
+$$\Sigma(R) = \Sigma_0 \exp(-R / R_{\rm d}) (1- f(r)),$$
 
+where $`f(R)`$ is a modified form of logistic function or 
 
+$$f(R) = 0.5 + 0.5 \tanh\left(\frac{R -R_{\rm trunc}}{2\alpha}\right).$$
 
-The extensions for self-gravitating gas are inspired by [Wang+ 2010](https://ui.adsabs.harvard.edu/abs/2010MNRAS.407..705W/abstract).
-
-The scheme for initializing conditions currently assume...
-
-First we setup the halo gas. As noted in ... we use a BLAH profile. We initialize this gas throughout the entire domain
-
-
-Then we initialize the gas disk
-
+At this time $`R_{\rm trunc}`$ is computed based on the domain, and $`\alpha`$ is hardcoded (they should probably be runtime parameters).
 
 > [!NOTE]
-> Note the deviations from the paper
+> Earlier versions accomplished tapering in a slightly different manner
 
+For fixed $R$, we can solve for a given hydrostatic column through the disk. From before, we know that the solution is:
+
+$$\rho_{\rm disk}(R, z) = \rho_{\rm disk} (R, z=0) \exp\left(-\frac{\Phi_{\rm vert}(R,z) - \Phi_{\rm vert}(R,z=0)}{c_s^2}\right)$$
+
+When ignoring gas self gravity, this is easy to solve, since $\Phi_{\rm vert}$ is just the analytic equations, and the normalization of the above equation is related to $`\Sigma(R)`$ via
+
+$$\Sigma(R) = 2\int_{0}^\infty\rho_{\rm disk} (R, z)dz$$
+
+If using self-gravity, we can adopt $\Phi_{\rm vert} = \Phi_{\rm gas, disk} + \Phi_{\rm dm} + \Phi_{\rm stars,old}$. We can iteratively solve these equations if we also include equation 14 from [Wang+ 2010](https://ui.adsabs.harvard.edu/abs/2010MNRAS.407..705W/abstract), or
+
+$$\frac{d^2\Phi_{\rm gas, disk}}{dz^2} = 4 \pi G \rho_{\rm disk}.$$
 
 # Particle ICs
 
