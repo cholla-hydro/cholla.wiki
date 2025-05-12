@@ -67,7 +67,7 @@ In general, this module relies on a particle-mesh scheme. Broadly speaking, for 
 
 | Parameter name  | Description | Default |
 | ------------- | ------------- | ------- |
-| gravity.gas_only_use_static_grav  | Specify whether the gas is only sensitive to the analytic potential or to the analytic potential and self-gravity | false |
+| gravity.gas_only_use_static_grav  | Specify whether the gas is only sensitive to the analytic potential or to the analytic potential and self-gravity. Currently this is **ONLY** available in the s99_f-feedback branch | false |
 
 
 
