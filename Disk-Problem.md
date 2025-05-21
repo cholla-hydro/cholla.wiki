@@ -181,17 +181,53 @@ At this time $`R_{\rm trunc}`$ is computed based on the domain, and $`\alpha`$ i
 > [!NOTE]
 > Earlier versions accomplished tapering in a slightly different manner
 
-For fixed $R$, we can solve for a given hydrostatic column through the disk. From before, we know that the solution is:
+For fixed $R$, we can solve for a given hydrostatic column through the disk. The solution is governed by the following pair of equations:
 
-$$\rho_{\rm disk}(R, z) = \rho_{\rm disk} (R, z=0) \exp\left(-\frac{\Phi_{\rm vert}(R,z) - \Phi_{\rm vert}(R,z=0)}{c_s^2}\right)$$
+$$\begin{eqnarray}
+\Sigma(R) &=& 2\int_{0}^\infty\rho_{\rm disk} (R, z)dz \\
+\rho_{\rm disk}(R, z) &=& \rho_{\rm disk} (R, z=0)\ \exp\left(-\frac{\Phi_{\rm vert}(R,z) - \Phi_{\rm vert}(R,z=0)}{c_s^2}\right)
+\end{eqnarray}$$
 
-When ignoring gas self gravity, this is easy to solve, since $\Phi_{\rm vert}$ is just the analytic equations, and the normalization of the above equation is related to $`\Sigma(R)`$ via
+Recall that the latter equation [is the solution for an isothermal fluid in Hydrostatic equilibrium](#a-quick-primer-on-solving-density-profiles-in-hydrostatic-eq).
 
-$$\Sigma(R) = 2\int_{0}^\infty\rho_{\rm disk} (R, z)dz$$
+### Ignoring Gas Self-Gravity
 
-If using self-gravity, we can adopt $\Phi_{\rm vert} = \Phi_{\rm gas, disk} + \Phi_{\rm dm} + \Phi_{\rm stars,old}$. We can iteratively solve these equations if we also include equation 14 from [Wang+ 2010](https://ui.adsabs.harvard.edu/abs/2010MNRAS.407..705W/abstract), or
+When ignoring gas self gravity, these equations are easy to solve since $\Phi_{\rm vert}$ is just the analytic equation: $`\Phi_{\rm vert}=\Phi_{\rm dm} + \Phi_{\rm stars,old}`$. These equations become:
 
-$$\frac{d^2\Phi_{\rm gas, disk}}{dz^2} = 4 \pi G \rho_{\rm disk}.$$
+$$\begin{eqnarray}
+  \rho_{\rm disk}(R, z=0) &=&  \frac{\Sigma(R)}{2} \left[\int_{0}^\infty\exp\left(-\frac{\Phi_{\rm vert}(R,z) - \Phi_{\rm vert}(R,z=0)}{c_s^2}\right)dz\right]^{-1} \\
+\rho_{\rm disk}(R, z) &=& \rho_{\rm disk} (R, z=0)\ \exp\left(-\frac{\Phi_{\rm vert}(R,z) - \Phi_{\rm vert}(R,z=0)}{c_s^2}\right)
+\end{eqnarray}$$
+
+### Including Disk-Gas Self-Gravity
+
+This case is a little more complex. In this case, $\Phi_{\rm vert} = \Phi_{\rm gas, disk} + \Phi_{\rm dm} + \Phi_{\rm stars,old}$. We describe the $\Phi_{\rm gas, disk}$ with the simplified form of Poisson's Equation for an axisymmetric thin disc or
+
+$$\frac{d^2\Phi_{\rm gas, disk}}{dz^2} = 4 \pi G \rho_{\rm gas,disk}.$$
+
+For more details about why its okay to ignore neglect variations along $R$, see the discussion of equation 14 and Appendix E in [Wang+ 2010](https://ui.adsabs.harvard.edu/abs/2010MNRAS.407..705W/abstract). For convenience, we define $`\Phi_{\rm gas, disk}(R,z=0) = 0`$ (we can do this since we only think about a single $R$ at a time).
+
+Let's also define the variable $u$ as:
+
+$$u(R, z)=\int_{0}^z\frac{\rho_{\rm disk} (R, z)}{\rho_{\rm disk} (R, 0)} dz = \int_{0}^z \exp\left(-\frac{\Phi_{\rm vert}(R,z) - \Phi_{\rm vert}(R,z=0)}{c_s^2}\right) dz.$$
+
+In other words, $\rho_{\rm disk} (R, 0) = \Sigma(R)/(2 u(R,\infty))$.
+
+**What does that do for us?** We can recast our various equations as:
+
+$$\begin{eqnarray}
+\frac{d}{dz} \frac{d\Phi_{\rm gas, disk}}{dz} &=& 4 \pi \rho_{\rm disk} (R, 0)\ \exp\left(-\frac{\Phi_{\rm gas, disk}(R,z) + (\Phi_{\rm dm}(R,z)-\Phi_{\rm dm}(R,0)) + (\Phi_{\rm stars,old}(R, z) - \Phi_{\rm stars,old}(R, 0))}{c_s^2}\right) \\
+\frac{d}{dz} \Phi_{\rm gas, disk} &=& \frac{d}{dz} \frac{d\Phi_{\rm gas, disk}}{dz} \\
+\frac{d}{dz} u &=& \exp\left(-\frac{\Phi_{\rm gas, disk}(R,z) + (\Phi_{\rm dm}(R,z)-\Phi_{\rm dm}(R,0)) + (\Phi_{\rm stars,old}(R, z) - \Phi_{\rm stars,old}(R, 0))}{c_s^2}\right)
+\end{eqnarray}$$
+
+We have written the equations in this form to highlight that this is an "initial value problem." To solve for the $\Phi_{\rm gas, disk}(R,z)$ and the density profile (again, this is all at fixed $R$), we follow this procedure:
+1. Start with an initial guess for $\rho_{\rm disk} (R, 0)$
+2. Use our guess for $\rho_{\rm disk} (R, 0)$ to integrate the system of 3 differential equations from $z = 0$ out to a "large z" (where $\rho_{\rm disk}$ is essentially 0).
+   - we know that $\frac{d\Phi_{\rm gas, disk}}{dz}(R,z=0) = 0$ (since it's an extrema), $\Phi_{\rm gas, disk}(R,z=0)=0$ (we picked this earlier) and $u(R,z=0)=0$ (by definition)
+   - this directly gives us $\frac{d\Phi_{\rm gas, disk}}{dz}(R,z)$, $\Phi_{\rm gas, disk}(R,z)$, and $u(R,z)$
+3. We compute a new guess for $\rho_{\rm disk} (R, 0)$ from $\Sigma(R) / (2 * u(R, \infty))$
+4. If our new guess was "close enough" to our previous guess, we're done. Otherwise, go back to step 2 using our newest guess.
 
 # Particle ICs
 
