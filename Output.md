@@ -244,7 +244,7 @@ The CLI for all the scripts is similar and details can be found when passing the
 
 **Example**
 ```bash
-./concat_3d_data.py -s /PATH/TO/SOURCE/DIRECTORY/ -o /PATH/TO/DESTINATION/DIRECTORY/ -n 8  -c 0-10
+./concat_3d_data.py -s /PATH/TO/SOURCE/DIRECTORY/ -o /PATH/TO/DESTINATION/DIRECTORY/ -n 8  --snaps 0-10
 ```
 
 #### Import Usage
