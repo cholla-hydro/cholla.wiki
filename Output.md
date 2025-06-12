@@ -95,7 +95,7 @@ In the above diagram:
 - `BLx`,`BLy`,`BLz` refer to the number of blocks per axis.
 - `nBx`,`nBy`,`nBz` refer to the number of cells per block. This is the shape of a cell-centered field.
 - `nBStored` is the number of blocks in the file. It should nominally be `1` or
-  `nBx*nBy*nBz`
+  `BLx*BLy*BLz`
 - `"domain/blockid_location_arr"` specifies the relative locations of the
   blocks
 - the data at `{field/<field-0>}[i, ...]` corresponds to the data of the
@@ -235,12 +235,12 @@ Concatenation is the process **(for a single data-kind)** of consolidating the c
 Historically, this procedure would produce an HDF5 file with the "Flat Format," where the data is stitched together in a way that roughly approximates the file that would be produced by a simulation run with a single block that spanned the entire domain.
 This is indeed still the behavior of `concat_2d_data.py` and `concat_particles.py`.
 
-However, in more recent versions of cholla include versions of `concat_3d_data.py` that will produce files HDF5 files in the "Hierarchical Format."
+However, more recent versions of cholla include versions of `concat_3d_data.py` that will produce files HDF5 files in the "Hierarchical Format."
 
 
 #### CLI Usage
 
-The CLI for all the scripts is similar and details can be found when passing the `--help` option to the script. In general you need to tell the script which directory to read files from (the `-s`/`--source-directory` flag), where to write the concatenated files (the `-o`/`--output-directory` flag), how many ranks were used (the `-n`/`--num-processes` flag), and which outputs to concatenate (the `-c`/`--concat-outputs` flag). The `-c` flag accepts a couple of different input formats, it can be a single number (e.g. 8), a range (e.g. 2-9), or a list (e.g. [1,2,3]); ranges are inclusive.
+The CLI for all the scripts is similar and details can be found when passing the `--help` option to the script. In general you need to tell the script which directory to read files from (the `-s`/`--source-directory` flag), where to write the concatenated files (the `-o`/`--output-directory` flag), how many ranks were used (the `-n`/`--num-processes` flag), and which outputs to concatenate (the `--snaps` flag). The `--snaps` flag accepts a couple of different input formats, it can be a single number (e.g. 8), a range (e.g. 2-9), or a list (e.g. [1,2,3]); ranges are inclusive.
 
 **Example**
 ```bash
