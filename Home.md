@@ -14,4 +14,4 @@ Cholla can be run using a variety of different numerical algorithms, allowing us
 * 2nd and 3rd order spatial reconstruction with limiting in either primitive or conserved variables
 * a second order Van Leer integrator
 
-Please cite the original code paper (Schneider & Robertson, 2015, ApJS) if you use Cholla for your research. Please also cite the cosmology paper (Villasenor et al. 2021, ApJ) if you use self-gravity or cosmology. Please cite the MHD paper (Caddy & Schneider 2024, _ApJ submitted_) if you use MHD. Additional pages in this wiki describe how to set up and run the code. Happy simulating!
+Please cite the original code paper (Schneider & Robertson, 2015, ApJS) if you use Cholla for your research. Please also cite the cosmology paper (Villasenor et al. 2021, ApJ) if you use self-gravity or cosmology. Please cite the MHD paper (Caddy & Schneider 2024, ApJ) if you use MHD. Additional pages in this wiki describe how to set up and run the code. Happy simulating!
